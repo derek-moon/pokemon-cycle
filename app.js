@@ -1,0 +1,253 @@
+"use strict";
+const SEG_ORDER = ["vintage", "ecard", "jp", "ex", "swsh", "sv", "mega"];
+const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card" };
+const TAGS = { rainbow: "Rainbow crystal", cute: "Cute", basket: "Check-in basket" };
+const BEAR = ["2021-03", "2024-03"]; // last bear market, shaded on charts
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const segColor = (k) => css("--" + k);
+const $ = (s) => document.querySelector(s);
+const usd = (v) => v == null ? "—" : "$" + (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(2));
+const pct = (v, d = 0) => v == null ? "—" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
+const cls = (v) => v == null ? "" : v >= 0 ? "up" : "down";
+const mts = (m) => { const [y, mo] = m.split("-").map(Number); return Date.UTC(y, mo - 1, 15); };
+const dts = (d) => Date.parse(d + "T12:00:00Z");
+const monthsBetween = (a, b) => { const [y1, m1] = a.split("-").map(Number), [y2, m2] = b.split("-").map(Number); return (y2 - y1) * 12 + m2 - m1; };
+const fmtMonth = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" });
+const fmtDay = (d) => new Date(dts(d)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let D, byId = {}, charts = {};
+const state = { view: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: store.get("log", true),
+                salesSeg: "all", cardsSeg: "all", feedShown: 80, cardsShown: 80 };
+
+// ---------- shared chart bits ----------
+const bearBand = {
+  id: "bear",
+  beforeDatasetsDraw(chart) {
+    const x = chart.scales.x, a = chart.chartArea; if (!x) return;
+    const x0 = Math.max(x.getPixelForValue(mts(BEAR[0])), a.left), x1 = Math.min(x.getPixelForValue(mts(BEAR[1])), a.right);
+    if (x1 <= x0) return;
+    const c = chart.ctx; c.save(); c.fillStyle = css("--shade"); c.fillRect(x0, a.top, x1 - x0, a.bottom - a.top);
+    c.fillStyle = css("--muted"); c.font = "11px -apple-system, sans-serif"; c.fillText("last bear market", x0 + 4, a.top + 12); c.restore();
+  },
+};
+function baseOptions({ log = false, money = false, min } = {}) {
+  const grid = css("--line"), ink = css("--muted");
+  return {
+    responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "nearest", intersect: false },
+    plugins: { legend: { display: false }, tooltip: { callbacks: {
+      title: (it) => it.length ? (it[0].raw.d ? fmtDay(it[0].raw.d) : fmtMonth(it[0].parsed.x)) : "",
+      label: (it) => `${it.dataset.label}: ${money ? usd(it.parsed.y) : it.parsed.y.toFixed(2) + "×"}${it.raw.flag ? " (flagged)" : ""}`,
+    } } },
+    scales: {
+      x: { type: "linear", min, grid: { color: grid }, ticks: { color: ink, maxTicksLimit: 6, callback: (v) => fmtMonth(v) } },
+      y: { type: log ? "logarithmic" : "linear", grid: { color: grid },
+           ticks: { color: ink, maxTicksLimit: 6, callback: (v) => money ? usd(v) : (+v).toFixed(v < 1 ? 2 : 1) + "×" } },
+    },
+  };
+}
+function draw(key, canvas, config) {
+  charts[key]?.destroy();
+  charts[key] = new Chart(canvas, config);
+}
+
+// ---------- cycle view ----------
+function normalized(seg) {
+  const s = D.segments[seg], base = s.cycle.peak || (s.guide[0] && s.guide[0][1]) || 1;
+  return { base, pts: s.guide.map(([m, v]) => ({ x: mts(m), y: v / base })) };
+}
+function renderCycle() {
+  const segs = SEG_ORDER.filter((k) => D.segments[k]);
+  // verdict
+  const lines = segs.filter((k) => D.segments[k].cycle.peak).map((k) => {
+    const c = D.segments[k].cycle; return { k, x: c.now / c.peak, fromAth: c.now / c.ath - 1, s: D.segments[k] };
+  });
+  const recent = segs.map((k) => D.segments[k].chg30).filter((v) => v != null);
+  const med = recent.length ? recent.sort((a, b) => a - b)[Math.floor(recent.length / 2)] : null;
+  const mood = med == null ? "Not enough sales" : med > 0.08 ? "🔥 Running hot" : med > 0.02 ? "📈 Rising" : med > -0.02 ? "➖ Flat" : med > -0.08 ? "📉 Cooling" : "🧊 Falling";
+  $("#verdict").innerHTML = `<div class="hint">Right now (real PSA 10 sales, last 30 days vs the 60 before)</div>
+    <div class="big">${mood} <span class="${cls(med)}">${pct(med, 1)}</span></div>
+    <p>${lines.map((l) => `${SEG_SHORT[l.k]} is <b>${l.x.toFixed(1)}×</b> its 2021 peak${l.fromAth < -0.02 ? `, <span class="down">${pct(l.fromAth)}</span> from its high` : ", at its high"}`).join(" · ")}.</p>`;
+  // segment tiles
+  $("#seg-grid").innerHTML = segs.map((k) => {
+    const s = D.segments[k], c = s.cycle;
+    const big = c.peak ? (c.now / c.peak).toFixed(2) + "×" : pct(c.chg12m);
+    return `<div class="seg" style="--c:${segColor(k)}" data-seg="${k}">
+      <div class="name">${SEG_SHORT[k]}</div>
+      <div class="val">${big}</div>
+      <div class="row"><span>${c.peak ? "vs 2021 peak" : "past 12 mo"}</span><span>${s.cards} cards</span></div>
+      <div class="row"><span>30d sales</span><span class="${cls(s.chg30)}">${pct(s.chg30, 1)}</span></div>
+      <div class="row"><span>3 mo guide</span><span class="${cls(c.chg3m)}">${pct(c.chg3m)}</span></div>
+      <div class="row"><span>from high</span><span>${c.now / c.ath > 0.98 ? "at high" : pct(c.now / c.ath - 1) + " · " + monthsBetween(c.ath_month, c.now_month) + " mo"}</span></div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".seg").forEach((el) => el.onclick = () => { state.cardsSeg = el.dataset.seg; go("cards"); });
+  // movers
+  const mv = D.cards.filter((c) => c.chg30 != null && c.n30 >= 3).sort((a, b) => b.chg30 - a.chg30);
+  const li = (c) => `<li data-id="${esc(c.id)}"><img loading="lazy" src="${esc(c.img)}" alt="">
+    <div><div class="t">${esc(c.name)}</div><div class="s">${esc(c.set)} · ${c.n30} sales</div></div>
+    <div class="p"><b>${usd(c.now)}</b><small class="${cls(c.chg30)}">${pct(c.chg30)}</small></div></li>`;
+  $("#movers-up").innerHTML = mv.slice(0, 6).map(li).join("") || `<li class="empty">Not enough sales.</li>`;
+  $("#movers-down").innerHTML = mv.slice(-6).reverse().map(li).join("");
+  document.querySelectorAll(".movers li[data-id]").forEach((el) => el.onclick = () => openCard(el.dataset.id));
+  // legend
+  $("#legend-cycle").innerHTML = segs.map((k) => `<button style="--c:${segColor(k)}" data-seg="${k}" class="${state.hidden.has(k) ? "off" : ""}"><i></i>${SEG_SHORT[k]}${D.segments[k].cycle.peak ? "" : " ¹"}</button>`).join("");
+  document.querySelectorAll("#legend-cycle button").forEach((b) => b.onclick = () => {
+    const k = b.dataset.seg; state.hidden.has(k) ? state.hidden.delete(k) : state.hidden.add(k);
+    store.set("hiddenSegs", [...state.hidden]); renderCycle();
+  });
+  const last = Math.max(...segs.flatMap((k) => D.segments[k].guide.map(([m]) => mts(m))));
+  const min = state.range === "all" ? undefined : last - state.range * 30.4 * 864e5;
+  const ds = segs.filter((k) => !state.hidden.has(k)).map((k) => ({
+    label: SEG_SHORT[k], data: normalized(k).pts, borderColor: segColor(k), backgroundColor: segColor(k),
+    borderWidth: 2.2, pointRadius: 0, tension: 0.25,
+  }));
+  const opt = baseOptions({ log: state.log, min });
+  opt.scales.y.title = { display: true, text: "× 2021 peak  (¹ × launch)", color: css("--muted"), font: { size: 11 } };
+  draw("cycle", $("#chart-cycle"), { type: "line", data: { datasets: ds }, options: opt, plugins: [bearBand] });
+  // real sales index
+  const sds = segs.filter((k) => !state.hidden.has(k) && D.segments[k].sales.length > 1).map((k) => {
+    const s = D.segments[k].sales; const b = s[0][1];
+    return { label: SEG_SHORT[k], data: s.map(([m, v]) => ({ x: mts(m), y: v / b })), borderColor: segColor(k), backgroundColor: segColor(k), borderWidth: 2, pointRadius: 2, tension: 0.2 };
+  });
+  const so = baseOptions({ log: state.log }); so.scales.y.title = { display: true, text: "× first month", color: css("--muted"), font: { size: 11 } };
+  draw("sales", $("#chart-sales"), { type: "line", data: { datasets: sds }, options: so });
+  // table
+  $("#cycle-table").innerHTML = `<tr><th>Segment</th><th>2021 peak</th><th>Low</th><th>Drop</th><th>Now vs peak</th><th>12 mo</th></tr>` +
+    segs.map((k) => { const c = D.segments[k].cycle; return `<tr><td>${SEG_SHORT[k]}</td>
+      <td>${c.peak_month ? fmtMonth(mts(c.peak_month)) : "—"}</td><td>${c.low_month ? fmtMonth(mts(c.low_month)) : "—"}</td>
+      <td class="down">${pct(c.drawdown)}</td><td>${c.peak ? (c.now / c.peak).toFixed(2) + "×" : "—"}</td>
+      <td class="${cls(c.chg12m)}">${pct(c.chg12m)}</td></tr>`; }).join("");
+}
+
+// ---------- sales feed ----------
+function chips(el, current, onPick, withTags = true) {
+  const opts = [["all", "All"], ...SEG_ORDER.filter((k) => D.segments[k]).map((k) => [k, SEG_SHORT[k]]), ...(withTags ? Object.entries(TAGS) : [])];
+  el.innerHTML = opts.map(([k, n]) => `<button data-k="${k}" class="${k === current ? "on" : ""}">${n}</button>`).join("");
+  el.querySelectorAll("button").forEach((b) => b.onclick = () => onPick(b.dataset.k));
+}
+const matches = (c, k) => k === "all" || c.segment === k || c.tags.includes(k);
+function renderSales() {
+  chips($("#chips-sales"), state.salesSeg, (k) => { state.salesSeg = k; state.feedShown = 80; renderSales(); });
+  const q = $("#q-sales").value.trim().toLowerCase();
+  const rows = D.feed.filter(([d, id]) => { const c = byId[id]; return c && matches(c, state.salesSeg) && (!q || (c.name + " " + c.set).toLowerCase().includes(q)); });
+  let html = "", day = "";
+  for (const [d, id, price, vs, src, title, flag] of rows.slice(0, state.feedShown)) {
+    const c = byId[id];
+    if (d !== day) { day = d; html += `<li class="day">${fmtDay(d)}${d === D.today ? " · today" : ""}</li>`; }
+    html += `<li class="${flag ? "flag" : ""}" data-id="${esc(id)}" title="${esc(title)}">
+      <img loading="lazy" src="${esc(c.img)}" alt="">
+      <div><div class="t">${esc(c.name)}</div><div class="s">${esc(c.set)} · ${src === "t" ? "TCGplayer" : "eBay"}${flag ? " · flagged" : ""}</div></div>
+      <div class="p"><b>${usd(price)}</b><small class="${cls(vs)}">${vs == null ? "" : pct(vs) + " vs usual"}</small></div></li>`;
+  }
+  $("#feed").innerHTML = html || `<li class="empty">No sales match.</li>`;
+  if (rows.length > state.feedShown) $("#feed").insertAdjacentHTML("beforeend", `<li style="display:block;border:0"><button class="more" id="more-feed">Show more (${rows.length - state.feedShown})</button></li>`);
+  $("#more-feed")?.addEventListener("click", (e) => { e.stopPropagation(); state.feedShown += 120; renderSales(); });
+  $("#feed").querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
+}
+
+// ---------- cards list ----------
+function vsPeak(c) { return c.cycle && c.cycle.peak ? c.now / c.cycle.peak : null; }
+function renderCards() {
+  chips($("#chips-cards"), state.cardsSeg, (k) => { state.cardsSeg = k; state.cardsShown = 80; renderCards(); });
+  const q = $("#q-cards").value.trim().toLowerCase(), sort = $("#sort-cards").value;
+  const key = { last: (c) => c.last_sale || "", chg30: (c) => c.chg30 ?? -9, now: (c) => c.now ?? 0, vspeak: (c) => vsPeak(c) ?? -9,
+                drawdown: (c) => -(c.cycle?.drawdown ?? 9), n30: (c) => c.n30,
+                deal: (c) => c.ask?.low && c.now ? -(c.ask.low / c.now) : -99 }[sort];
+  const rows = D.cards.filter((c) => matches(c, state.cardsSeg) && (!q || (c.name + " " + c.set).toLowerCase().includes(q)))
+    .sort((a, b) => (key(b) > key(a) ? 1 : key(b) < key(a) ? -1 : 0));
+  $("#cards").innerHTML = rows.slice(0, state.cardsShown).map((c) => {
+    const sub = sort === "vspeak" ? `${vsPeak(c) ? vsPeak(c).toFixed(1) + "× 2021 peak" : "no 2021 history"}`
+      : sort === "drawdown" ? `last bear ${pct(c.cycle?.drawdown)}`
+      : sort === "deal" ? (c.ask?.low ? `ask ${usd(c.ask.low)} (${pct(c.ask.low / c.now - 1)} vs recent sales)` : "no Buy It Now listed") : `${c.n30} sales / 30d · last ${c.last_sale ? fmtDay(c.last_sale) : "—"}`;
+    return `<li data-id="${esc(c.id)}"><img loading="lazy" src="${esc(c.img)}" alt="">
+      <div><div class="t">${esc(c.name)}${c.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div><div class="s">${esc(c.set)} · ${sub}</div></div>
+      <div class="p"><b>${usd(c.now)}</b><small class="${cls(c.chg30)}">${c.chg30 == null ? "" : pct(c.chg30) + " 30d"}</small></div></li>`;
+  }).join("") || `<li class="empty">No cards match.</li>`;
+  if (rows.length > state.cardsShown) $("#cards").insertAdjacentHTML("beforeend", `<li style="display:block;border:0"><button class="more" id="more-cards">Show more (${rows.length - state.cardsShown})</button></li>`);
+  $("#more-cards")?.addEventListener("click", (e) => { e.stopPropagation(); state.cardsShown += 120; renderCards(); });
+  $("#cards").querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
+}
+
+// ---------- card detail ----------
+function openCard(id) { location.hash = "card=" + encodeURIComponent(id); }
+function renderCard(id, range = "all") {
+  const c = byId[id]; const v = $("#view-card");
+  if (!c) { v.innerHTML = `<p class="empty">Card not found.</p>`; return; }
+  const cy = c.cycle || {};
+  v.innerHTML = `<button class="back" id="back">‹ Back</button>
+    <div class="card-head"><img src="${esc(c.img)}" alt="">
+      <div><h1>${esc(c.name)}</h1><div class="s">${esc(c.set)} · ${SEG_SHORT[c.segment]} · PSA 10</div>
+        <div class="stats">
+          <div><small>Now (median last 10 sales)</small><b>${usd(c.now)}</b></div>
+          <div><small>Last sale</small><b>${c.sales[0] ? usd(c.sales[0][1]) : "—"}</b> <small>${c.last_sale ? fmtDay(c.last_sale) : ""}</small></div>
+          <div><small>30 days vs 60 before</small><b class="${cls(c.chg30)}">${pct(c.chg30)}</b></div>
+          <div><small>Sales, last 30 days</small><b>${c.n30}</b></div>
+          <div><small>2021 peak (guide)</small><b>${usd(cy.peak)}</b> <small>${cy.peak_month ? fmtMonth(mts(cy.peak_month)) : ""}</small></div>
+          <div><small>Bear low (guide)</small><b>${usd(cy.low)}</b> <small class="down">${pct(cy.drawdown)}</small></div>
+          <div><small>Now vs 2021 peak</small><b>${vsPeak(c) ? vsPeak(c).toFixed(2) + "×" : "—"}</b></div>
+          <div><small>Guide, 12 months</small><b class="${cls(cy.chg12m)}">${pct(cy.chg12m)}</b></div>
+          ${c.ask ? `<div><small>Cheapest Buy It Now (US, incl. ship)</small><b>${c.ask.low ? `<a href="${esc(c.ask.url)}" target="_blank" rel="noopener">${usd(c.ask.low)}</a>` : "none"}</b> <small>${c.ask.n} listed</small></div>
+          <div><small>Next auction</small><b>${c.ask.next ? `<a href="${esc(c.ask.next[2])}" target="_blank" rel="noopener">${usd(c.ask.next[1])}</a>` : "none"}</b> <small>${c.ask.next ? "ends " + new Date(c.ask.next[0]).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : ""}</small></div>` : ""}
+        </div></div></div>
+    <div class="panel"><div class="panel-head"><h2>Price</h2>
+      <div class="seg-toggle" id="range-card"><button data-r="all">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button><button data-r="3">3M</button></div></div>
+      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel).</p>
+      <div class="chart-box tall"><canvas id="chart-card"></canvas></div>
+      ${c.ask ? `<p class="hint">Asks are live US eBay listings as of ${D.asks_at ? new Date(D.asks_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "the last update"}. Check the seller and photos: listings far under recent sales are often mislabeled or scams.</p>` : ""}
+      <div class="links"><a href="${esc(c.ebay)}" target="_blank" rel="noopener">eBay sold</a><a href="${esc(c.url)}" target="_blank" rel="noopener">PriceCharting</a></div></div>
+    <div class="panel"><div class="panel-head"><h2>Recent sales</h2></div>
+      <ul class="feed">${c.sales.slice(0, 40).map(([d, p, src, flag]) => `<li class="${flag ? "flag" : ""}" style="grid-template-columns:1fr auto;cursor:default">
+        <div><div class="t">${fmtDay(d)}, ${d.slice(0, 4)}</div><div class="s">${src === "t" ? "TCGplayer" : "eBay"}${flag ? " · flagged" : ""}</div></div>
+        <div class="p"><b>${usd(p)}</b></div></li>`).join("") || `<li class="empty">No sales recorded yet.</li>`}</ul></div>`;
+  $("#back").onclick = () => history.length > 1 ? history.back() : go("cards");
+  v.querySelectorAll("#range-card button").forEach((b) => { b.classList.toggle("on", b.dataset.r === String(range)); b.onclick = () => renderCard(id, b.dataset.r); });
+  const lastT = Math.max(...c.months.map(([m]) => mts(m)), ...c.sales.map(([d]) => dts(d)));
+  const min = range === "all" ? undefined : lastT - range * 30.4 * 864e5;
+  const color = segColor(c.segment);
+  const ds = [
+    { type: "line", label: "Guide", data: c.months.map(([m, p]) => ({ x: mts(m), y: p })), borderColor: color, borderWidth: 2, pointRadius: 0, tension: 0.2 },
+    { type: "scatter", label: "Sale", data: c.sales.filter((s) => !s[3]).map(([d, p]) => ({ x: dts(d), y: p, d })), backgroundColor: css("--ink"), pointRadius: 3 },
+    { type: "scatter", label: "Sale", data: c.sales.filter((s) => s[3]).map(([d, p]) => ({ x: dts(d), y: p, d, flag: 1 })), borderColor: css("--down"), backgroundColor: "transparent", pointRadius: 3.5 },
+  ];
+  draw("card", $("#chart-card"), { data: { datasets: ds }, options: baseOptions({ money: true, min }), plugins: [bearBand] });
+}
+
+// ---------- routing ----------
+function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "cycle") route(); }
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const view = h.startsWith("card=") ? "card" : ["sales", "cards"].includes(h) ? h : "cycle";
+  state.view = view;
+  document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view || (view === "card" && b.dataset.view === "cards")));
+  if (view === "cycle") renderCycle();
+  if (view === "sales") renderSales();
+  if (view === "cards") renderCards();
+  if (view === "card") renderCard(h.slice(5));
+  window.scrollTo(0, 0);
+}
+
+async function init() {
+  const r = await fetch("data.json?v=" + Date.now(), { cache: "no-store" });
+  D = await r.json();
+  D.cards.forEach((c) => byId[c.id] = c);
+  const upd = new Date(D.updated);
+  $("#updated").textContent = "updated " + upd.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => go(b.dataset.view));
+  document.querySelectorAll("#range-cycle button").forEach((b) => b.onclick = () => {
+    state.range = b.dataset.r === "all" ? "all" : +b.dataset.r;
+    document.querySelectorAll("#range-cycle button").forEach((x) => x.classList.toggle("on", x === b)); renderCycle();
+  });
+  $("#log-cycle").checked = state.log;
+  $("#log-cycle").onchange = (e) => { state.log = e.target.checked; store.set("log", state.log); renderCycle(); };
+  $("#q-sales").oninput = () => { state.feedShown = 80; renderSales(); };
+  $("#q-cards").oninput = () => { state.cardsShown = 80; renderCards(); };
+  $("#sort-cards").onchange = renderCards;
+  window.addEventListener("hashchange", route);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", route);
+  route();
+}
+init().catch((e) => { $("#updated").textContent = "couldn't load data"; console.error(e); });

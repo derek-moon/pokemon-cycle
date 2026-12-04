@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pokémon Cycle</title>
+<meta name="description" content="PSA 10 Pokémon market cycle: indexes, latest sales, card charts.">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cycle">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>Pokémon Cycle <span class="sub">PSA 10</span></div>
+  <div class="updated" id="updated">loading…</div>
+</header>
+
+<main>
+  <section id="view-cycle" class="view">
+    <div class="verdict" id="verdict"></div>
+    <div class="seg-grid" id="seg-grid"></div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Cycle chart</h2>
+        <div class="seg-toggle" id="range-cycle">
+          <button data-r="all" class="on">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button>
+        </div>
+      </div>
+      <p class="hint">Each line is a segment's PSA 10 index (monthly guide, median card, 2021 peak = 1.0). Shaded: last bear market.</p>
+      <div class="legend" id="legend-cycle"></div>
+      <div class="chart-box tall"><canvas id="chart-cycle"></canvas></div>
+      <label class="check"><input type="checkbox" id="log-cycle"> log scale</label>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Biggest movers, 30 days</h2></div>
+      <p class="hint">Median sale last 30 days vs the 60 before, cards with at least 3 recent sales.</p>
+      <div class="movers"><ul class="cards" id="movers-up"></ul><ul class="cards" id="movers-down"></ul></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Real sales index</h2></div>
+      <p class="hint">Same idea, from actual PSA 10 sales: each card's median sale per month. Fresher, noisier. Current month is partial.</p>
+      <div class="chart-box"><canvas id="chart-sales"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Last cycle, by segment</h2></div>
+      <div class="table-wrap"><table class="tbl" id="cycle-table"></table></div>
+    </div>
+  </section>
+
+  <section id="view-sales" class="view" hidden>
+    <div class="filters">
+      <input type="search" id="q-sales" placeholder="Search sales…" autocomplete="off">
+      <div class="chips" id="chips-sales"></div>
+    </div>
+    <ul class="feed" id="feed"></ul>
+  </section>
+
+  <section id="view-cards" class="view" hidden>
+    <div class="filters">
+      <input type="search" id="q-cards" placeholder="Search cards…" autocomplete="off">
+      <div class="chips" id="chips-cards"></div>
+      <select id="sort-cards">
+        <option value="last">Latest sale</option>
+        <option value="chg30">30-day change</option>
+        <option value="now">Price</option>
+        <option value="vspeak">vs 2021 peak</option>
+        <option value="drawdown">Last bear drop</option>
+        <option value="n30">Sales / 30 days</option>
+        <option value="deal">Cheapest ask vs recent sales</option>
+      </select>
+    </div>
+    <ul class="cards" id="cards"></ul>
+  </section>
+
+  <section id="view-card" class="view" hidden></section>
+</main>
+
+<nav class="tabs">
+  <button data-view="cycle" class="on"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 7-9"/><path d="M3 21h18"/></svg>Cycle</button>
+  <button data-view="sales"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sales</button>
+  <button data-view="cards"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6"/></svg>Cards</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
