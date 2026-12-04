@@ -1,6 +1,6 @@
 "use strict";
-const SEG_ORDER = ["vintage", "ecard", "jp", "ex", "swsh", "sv", "mega"];
-const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card" };
+const SEG_ORDER = ["vintage", "ecard", "jp", "ex", "dp", "hgss", "swsh", "sv", "mega"];
+const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", dp: "DP / Platinum", hgss: "HGSS", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card" };
 const TAGS = { rainbow: "Rainbow crystal", basket: "Check-in basket", mine: "My list" };
 // cycle phases shaded on charts (PriceCharting history starts Dec 2020, near the last top)
 const BANDS = [{ from: "2020-03", to: "2021-03", fill: "--bull", label: "COVID boom" },
@@ -23,7 +23,8 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 
 let D, byId = {}, charts = {};
 const state = { view: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: store.get("log", true), unit: store.get("unit2", "usd"), proj: store.get("proj", true),
-                salesSeg: "all", cardsSeg: "all", feedShown: 80, cardsShown: 80 };
+                salesSeg: "all", cardsSeg: "all", feedShown: 80, cardsShown: 80,
+                ecardSet: "all", ecardMode: "sales", ecardShown: 100 };
 
 // ---------- shared chart bits ----------
 const bearBand = {
@@ -199,6 +200,56 @@ function renderCards() {
   $("#cards").querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
 }
 
+// ---------- e-Card holos tab ----------
+const ECARD_SETS = [["all", "All"], ["Expedition", "Expedition"], ["Aquapolis", "Aquapolis"], ["Skyridge", "Skyridge"], ["crystal", "Crystals"]];
+const isCrystal = (c) => /#1[45]\d$/.test(c.name) && c.set !== "Expedition";
+const holoNum = (c) => { const m = c.name.match(/#(H?)(\d+)$/); return m ? (m[1] ? 0 : 1000) + +m[2] : 9999; };
+function renderEcard() {
+  const holos = D.cards.filter((c) => c.tags.includes("eholo"));
+  const pick = holos.filter((c) => state.ecardSet === "all" || (state.ecardSet === "crystal" ? isCrystal(c) : c.set === state.ecardSet));
+  const sales = pick.flatMap((c) => c.sales.map(([d, p, src, flag]) => ({ d, p, src, flag, c }))).sort((a, b) => b.d.localeCompare(a.d) || b.p - a.p);
+  const n30 = sales.filter((x) => (dts(D.today) - dts(x.d)) / 864e5 <= 30 && !x.flag).length;
+  $("#ecard-count").textContent = `${pick.length} holos · ${sales.length} sales on record`;
+  const seg = D.segments.ecard;
+  $("#ecard-stats").innerHTML = seg ? `
+    <div><small>Typical holo now</small><b>${usd(seg.median_now)}</b></div>
+    <div><small>vs 2021 peak</small><b>${seg.cycle.peak ? (seg.cycle.now / seg.cycle.peak).toFixed(1) + "×" : "—"}</b></div>
+    <div><small>30-day sales vs 60 before</small><b class="${cls(seg.chg30)}">${pct(seg.chg30, 1)}</b></div>
+    <div><small>Sales, last 30 days</small><b>${n30}</b></div>` : "";
+  if (seg) {
+    const n = (() => { const b = seg.cycle.now / seg.median_now; const conv = ([m, v]) => ({ x: mts(m), y: v / b }); return { pts: seg.guide.map(conv), proj: (seg.projection?.path || []).map(conv) }; })();
+    const ds = [{ label: "Typical holo", data: n.pts, borderColor: segColor("ecard"), borderWidth: 2.2, pointRadius: 0, tension: 0.25 },
+                { label: "Projected", proj: 1, data: n.proj, borderColor: segColor("ecard"), borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.3 }];
+    draw("ecard", $("#chart-ecard"), { type: "line", data: { datasets: ds }, options: baseOptions({ money: true, log: true }), plugins: [bearBand] });
+  }
+  $("#chips-ecard").innerHTML = ECARD_SETS.map(([k, n]) => `<button data-k="${k}" class="${k === state.ecardSet ? "on" : ""}">${n}</button>`).join("");
+  $("#chips-ecard").querySelectorAll("button").forEach((b) => b.onclick = () => { state.ecardSet = b.dataset.k; state.ecardShown = 100; renderEcard(); });
+  document.querySelectorAll("#mode-ecard button").forEach((b) => { b.classList.toggle("on", b.dataset.m === state.ecardMode);
+    b.onclick = () => { state.ecardMode = b.dataset.m; renderEcard(); }; });
+  $("#ecard-feed").hidden = state.ecardMode !== "sales"; $("#ecard-grid").hidden = state.ecardMode !== "holos";
+  if (state.ecardMode === "sales") {
+    let html = "", day = "";
+    for (const x of sales.slice(0, state.ecardShown)) {
+      if (x.d !== day) { day = x.d; html += `<li class="day">${fmtDay(x.d)}, ${x.d.slice(0, 4)}</li>`; }
+      html += `<li class="${x.flag ? "flag" : ""}" data-id="${esc(x.c.id)}"><img loading="lazy" src="${esc(x.c.img)}" alt="">
+        <div><div class="t">${esc(x.c.name)}</div><div class="s">${esc(x.c.set)} · ${x.src === "t" ? "TCGplayer" : "eBay"}${x.flag ? " · flagged" : ""}</div></div>
+        <div class="p"><b>${usd(x.p)}</b></div></li>`;
+    }
+    $("#ecard-feed").innerHTML = html || `<li class="empty">No sales yet.</li>`;
+    if (sales.length > state.ecardShown) $("#ecard-feed").insertAdjacentHTML("beforeend", `<li style="display:block;border:0"><button class="more" id="more-ecard">Show more (${sales.length - state.ecardShown})</button></li>`);
+    $("#more-ecard")?.addEventListener("click", (e) => { e.stopPropagation(); state.ecardShown += 200; renderEcard(); });
+    $("#ecard-feed").querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
+  } else {
+    const order = ["Expedition", "Aquapolis", "Skyridge"];
+    const grid = [...pick].sort((a, b) => order.indexOf(a.set) - order.indexOf(b.set) || holoNum(a) - holoNum(b));
+    $("#ecard-grid").innerHTML = grid.map((c) => `<div class="holo ${c.sales.length ? "" : "nosale"}" data-id="${esc(c.id)}">
+      <img loading="lazy" src="${esc(c.img)}" alt="">
+      <div class="t">${esc(c.name.replace(/ \[.*\]/, ""))}</div>
+      <div class="s">${c.now ? usd(c.now) : "no sales"}${c.last_sale ? " · " + fmtDay(c.last_sale) : ""}</div></div>`).join("");
+    $("#ecard-grid").querySelectorAll(".holo").forEach((el) => el.onclick = () => openCard(el.dataset.id));
+  }
+}
+
 // ---------- card detail ----------
 function openCard(id) { location.hash = "card=" + encodeURIComponent(id); }
 function renderCard(id, range = "all") {
@@ -254,13 +305,14 @@ function renderCard(id, range = "all") {
 function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "cycle") route(); }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const view = h.startsWith("card=") ? "card" : ["sales", "cards"].includes(h) ? h : "cycle";
+  const view = h.startsWith("card=") ? "card" : ["sales", "cards", "ecard"].includes(h) ? h : "cycle";
   state.view = view;
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view || (view === "card" && b.dataset.view === "cards")));
   if (view === "cycle") renderCycle();
   if (view === "sales") renderSales();
   if (view === "cards") renderCards();
+  if (view === "ecard") renderEcard();
   if (view === "card") renderCard(h.slice(5));
   window.scrollTo(0, 0);
 }

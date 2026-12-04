@@ -2,7 +2,7 @@
   --bg: #f6f5f1; --panel: #ffffff; --ink: #1a1c20; --muted: #6b7078; --line: #e4e2dc;
   --up: #0f8a4f; --down: #c8372d; --accent: #e8b931; --shade: rgba(200, 55, 45, 0.07);
   --chip: #ecebe6; --bull: rgba(15, 138, 79, 0.07); --chip-on: #1a1c20; --chip-on-ink: #fff;
-  --vintage: #d9822b; --ecard: #7b5cd6; --ex: #2a9d8f; --swsh: #3b82f6; --sv: #e0457b; --mega: #64748b; --jp: #b4532a;
+  --vintage: #d9822b; --ecard: #7b5cd6; --ex: #2a9d8f; --swsh: #3b82f6; --sv: #e0457b; --mega: #64748b; --jp: #b4532a; --dp: #0ea5b7; --hgss: #a3a830;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -120,3 +120,11 @@ h2 { font-size: 16px; margin: 0; }
 .howto b { color: var(--ink); }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; }
 .sw.red { background: rgba(200, 55, 45, .45); } .sw.green { background: rgba(15, 138, 79, .45); }
+.holo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; margin-top: 6px; }
+@media (min-width: 720px) { .holo-grid { grid-template-columns: repeat(6, 1fr); } }
+.holo { cursor: pointer; font-variant-numeric: tabular-nums; }
+.holo img { width: 100%; aspect-ratio: 63 / 88; object-fit: cover; border-radius: 6px; background: var(--chip); display: block; }
+.holo .t { font-size: 12.5px; font-weight: 600; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.holo .s { font-size: 11.5px; color: var(--muted); }
+.holo.nosale img { opacity: .55; }
+.tabs button { padding: 4px 10px; }
