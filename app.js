@@ -127,7 +127,7 @@ function renderCycle() {
   opt.scales.y.title = { display: true, text: state.unit === "usd" ? "typical PSA 10 in the era (median card)" : "× 2021 peak  (¹ × launch)", color: css("--muted"), font: { size: 11 } };
   draw("cycle", $("#chart-cycle"), { type: "line", data: { datasets: ds }, options: opt, plugins: [bearBand] });
   $("#proj-notes").innerHTML = state.proj ? shown.filter((k) => D.segments[k].projection?.basis).map((k) =>
-    `<li><i style="background:${segColor(k)}"></i><b>${SEG_SHORT[k]}:</b> ${esc(D.segments[k].projection.basis)}${D.segments[k].last_cycle_from !== k ? " (No 2021 history; uses Sword & Shield's last cycle.)" : ""}</li>`).join("") : "";
+    `<li><i style="background:${segColor(k)}"></i><b>${SEG_SHORT[k]}:</b> ${esc(D.segments[k].projection.basis)}${D.segments[k].last_cycle_from !== k ? ` (Not enough of its own 2021–24 history; uses ${SEG_SHORT[D.segments[k].last_cycle_from]}'s last cycle.)` : ""}</li>`).join("") : "";
   // long view (Google Trends back to 2016)
   if (D.trends?.length) {
     const to = baseOptions({ min: mts(D.trends[0][0]) }); to.scales.y.ticks.callback = (v) => v; to.plugins.tooltip.callbacks.label = (it) => `searches: ${it.parsed.y}`;
