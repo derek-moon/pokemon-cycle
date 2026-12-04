@@ -94,14 +94,29 @@
       <div class="panel-head"><h2>e-Card holos</h2><span class="hint" id="ecard-count"></span></div>
       <p class="hint">Every English e-Card holo (Expedition, Aquapolis, Skyridge, crystals included), PSA 10. Line = typical holo's price; dotted = projected bottom.</p>
       <div class="stats" id="ecard-stats"></div>
-      <div class="chart-box"><canvas id="chart-ecard"></canvas></div>
+      <div class="chart-box"><canvas id="ecard-chart"></canvas></div>
     </div>
     <div class="filters">
-      <div class="chips" id="chips-ecard"></div>
-      <div class="seg-toggle" id="mode-ecard"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All holos</button></div>
+      <div class="chips" id="ecard-chips"></div>
+      <div class="seg-toggle" id="ecard-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All holos</button></div>
     </div>
     <ul class="feed" id="ecard-feed"></ul>
     <div class="holo-grid" id="ecard-grid" hidden></div>
+  </section>
+
+  <section id="view-jecard" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Japanese e-Card holos</h2><span class="hint" id="jecard-count"></span></div>
+      <p class="hint">Every Japanese e-Card holo, unlimited and 1st Edition (Base Expansion Pack, Town on No Map, Wind from the Sea, Split Earth, Mysterious Mountains, crystals included), PSA 10. Chart = the Japanese e-Card &amp; VS era. Line = typical holo's price; dotted = projected bottom.</p>
+      <div class="stats" id="jecard-stats"></div>
+      <div class="chart-box"><canvas id="jecard-chart"></canvas></div>
+    </div>
+    <div class="filters">
+      <div class="chips" id="jecard-chips"></div>
+      <div class="seg-toggle" id="jecard-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All holos</button></div>
+    </div>
+    <ul class="feed" id="jecard-feed"></ul>
+    <div class="holo-grid" id="jecard-grid" hidden></div>
   </section>
 
   <section id="view-card" class="view" hidden></section>
@@ -112,6 +127,7 @@
   <button data-view="sales"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sales</button>
   <button data-view="cards"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6"/></svg>Cards</button>
   <button data-view="ecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><path d="M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg>e-Card</button>
+  <button data-view="jecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><circle cx="12" cy="10" r="3"/></svg>JP e-Card</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
