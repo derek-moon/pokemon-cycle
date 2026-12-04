@@ -286,7 +286,7 @@ async function renderLive(key, cfg, st, pick) {
   $k("live-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { st.live = b.dataset.k; renderLive(key, cfg, st, pick); });
   const left = (iso) => { const m = (new Date(iso) - Date.now()) / 60e3; return m < 0 ? "ended" : m < 60 ? Math.round(m) + "m left" : m < 2880 ? Math.round(m / 60) + "h left" : Math.round(m / 1440) + "d left"; };
   $k("live-list").innerHTML = rows.map((x) => {
-    const sh = x.share == null ? "" : `<small class="${x.share <= L.deal_share ? "up" : x.share > 1.15 ? "down" : ""}">${Math.round(x.share * 100)}% of mkt</small>`;
+    const sh = x.share == null ? "" : `<small class="${x.kind === "auction" ? "" : x.share <= L.deal_share ? "up" : x.share > 1.15 ? "down" : ""}">${x.kind === "auction" ? "bid " : ""}${Math.round(x.share * 100)}% of mkt</small>`;
     const sub = x.kind === "auction" ? `${left(x.ends)} · ${x.bids} bid${x.bids === 1 ? "" : "s"}` : `Buy It Now${x.offer ? " · or offer" : ""}`;
     return `<li class="live-row"><a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.photo || x.img)}" alt="">
       <div><div class="t">${esc(x.name)}</div><div class="s">${esc(x.set)} · ${sub}${x.market ? " · mkt " + usd(x.market) : ""}</div></div>
