@@ -1,19 +1,19 @@
 :root {
   --bg: #f6f5f1; --panel: #ffffff; --ink: #1a1c20; --muted: #6b7078; --line: #e4e2dc;
   --up: #0f8a4f; --down: #c8372d; --accent: #e8b931; --shade: rgba(200, 55, 45, 0.07);
-  --chip: #ecebe6; --chip-on: #1a1c20; --chip-on-ink: #fff;
+  --chip: #ecebe6; --bull: rgba(15, 138, 79, 0.07); --chip-on: #1a1c20; --chip-on-ink: #fff;
   --vintage: #d9822b; --ecard: #7b5cd6; --ex: #2a9d8f; --swsh: #3b82f6; --sv: #e0457b; --mega: #64748b; --jp: #b4532a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f1115; --panel: #171a20; --ink: #eceef2; --muted: #9097a3; --line: #262a33;
-    --up: #34c37f; --down: #f0675c; --shade: rgba(240, 103, 92, 0.09);
+    --up: #34c37f; --down: #f0675c; --shade: rgba(240, 103, 92, 0.09); --bull: rgba(52, 195, 127, 0.08);
     --chip: #222630; --chip-on: #eceef2; --chip-on-ink: #0f1115;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f1115; --panel: #171a20; --ink: #eceef2; --muted: #9097a3; --line: #262a33;
-  --up: #34c37f; --down: #f0675c; --shade: rgba(240, 103, 92, 0.09);
+  --up: #34c37f; --down: #f0675c; --shade: rgba(240, 103, 92, 0.09); --bull: rgba(52, 195, 127, 0.08);
   --chip: #222630; --chip-on: #eceef2; --chip-on-ink: #0f1115;
 }
 * { box-sizing: border-box; }
@@ -112,3 +112,11 @@ h2 { font-size: 16px; margin: 0; }
 @media (min-width: 720px) { .chart-box { height: 300px; } .chart-box.tall { height: 400px; } .stats { grid-template-columns: repeat(4, 1fr); } }
 .movers { display: grid; grid-template-columns: 1fr; gap: 0 18px; }
 @media (min-width: 720px) { .movers { grid-template-columns: 1fr 1fr; } }
+.proj-notes { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.proj-notes li { margin: 6px 0; padding-left: 16px; position: relative; }
+.proj-notes li i { position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%; }
+.proj-notes b { color: var(--ink); }
+.howto { font-size: 13px; color: var(--muted); background: var(--chip); border-radius: 10px; padding: 9px 11px; margin: 6px 0 10px; }
+.howto b { color: var(--ink); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; }
+.sw.red { background: rgba(200, 55, 45, .45); } .sw.green { background: rgba(15, 138, 79, .45); }

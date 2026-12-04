@@ -1,8 +1,11 @@
 "use strict";
 const SEG_ORDER = ["vintage", "ecard", "jp", "ex", "swsh", "sv", "mega"];
 const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card" };
-const TAGS = { rainbow: "Rainbow crystal", cute: "Cute", basket: "Check-in basket" };
-const BEAR = ["2021-03", "2024-03"]; // last bear market, shaded on charts
+const TAGS = { rainbow: "Rainbow crystal", basket: "Check-in basket", mine: "My list" };
+// cycle phases shaded on charts (PriceCharting history starts Dec 2020, near the last top)
+const BANDS = [{ from: "2020-03", to: "2021-03", fill: "--bull", label: "COVID boom" },
+               { from: "2021-03", to: "2024-03", fill: "--shade", label: "last bear market" },
+               { from: "2024-03", to: null, fill: "--bull", label: "bull run" }];
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const segColor = (k) => css("--" + k);
 const $ = (s) => document.querySelector(s);
@@ -19,18 +22,26 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 let D, byId = {}, charts = {};
-const state = { view: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: store.get("log", true),
+const state = { view: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: store.get("log", true), unit: store.get("unit2", "usd"), proj: store.get("proj", true),
                 salesSeg: "all", cardsSeg: "all", feedShown: 80, cardsShown: 80 };
 
 // ---------- shared chart bits ----------
 const bearBand = {
-  id: "bear",
+  id: "bands",
   beforeDatasetsDraw(chart) {
     const x = chart.scales.x, a = chart.chartArea; if (!x) return;
-    const x0 = Math.max(x.getPixelForValue(mts(BEAR[0])), a.left), x1 = Math.min(x.getPixelForValue(mts(BEAR[1])), a.right);
-    if (x1 <= x0) return;
-    const c = chart.ctx; c.save(); c.fillStyle = css("--shade"); c.fillRect(x0, a.top, x1 - x0, a.bottom - a.top);
-    c.fillStyle = css("--muted"); c.font = "11px -apple-system, sans-serif"; c.fillText("last bear market", x0 + 4, a.top + 12); c.restore();
+    const c = chart.ctx; c.save(); c.font = "11px -apple-system, sans-serif";
+    for (const b of BANDS) {
+      const x0 = Math.max(x.getPixelForValue(mts(b.from)), a.left);
+      const x1 = Math.min(b.to ? x.getPixelForValue(mts(b.to)) : x.getPixelForValue(dts(D.today)), a.right);
+      if (x1 <= x0) continue;
+      c.fillStyle = css(b.fill); c.fillRect(x0, a.top, x1 - x0, a.bottom - a.top);
+      if (x1 - x0 > 60) { c.fillStyle = css("--muted"); c.fillText(b.label, x0 + 4, a.top + 12); }
+    }
+    const t = x.getPixelForValue(dts(D.today));
+    if (t > a.left && t < a.right) { c.strokeStyle = css("--muted"); c.setLineDash([2, 3]); c.beginPath(); c.moveTo(t, a.top); c.lineTo(t, a.bottom); c.stroke();
+      c.fillStyle = css("--muted"); c.fillText("today", t + 3, a.bottom - 4); }
+    c.restore();
   },
 };
 function baseOptions({ log = false, money = false, min } = {}) {
@@ -40,6 +51,7 @@ function baseOptions({ log = false, money = false, min } = {}) {
     plugins: { legend: { display: false }, tooltip: { callbacks: {
       title: (it) => it.length ? (it[0].raw.d ? fmtDay(it[0].raw.d) : fmtMonth(it[0].parsed.x)) : "",
       label: (it) => `${it.dataset.label}: ${money ? usd(it.parsed.y) : it.parsed.y.toFixed(2) + "×"}${it.raw.flag ? " (flagged)" : ""}`,
+      filter: (it) => !(it.dataset.proj && it.dataIndex === 0),
     } } },
     scales: {
       x: { type: "linear", min, grid: { color: grid }, ticks: { color: ink, maxTicksLimit: 6, callback: (v) => fmtMonth(v) } },
@@ -55,8 +67,11 @@ function draw(key, canvas, config) {
 
 // ---------- cycle view ----------
 function normalized(seg) {
-  const s = D.segments[seg], base = s.cycle.peak || (s.guide[0] && s.guide[0][1]) || 1;
-  return { base, pts: s.guide.map(([m, v]) => ({ x: mts(m), y: v / base })) };
+  const s = D.segments[seg];
+  // "x 2021 peak" (or x launch), or dollars: the index scaled so today = the median card's price now
+  const base = state.unit === "usd" && s.median_now ? s.cycle.now / s.median_now : (s.cycle.peak || (s.guide[0] && s.guide[0][1]) || 1);
+  const conv = ([m, v]) => ({ x: mts(m), y: v / base });
+  return { base, pts: s.guide.map(conv), proj: (s.projection?.path || []).map(conv) };
 }
 function renderCycle() {
   const segs = SEG_ORDER.filter((k) => D.segments[k]);
@@ -100,13 +115,24 @@ function renderCycle() {
   });
   const last = Math.max(...segs.flatMap((k) => D.segments[k].guide.map(([m]) => mts(m))));
   const min = state.range === "all" ? undefined : last - state.range * 30.4 * 864e5;
-  const ds = segs.filter((k) => !state.hidden.has(k)).map((k) => ({
-    label: SEG_SHORT[k], data: normalized(k).pts, borderColor: segColor(k), backgroundColor: segColor(k),
-    borderWidth: 2.2, pointRadius: 0, tension: 0.25,
-  }));
-  const opt = baseOptions({ log: state.log, min });
-  opt.scales.y.title = { display: true, text: "× 2021 peak  (¹ × launch)", color: css("--muted"), font: { size: 11 } };
+  const shown = segs.filter((k) => !state.hidden.has(k));
+  const ds = shown.flatMap((k) => {
+    const n = normalized(k);
+    return [{ label: SEG_SHORT[k], data: n.pts, borderColor: segColor(k), backgroundColor: segColor(k), borderWidth: 2.2, pointRadius: 0, tension: 0.25 },
+            ...(state.proj && n.proj.length ? [{ label: SEG_SHORT[k] + " (projected)", proj: 1, data: n.proj, borderColor: segColor(k), backgroundColor: segColor(k),
+              borderWidth: 2, borderDash: [5, 4], pointRadius: 0, tension: 0.3 }] : [])];
+  });
+  const opt = baseOptions({ log: state.log, min, money: state.unit === "usd" });
+  opt.scales.y.title = { display: true, text: state.unit === "usd" ? "typical PSA 10 in the era (median card)" : "× 2021 peak  (¹ × launch)", color: css("--muted"), font: { size: 11 } };
   draw("cycle", $("#chart-cycle"), { type: "line", data: { datasets: ds }, options: opt, plugins: [bearBand] });
+  $("#proj-notes").innerHTML = state.proj ? shown.filter((k) => D.segments[k].projection?.basis).map((k) =>
+    `<li><i style="background:${segColor(k)}"></i><b>${SEG_SHORT[k]}:</b> ${esc(D.segments[k].projection.basis)}${D.segments[k].last_cycle_from !== k ? " (No 2021 history; uses Sword & Shield's last cycle.)" : ""}</li>`).join("") : "";
+  // long view (Google Trends back to 2016)
+  if (D.trends?.length) {
+    const to = baseOptions({ min: mts(D.trends[0][0]) }); to.scales.y.ticks.callback = (v) => v; to.plugins.tooltip.callbacks.label = (it) => `searches: ${it.parsed.y}`;
+    draw("trends", $("#chart-trends"), { type: "line", data: { datasets: [{ label: "Searches", data: D.trends.map(([m, v]) => ({ x: mts(m), y: v })),
+      borderColor: css("--accent"), backgroundColor: css("--accent"), borderWidth: 2, pointRadius: 0, tension: 0.25 }] }, options: to, plugins: [bearBand] });
+  }
   // real sales index
   const sds = segs.filter((k) => !state.hidden.has(k) && D.segments[k].sales.length > 1).map((k) => {
     const s = D.segments[k].sales; const b = s[0][1];
@@ -124,7 +150,9 @@ function renderCycle() {
 
 // ---------- sales feed ----------
 function chips(el, current, onPick, withTags = true) {
-  const opts = [["all", "All"], ...SEG_ORDER.filter((k) => D.segments[k]).map((k) => [k, SEG_SHORT[k]]), ...(withTags ? Object.entries(TAGS) : [])];
+  const present = new Set(D.cards.flatMap((c) => c.tags));
+  const opts = [["all", "All"], ...SEG_ORDER.filter((k) => D.segments[k]).map((k) => [k, SEG_SHORT[k]]),
+                ...(withTags ? Object.entries(TAGS).filter(([k]) => present.has(k)) : [])];
   el.innerHTML = opts.map(([k, n]) => `<button data-k="${k}" class="${k === current ? "on" : ""}">${n}</button>`).join("");
   el.querySelectorAll("button").forEach((b) => b.onclick = () => onPick(b.dataset.k));
 }
@@ -189,12 +217,13 @@ function renderCard(id, range = "all") {
           <div><small>Bear low (guide)</small><b>${usd(cy.low)}</b> <small class="down">${pct(cy.drawdown)}</small></div>
           <div><small>Now vs 2021 peak</small><b>${vsPeak(c) ? vsPeak(c).toFixed(2) + "×" : "—"}</b></div>
           <div><small>Guide, 12 months</small><b class="${cls(cy.chg12m)}">${pct(cy.chg12m)}</b></div>
+          ${D.segments[c.segment]?.projection?.from_now != null && c.now ? `<div><small>Projected bottom (${fmtMonth(mts(D.segments[c.segment].projection.bottom_month))})</small><b>${usd(c.now * (1 + D.segments[c.segment].projection.from_now))}</b> <small class="down">${pct(D.segments[c.segment].projection.from_now)}</small></div>` : ""}
           ${c.ask ? `<div><small>Cheapest Buy It Now (US, incl. ship)</small><b>${c.ask.low ? `<a href="${esc(c.ask.url)}" target="_blank" rel="noopener">${usd(c.ask.low)}</a>` : "none"}</b> <small>${c.ask.n} listed</small></div>
           <div><small>Next auction</small><b>${c.ask.next ? `<a href="${esc(c.ask.next[2])}" target="_blank" rel="noopener">${usd(c.ask.next[1])}</a>` : "none"}</b> <small>${c.ask.next ? "ends " + new Date(c.ask.next[0]).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : ""}</small></div>` : ""}
         </div></div></div>
     <div class="panel"><div class="panel-head"><h2>Price</h2>
       <div class="seg-toggle" id="range-card"><button data-r="all">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button><button data-r="3">3M</button></div></div>
-      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel).</p>
+      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel). Dotted: projected path, this card's price moved like its era's projection.</p>
       <div class="chart-box tall"><canvas id="chart-card"></canvas></div>
       ${c.ask ? `<p class="hint">Asks are live US eBay listings as of ${D.asks_at ? new Date(D.asks_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "the last update"}. Check the seller and photos: listings far under recent sales are often mislabeled or scams.</p>` : ""}
       <div class="links"><a href="${esc(c.ebay)}" target="_blank" rel="noopener">eBay sold</a><a href="${esc(c.url)}" target="_blank" rel="noopener">PriceCharting</a></div></div>
@@ -212,6 +241,12 @@ function renderCard(id, range = "all") {
     { type: "scatter", label: "Sale", data: c.sales.filter((s) => !s[3]).map(([d, p]) => ({ x: dts(d), y: p, d })), backgroundColor: css("--ink"), pointRadius: 3 },
     { type: "scatter", label: "Sale", data: c.sales.filter((s) => s[3]).map(([d, p]) => ({ x: dts(d), y: p, d, flag: 1 })), borderColor: css("--down"), backgroundColor: "transparent", pointRadius: 3.5 },
   ];
+  const sp = D.segments[c.segment]?.projection;
+  if (sp?.path?.length && c.now) {
+    const p0 = sp.path[0][1];
+    ds.push({ type: "line", label: "Projected", proj: 1, data: sp.path.map(([m, v]) => ({ x: mts(m), y: c.now * v / p0 })),
+              borderColor: color, borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.3 });
+  }
   draw("card", $("#chart-card"), { data: { datasets: ds }, options: baseOptions({ money: true, min }), plugins: [bearBand] });
 }
 
@@ -241,6 +276,11 @@ async function init() {
     state.range = b.dataset.r === "all" ? "all" : +b.dataset.r;
     document.querySelectorAll("#range-cycle button").forEach((x) => x.classList.toggle("on", x === b)); renderCycle();
   });
+  $("#proj-cycle").checked = state.proj;
+  $("#proj-cycle").onchange = (e) => { state.proj = e.target.checked; store.set("proj", state.proj); renderCycle(); };
+  document.querySelectorAll("#unit-cycle button").forEach((b) => { b.classList.toggle("on", b.dataset.u === state.unit); b.onclick = () => {
+    state.unit = b.dataset.u; store.set("unit2", state.unit);
+    document.querySelectorAll("#unit-cycle button").forEach((x) => x.classList.toggle("on", x === b)); renderCycle(); }; });
   $("#log-cycle").checked = state.log;
   $("#log-cycle").onchange = (e) => { state.log = e.target.checked; store.set("log", state.log); renderCycle(); };
   $("#q-sales").oninput = () => { state.feedShown = 80; renderSales(); };

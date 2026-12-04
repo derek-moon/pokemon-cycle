@@ -33,10 +33,20 @@
           <button data-r="all" class="on">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button>
         </div>
       </div>
-      <p class="hint">Each line is a segment's PSA 10 index (monthly guide, median card, 2021 peak = 1.0). Shaded: last bear market.</p>
+      <div class="howto"><b>How to read this:</b> each colored line is one era of cards. In <b>$</b> mode it's what a typical PSA 10 from that era sells for, month by month.
+        <span class="sw red"></span> red = the 2021–24 crash. <span class="sw green"></span> green = the run since. <b>Dotted</b> = my best guess of where it bottoms next. Tap a line's name to hide it.</div>
+      <div class="seg-toggle" id="unit-cycle" style="margin-bottom:8px"><button data-u="usd">$ typical card</button><button data-u="x">× 2021 peak</button></div>
       <div class="legend" id="legend-cycle"></div>
       <div class="chart-box tall"><canvas id="chart-cycle"></canvas></div>
       <label class="check"><input type="checkbox" id="log-cycle"> log scale</label>
+      <label class="check" style="margin-left:14px"><input type="checkbox" id="proj-cycle"> projection</label>
+      <ul class="proj-notes" id="proj-notes"></ul>
+      <p class="hint">The projection is a best guess, not a forecast: last cycle's depth and length per era, made shallower when sale prices and volume are rising and deeper when they're falling. It updates every day with new sales.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Long view: hype since 2016</h2></div>
+      <p class="hint">Google searches for "pokemon cards" in the US (100 = the all-time peak). Price history only goes back to Dec 2020, so this is how you see the whole first boom: the build-up, the COVID spike, the crash and now.</p>
+      <div class="chart-box"><canvas id="chart-trends"></canvas></div>
     </div>
     <div class="panel">
       <div class="panel-head"><h2>Biggest movers, 30 days</h2></div>
