@@ -113,10 +113,15 @@
     </div>
     <div class="filters">
       <div class="chips" id="jecard-chips"></div>
-      <div class="seg-toggle" id="jecard-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All holos</button></div>
+      <div class="seg-toggle" id="jecard-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All holos</button><button data-m="live">Live eBay</button></div>
     </div>
     <ul class="feed" id="jecard-feed"></ul>
     <div class="holo-grid" id="jecard-grid" hidden></div>
+    <div id="jecard-live" hidden>
+      <p class="hint" id="jecard-live-head"></p>
+      <div class="chips" id="jecard-live-chips"></div>
+      <ul class="feed" id="jecard-live-list"></ul>
+    </div>
   </section>
 
   <section id="view-card" class="view" hidden></section>
