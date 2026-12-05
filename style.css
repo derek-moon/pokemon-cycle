@@ -124,3 +124,9 @@ h2 { font-size: 16px; margin: 0; }
 [hidden] { display: none !important; }  /* .holo-grid etc. set display, which beat the hidden attribute */
 .tabs button { padding: 4px 2px; font-size: 10.5px; }
 :root { --sealed: #e8b931; }
+/* JP e-Card is the main tab: centered, bigger, raised */
+.tabs button.main { position: relative; top: -14px; flex: 1.25; }
+.tabs button.main svg { width: 30px; height: 30px; padding: 11px; box-sizing: content-box; border-radius: 50%;
+  background: var(--ecard); color: #130b1f; box-shadow: 0 4px 14px rgba(169, 139, 255, .45); }
+.tabs button.main.on { color: var(--ink); }
+.tabs button.main.on svg { background: var(--chip-on); }
