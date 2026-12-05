@@ -297,12 +297,45 @@ async function renderLive(key, cfg, st, pick) {
   }).join("") || `<li class="empty">${st.live === "deal" ? "No Buy It Nows under market right now." : "Nothing live right now."}</li>`;
 }
 
+// One card's own projection from its bull-run high and latest 3 sales: base case = the average of this card's
+// own last-cycle drop and its era's typical card's, times today's momentum; bad case = the era's worst 10%.
+const med = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+const addM = (m, k) => { const [y, mo] = m.split("-").map(Number), n = y * 12 + mo - 1 + k; return `${Math.floor(n / 12)}-${String(n % 12 + 1).padStart(2, "0")}`; };
+function cardProj(c) {
+  const sp = D.segments[c.segment]?.projection;
+  const clean = c.sales.filter((s) => !s[3]);
+  if (!sp?.depth || clean.length < 3) return null;
+  const byMonth = {};
+  clean.forEach(([d, p]) => (byMonth[d.slice(0, 7)] ||= []).push(p));
+  let high = 0, highM = null;
+  const bull = (m) => m >= (c.cycle?.low_month || "2024-01");
+  Object.entries(byMonth).forEach(([m, ps]) => { const v = med(ps); if (bull(m) && v > high) [high, highM] = [v, m]; });
+  c.months.forEach(([m, v]) => { if (bull(m) && v > high) [high, highM] = [v, m]; });
+  if (!high) return null;
+  const start = med(clean.slice(0, 3).map((s) => s[1]));
+  const nowM = D.today.slice(0, 7);
+  // half this card's own last-cycle drop, half its era's typical card, then today's momentum
+  const own = c.cycle?.drawdown;
+  const depth = own != null && sp.base_dd != null ? Math.max(((own + sp.base_dd) / 2) * sp.factor, -0.85) : sp.depth;
+  let base = high * (1 + depth), bad = high * (1 + Math.min(sp.worst, depth)), note = "";
+  if (start <= base) { note = "Latest sales are already at or below the base-case bottom."; base = start; }
+  if (start <= bad) bad = start * 0.9;
+  let botM = addM(highM, sp.months_down);
+  if (botM < addM(nowM, 4)) botM = addM(nowM, 4);
+  const n = (+botM.slice(0, 4) * 12 + +botM.slice(5)) - (+nowM.slice(0, 4) * 12 + +nowM.slice(5));
+  const path = (to) => { const out = [{ x: mts(nowM), y: start }];
+    for (let k = 1; k <= n; k++) out.push({ x: mts(addM(nowM, k)), y: start + (to - start) * (1 - Math.cos(Math.PI * k / n)) / 2 });
+    for (let k = 1; k <= 12; k++) out.push({ x: mts(addM(botM, k)), y: to });
+    return out; };
+  return { high, highM, start, base, bad, botM, note, basePath: path(base), badPath: path(bad) };
+}
+
 // ---------- card detail ----------
 function openCard(id) { location.hash = "card=" + encodeURIComponent(id); }
 function renderCard(id, range = "all") {
   const c = byId[id]; const v = $("#view-card");
   if (!c) { v.innerHTML = `<p class="empty">Card not found.</p>`; return; }
-  const cy = c.cycle || {};
+  const cy = c.cycle || {}; const cp = cardProj(c);
   v.innerHTML = `<button class="back" id="back">‹ Back</button>
     <div class="card-head"><img src="${esc(c.img)}" alt="">
       <div><h1>${esc(c.name)}</h1><div class="s">${esc(c.set)} · ${SEG_SHORT[c.segment]} · PSA 10</div>
@@ -315,13 +348,15 @@ function renderCard(id, range = "all") {
           <div><small>Bear low (guide)</small><b>${usd(cy.low)}</b> <small class="down">${pct(cy.drawdown)}</small></div>
           <div><small>Now vs 2021 peak</small><b>${vsPeak(c) ? vsPeak(c).toFixed(2) + "×" : "—"}</b></div>
           <div><small>Guide, 12 months</small><b class="${cls(cy.chg12m)}">${pct(cy.chg12m)}</b></div>
-          ${D.segments[c.segment]?.projection?.from_now != null && c.now ? `<div><small>Projected bottom (${fmtMonth(mts(D.segments[c.segment].projection.bottom_month))})</small><b>${usd(c.now * (1 + D.segments[c.segment].projection.from_now))}</b> <small class="down">${pct(D.segments[c.segment].projection.from_now)}</small></div>` : ""}
+          ${cp ? `<div><small>Projected bottom, ${fmtMonth(mts(cp.botM))}</small><b>${usd(cp.base)}</b> <small class="down">${pct(cp.base / cp.high - 1)} from high</small></div>
+          <div><small>Bad case (worst 10% last cycle)</small><b>${usd(cp.bad)}</b> <small class="down">${pct(cp.bad / cp.high - 1)}</small></div>
+          <div><small>Bull-run high (sales)</small><b>${usd(cp.high)}</b> <small>${fmtMonth(mts(cp.highM))}</small></div>` : ""}
           ${c.ask ? `<div><small>Cheapest Buy It Now (US, incl. ship)</small><b>${c.ask.low ? `<a href="${esc(c.ask.url)}" target="_blank" rel="noopener">${usd(c.ask.low)}</a>` : "none"}</b> <small>${c.ask.n} listed</small></div>
           <div><small>Next auction</small><b>${c.ask.next ? `<a href="${esc(c.ask.next[2])}" target="_blank" rel="noopener">${usd(c.ask.next[1])}</a>` : "none"}</b> <small>${c.ask.next ? "ends " + new Date(c.ask.next[0]).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : ""}</small></div>` : ""}
         </div></div></div>
     <div class="panel"><div class="panel-head"><h2>Price</h2>
       <div class="seg-toggle" id="range-card"><button data-r="all">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button><button data-r="3">3M</button></div></div>
-      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel). Dotted: projected path, this card's price moved like its era's projection.</p>
+      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel). Dashed: projected path from this card's latest sales down to its base-case bottom (its bull-run high cut by the average of its own last-cycle drop and a typical card in its era, adjusted for today's momentum). Red dotted: bad case (how far the worst 10% fell).${cp?.note ? " " + cp.note : ""}</p>
       <div class="chart-box tall"><canvas id="chart-card"></canvas></div>
       ${c.ask ? `<p class="hint">Asks are live US eBay listings as of ${D.asks_at ? new Date(D.asks_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "the last update"}. Check the seller and photos: listings far under recent sales are often mislabeled or scams.</p>` : ""}
       <div class="links"><a href="${esc(c.ebay)}" target="_blank" rel="noopener">eBay sold</a><a href="${esc(c.url)}" target="_blank" rel="noopener">PriceCharting</a></div></div>
@@ -339,11 +374,9 @@ function renderCard(id, range = "all") {
     { type: "scatter", label: "Sale", data: c.sales.filter((s) => !s[3]).map(([d, p]) => ({ x: dts(d), y: p, d })), backgroundColor: css("--ink"), pointRadius: 3 },
     { type: "scatter", label: "Sale", data: c.sales.filter((s) => s[3]).map(([d, p]) => ({ x: dts(d), y: p, d, flag: 1 })), borderColor: css("--down"), backgroundColor: "transparent", pointRadius: 3.5 },
   ];
-  const sp = D.segments[c.segment]?.projection;
-  if (sp?.path?.length && c.now) {
-    const p0 = sp.path[0][1];
-    ds.push({ type: "line", label: "Projected", proj: 1, data: sp.path.map(([m, v]) => ({ x: mts(m), y: c.now * v / p0 })),
-              borderColor: color, borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.3 });
+  if (cp) {
+    ds.push({ type: "line", label: "Projected", proj: 1, data: cp.basePath, borderColor: color, borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.3 });
+    ds.push({ type: "line", label: "Bad case", proj: 1, data: cp.badPath, borderColor: css("--down"), borderDash: [2, 4], borderWidth: 1.6, pointRadius: 0, tension: 0.3 });
   }
   draw("card", $("#chart-card"), { data: { datasets: ds }, options: baseOptions({ money: true, min }), plugins: [bearBand] });
 }
