@@ -130,3 +130,10 @@ h2 { font-size: 16px; margin: 0; }
   background: var(--ecard); color: #130b1f; box-shadow: 0 4px 14px rgba(169, 139, 255, .45); }
 .tabs button.main.on { color: var(--ink); }
 .tabs button.main.on svg { background: var(--chip-on); }
+/* phone width: long names and prices must shrink, not push the page wider than the screen */
+.feed li, .cards li, .feed li.live-row a { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.feed li > div, .cards li > div, .feed li.live-row a > div { min-width: 0; }
+.feed .p small { display: block; white-space: nowrap; }
+.tabs button { min-width: 0; }
+.seg-toggle { max-width: 100%; }
+.seg-toggle button { white-space: nowrap; }
