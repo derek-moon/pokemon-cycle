@@ -186,11 +186,12 @@ function renderCycle() {
   const so = baseOptions({ log: state.log }); so.scales.y.title = { display: true, text: "× first month", color: css("--muted"), font: { size: 11 } };
   draw("sales", $("#chart-sales"), { type: "line", data: { datasets: sds }, options: so });
   // table
-  $("#cycle-table").innerHTML = `<tr><th>Segment</th><th>2021 peak</th><th>Low</th><th>Drop</th><th>Now vs peak</th><th>12 mo</th></tr>` +
-    segs.map((k) => { const c = D.segments[k].cycle; return `<tr><td>${SEG_SHORT[k]}</td>
+  // last cycle (2021 peak -> low -> drop), then this cycle's peak (assumed in, per the user) and how far below it each era is now
+  $("#cycle-table").innerHTML = `<tr><th>Segment</th><th>2021 peak</th><th>Low</th><th>Drop</th><th>Recent peak</th><th>From peak</th></tr>` +
+    segs.map((k) => { const c = D.segments[k].cycle, off = c.ath ? c.now / c.ath - 1 : null; return `<tr><td>${SEG_SHORT[k]}</td>
       <td>${c.peak_month ? fmtMonth(mts(c.peak_month)) : "—"}</td><td>${c.low_month ? fmtMonth(mts(c.low_month)) : "—"}</td>
-      <td class="down">${pct(c.drawdown)}</td><td>${c.peak ? (c.now / c.peak).toFixed(2) + "×" : "—"}</td>
-      <td class="${cls(c.chg12m)}">${pct(c.chg12m)}</td></tr>`; }).join("");
+      <td class="down">${pct(c.drawdown)}</td><td>${c.ath_month ? fmtMonth(mts(c.ath_month)) : "—"}</td>
+      <td class="${off != null && off < -0.005 ? "down" : ""}">${off == null ? "—" : off > -0.005 ? "at peak" : pct(off)}</td></tr>`; }).join("");
 }
 
 // ---------- sales feed ----------
