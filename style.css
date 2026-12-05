@@ -138,6 +138,6 @@ h2 { font-size: 16px; margin: 0; }
 .key .sq { width: 10px; height: 10px; border-radius: 2px; } .key .sq.red { background: rgba(255, 107, 129, .45); } .key .sq.green { background: rgba(61, 214, 140, .45); }
 h3.mini { font-size: 13px; margin: 14px 0 6px; } h3.mini small { font-weight: 400; color: var(--muted); font-size: 11.5px; display: block; margin-top: 2px; }
 .chart-box.short { height: 170px; }
-#short-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 10px; }
+#short-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
 #short-stats b { font-size: 18px; } #short-stats small { display: block; }
 #short-segs { margin-top: 4px; }

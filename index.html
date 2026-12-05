@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=0a1fb663">
+<link rel="stylesheet" href="style.css?v=d1e11737">
 </head>
 <body>
 <header class="top">
@@ -42,13 +42,13 @@
     </div>
     <div class="panel">
       <div class="panel-head"><h2>Short term</h2>
-        <div class="seg-toggle" id="range-short"><button data-d="14">2W</button><button data-d="30" class="on">1M</button><button data-d="90">3M</button></div>
+        <div class="seg-toggle" id="range-short"><button data-d="30">1M</button><button data-d="90">3M</button><button data-d="0" class="on">Since Aug</button></div>
       </div>
       <div class="chips" id="short-segs"></div>
       <div class="stats" id="short-stats"></div>
       <h3 class="mini">Google searches for "pokemon cards" <small>daily · thick = 7-day average</small></h3>
       <div class="chart-box short"><canvas id="chart-gday"></canvas></div>
-      <h3 class="mini">Sale prices <small>line = vs each card's previous sales, 7-day avg · bars = sales per day</small></h3>
+      <h3 class="mini">Sale prices <small>each sale vs that card's previous sales, 7-day avg · above 0 = selling higher</small></h3>
       <div class="chart-box short"><canvas id="chart-sday"></canvas></div>
     </div>
     <div class="panel">
@@ -159,6 +159,6 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=c342743f"></script>
+<script src="app.js?v=9bbc023a"></script>
 </body>
 </html>
