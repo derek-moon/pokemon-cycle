@@ -310,7 +310,7 @@ function renderEcard(key = "ecard") {
   }
 }
 
-// Live eBay listings (site/live_jp.json, refreshed every 30 minutes; the 2-minute alert pass adds new ones): auctions by end time, Buy It Nows by % of market
+// Live eBay listings (site/live_jp.json, refreshed every 30 minutes; the 3-minute alert pass adds new ones): auctions by end time, Buy It Nows by % of market
 const LIVE_FILTERS = [["auction", "Auctions"], ["deal", "Deals"], ["bin", "All Buy It Now"]];
 const liveCache = {};
 async function renderLive(key, cfg, st, pick) {
