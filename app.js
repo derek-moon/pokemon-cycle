@@ -209,7 +209,8 @@ const HOLO_TABS = {
     crystal: (c) => /#1[45]\d$/.test(c.name) && c.set !== "Expedition" },
   jecard: { tag: "jholo", seg: "jp", live: "live_jp.json",  // every Japanese e-Card holo plus the 12 Pokemon VS holos
     sets: [["all", "All"], ["JP VS", "VS"], ["JP Base Expansion Pack", "Base Exp."], ["JP Town on No Map", "Town on No Map"], ["JP Wind from the Sea", "Wind from the Sea"],
-           ["JP Split Earth", "Split Earth"], ["JP Mysterious Mountains", "Mysterious Mtns"], ["first", "1st Edition"], ["crystal", "Crystals"]],
+           ["JP Split Earth", "Split Earth"], ["JP Mysterious Mountains", "Mysterious Mtns"], ["JP e-Card Promo", "e-Promos"],
+           ["JP Munch", "Munch"], ["first", "1st Edition"], ["crystal", "Crystals"]],
     crystal: (c) => /#(8[89]|9[01])$/.test(c.name) && c.set !== "JP Base Expansion Pack" && c.set !== "JP Town on No Map" },
 };
 HOLO_TABS.sealed = { seg: "sealed", noun: "boxes",  // the expensive sealed boxes, factory sealed
