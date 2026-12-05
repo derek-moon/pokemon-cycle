@@ -249,10 +249,10 @@ const HOLO_TABS = {
   ecard: { tag: "eholo", seg: "ecard",
     sets: [["all", "All"], ["Expedition", "Expedition"], ["Aquapolis", "Aquapolis"], ["Skyridge", "Skyridge"], ["crystal", "Crystals"]],
     crystal: (c) => /#1[45]\d$/.test(c.name) && c.set !== "Expedition" },
-  jecard: { tag: "jholo", seg: "jp", live: "live_jp.json",  // every Japanese e-Card holo plus the 12 Pokemon VS holos
+  jecard: { tag: "jholo", also: "mine", seg: "jp", live: "live_jp.json",  // plus the user's own picks (tag mine)  // every Japanese e-Card holo plus the 12 Pokemon VS holos
     sets: [["all", "All"], ["JP VS", "VS"], ["JP Base Expansion Pack", "Base Exp."], ["JP Town on No Map", "Town on No Map"], ["JP Wind from the Sea", "Wind from the Sea"],
            ["JP Split Earth", "Split Earth"], ["JP Mysterious Mountains", "Mysterious Mtns"], ["JP e-Card Promo", "e-Promos"],
-           ["JP Munch", "Munch"], ["first", "1st Edition"], ["crystal", "Crystals"]],
+           ["JP Munch", "Munch"], ["first", "1st Edition"], ["crystal", "Crystals"], ["mine", "My picks"]],
     crystal: (c) => /#(8[89]|9[01])$/.test(c.name) && c.set !== "JP Base Expansion Pack" && c.set !== "JP Town on No Map" },
 };
 HOLO_TABS.sealed = { seg: "sealed", noun: "boxes",  // the expensive sealed boxes, factory sealed
@@ -263,8 +263,8 @@ const holoState = {};
 function renderEcard(key = "ecard") {
   const cfg = HOLO_TABS[key]; const st = holoState[key] ||= { set: "all", mode: "sales", shown: 100 };
   const $k = (id) => $(`#${key}-${id}`);
-  const holos = D.cards.filter((c) => cfg.tag ? c.tags.includes(cfg.tag) : c.segment === cfg.seg);
-  const pick = holos.filter((c) => st.set === "all" || (cfg.match ? cfg.match(c, st.set) : st.set === "crystal" ? cfg.crystal(c) : st.set === "first" ? c.name.includes("1st Edition") : c.set === st.set));
+  const holos = D.cards.filter((c) => cfg.tag ? c.tags.includes(cfg.tag) || c.tags.includes(cfg.also) : c.segment === cfg.seg);
+  const pick = holos.filter((c) => st.set === "all" || (st.set === "mine" && c.tags.includes("mine")) || (cfg.match ? cfg.match(c, st.set) : st.set === "crystal" ? cfg.crystal(c) : st.set === "first" ? c.name.includes("1st Edition") : c.set === st.set));
   const sales = pick.flatMap((c) => c.sales.map(([d, p, src, flag]) => ({ d, p, src, flag, c }))).sort((a, b) => b.d.localeCompare(a.d) || b.p - a.p);
   const n30 = sales.filter((x) => (dts(D.today) - dts(x.d)) / 864e5 <= 30 && !x.flag).length;
   $k("count").textContent = `${pick.length} ${cfg.noun || "holos"} · ${sales.length} sales on record`;
