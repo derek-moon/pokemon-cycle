@@ -101,7 +101,7 @@ function renderCycle() {
       <div class="row"><span>from high</span><span>${c.now / c.ath > 0.98 ? "at high" : pct(c.now / c.ath - 1) + " · " + monthsBetween(c.ath_month, c.now_month) + " mo"}</span></div>
     </div>`;
   }).join("");
-  document.querySelectorAll(".seg").forEach((el) => el.onclick = () => { state.cardsSeg = el.dataset.seg; go("cards"); });
+  document.querySelectorAll(".seg").forEach((el) => el.onclick = () => { state.salesSeg = el.dataset.seg; go("sales"); });
   // movers
   const mv = D.cards.filter((c) => c.chg30 != null && c.n30 >= 3).sort((a, b) => b.chg30 - a.chg30);
   const li = (c) => `<li data-id="${esc(c.id)}"><img loading="lazy" src="${esc(thumb(c.img))}" alt="">
@@ -368,7 +368,7 @@ function renderCard(id, range = "all") {
       <ul class="feed">${c.sales.slice(0, 40).map(([d, p, src, flag]) => `<li class="${flag ? "flag" : ""}" style="grid-template-columns:1fr auto;cursor:default">
         <div><div class="t">${fmtDay(d)}, ${d.slice(0, 4)}</div><div class="s">${src === "t" ? "TCGplayer" : "eBay"}${flag ? " · flagged" : ""}</div></div>
         <div class="p"><b>${usd(p)}</b></div></li>`).join("") || `<li class="empty">No sales recorded yet.</li>`}</ul></div>`;
-  $("#back").onclick = () => history.length > 1 ? history.back() : go("cards");
+  $("#back").onclick = () => history.length > 1 ? history.back() : go("sales");
   v.querySelectorAll("#range-card button").forEach((b) => { b.classList.toggle("on", b.dataset.r === String(range)); b.onclick = () => renderCard(id, b.dataset.r); });
   const lastT = Math.max(...c.months.map(([m]) => mts(m)), ...c.sales.map(([d]) => dts(d)));
   const min = range === "all" ? undefined : lastT - range * 30.4 * 864e5;
@@ -389,10 +389,10 @@ function renderCard(id, range = "all") {
 function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "cycle") route(); }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const view = h.startsWith("card=") ? "card" : ["sales", "cards", "ecard", "jecard", "sealed"].includes(h) ? h : "cycle";
+  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "sealed"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
   state.view = view;
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
-  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view || (view === "card" && b.dataset.view === "cards")));
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view || (view === "card" && b.dataset.view === "sales")));
   if (view === "cycle") renderCycle();
   if (view === "sales") renderSales();
   if (view === "cards") renderCards();
