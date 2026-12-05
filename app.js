@@ -284,7 +284,7 @@ async function renderLive(key, cfg, st, pick) {
   const mins = Math.round((Date.now() - new Date(L.at)) / 60e3);
   $k("live-head").innerHTML = `US eBay, checked ${mins < 1 ? "just now" : mins < 90 ? mins + " min ago" : Math.round(mins / 60) + " h ago"} · ` +
     `${all.filter((x) => x.kind === "auction").length} auctions · ${all.filter((x) => x.kind === "bin").length} Buy It Now · ` +
-    `<b>${all.filter(deal).length} under ${Math.round(L.deal_share * 100)}% of market</b>. Market = median of the card's last 10 PSA 10 sales. Check the photos before buying.`;
+    `<b>${all.filter(deal).length} under ${Math.round(L.deal_share * 100)}% of market</b>. Market = median of the card's recent PSA 10 sales. Check the photos before buying.`;
   $k("live-chips").innerHTML = LIVE_FILTERS.map(([k, n]) => `<button data-k="${k}" class="${k === st.live ? "on" : ""}">${n}</button>`).join("");
   $k("live-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { st.live = b.dataset.k; renderLive(key, cfg, st, pick); });
   const left = (iso) => { if (!iso) return "auction"; const m = (new Date(iso) - Date.now()) / 60e3; return m < 0 ? "ended" : m < 60 ? Math.round(m) + "m left" : m < 2880 ? Math.round(m / 60) + "h left" : Math.round(m / 1440) + "d left"; };
@@ -340,7 +340,7 @@ function renderCard(id, range = "all") {
     <div class="card-head"><img src="${esc(c.img)}" alt="">
       <div><h1>${esc(c.name)}</h1><div class="s">${esc(c.set)} · ${SEG_SHORT[c.segment]} · PSA 10</div>
         <div class="stats">
-          <div><small>Now (median last 10 sales)</small><b>${usd(c.now)}</b></div>
+          <div><small>Now (median of recent sales)</small><b>${usd(c.now)}</b></div>
           <div><small>Last sale</small><b>${c.sales[0] ? usd(c.sales[0][1]) : "—"}</b> <small>${c.last_sale ? fmtDay(c.last_sale) : ""}</small></div>
           <div><small>30 days vs 60 before</small><b class="${cls(c.chg30)}">${pct(c.chg30)}</b></div>
           <div><small>Sales, last 30 days</small><b>${c.n30}</b></div>
