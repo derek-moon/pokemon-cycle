@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=7683a1e8">
+<link rel="stylesheet" href="style.css?v=918c10b4">
 </head>
 <body>
 <header class="top">
@@ -124,6 +124,21 @@
     </div>
   </section>
 
+  <section id="view-sealed" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Sealed</h2><span class="hint" id="sealed-count"></span></div>
+      <p class="hint">Factory-sealed boxes you follow: Tag Team era (Team Up, Unbroken Bonds, Unified Minds, Cosmic Eclipse, Hidden Fates ETB, Japanese Tag All Stars), Evolving Skies, Chilling Reign, Furious Fists, Shining Legends ETB, Hidden Legends, Legendary Treasures, Legendary Collection. Line = typical box's price; dotted = projected bottom. eBay prices are only from sellers with 500+ feedback at 99%+, and never far under recent sales: sealed boxes get resealed, so check photos and seller.</p>
+      <div class="stats" id="sealed-stats"></div>
+      <div class="chart-box"><canvas id="sealed-chart"></canvas></div>
+    </div>
+    <div class="filters">
+      <div class="chips" id="sealed-chips"></div>
+      <div class="seg-toggle" id="sealed-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All boxes</button></div>
+    </div>
+    <ul class="feed" id="sealed-feed"></ul>
+    <div class="holo-grid" id="sealed-grid" hidden></div>
+  </section>
+
   <section id="view-card" class="view" hidden></section>
 </main>
 
@@ -133,9 +148,10 @@
   <button data-view="cards"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6"/></svg>Cards</button>
   <button data-view="ecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><path d="M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg>e-Card</button>
   <button data-view="jecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><circle cx="12" cy="10" r="3"/></svg>JP e-Card</button>
+  <button data-view="sealed"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Sealed</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=a0ef1f4a"></script>
+<script src="app.js?v=e8872530"></script>
 </body>
 </html>

@@ -122,3 +122,5 @@ h2 { font-size: 16px; margin: 0; }
 .feed li.live-row a { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px 2px; color: inherit; text-decoration: none; }
 #jecard-live .chips { margin: 4px 0 6px; }
 [hidden] { display: none !important; }  /* .holo-grid etc. set display, which beat the hidden attribute */
+.tabs button { padding: 4px 2px; font-size: 10.5px; }
+:root { --sealed: #e8b931; }

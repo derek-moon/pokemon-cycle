@@ -1,6 +1,6 @@
 "use strict";
-const SEG_ORDER = ["vintage", "ecard", "jp", "ex", "dp", "hgss", "swsh", "sv", "mega"];
-const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", dp: "DP / Platinum", hgss: "HGSS", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card" };
+const SEG_ORDER = ["vintage", "ecard", "jp", "ex", "dp", "hgss", "swsh", "sv", "mega", "sealed"];
+const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", dp: "DP / Platinum", hgss: "HGSS", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card", sealed: "Sealed" };
 const TAGS = { rainbow: "Rainbow crystal", basket: "Check-in basket", mine: "My list" };
 // cycle phases shaded on charts (PriceCharting history starts Dec 2020, near the last top)
 const BANDS = [{ from: "2020-03", to: "2021-03", fill: "--bull", label: "COVID boom" },
@@ -212,19 +212,22 @@ const HOLO_TABS = {
            ["JP Split Earth", "Split Earth"], ["JP Mysterious Mountains", "Mysterious Mtns"], ["first", "1st Edition"], ["crystal", "Crystals"]],
     crystal: (c) => /#(8[89]|9[01])$/.test(c.name) && c.set !== "JP Base Expansion Pack" && c.set !== "JP Town on No Map" },
 };
+HOLO_TABS.sealed = { seg: "sealed", noun: "boxes",  // the expensive sealed boxes, factory sealed
+  sets: [["all", "All"], ["tagteam", "Tag Team era"], ["box", "Booster boxes"], ["etb", "Elite Trainer Boxes"]],
+  match: (c, k) => k === "tagteam" ? c.tags.includes("tagteam") : k === "etb" ? /Elite Trainer/.test(c.name) : k === "box" ? /Booster Box/.test(c.name) : true };
 const holoNum = (c) => { const m = c.name.match(/#(H?)(\d+)$/); return m ? (m[1] ? 0 : 1000) + +m[2] : 9999; };
 const holoState = {};
 function renderEcard(key = "ecard") {
   const cfg = HOLO_TABS[key]; const st = holoState[key] ||= { set: "all", mode: "sales", shown: 100 };
   const $k = (id) => $(`#${key}-${id}`);
   const holos = D.cards.filter((c) => cfg.tag ? c.tags.includes(cfg.tag) : c.segment === cfg.seg);
-  const pick = holos.filter((c) => st.set === "all" || (st.set === "crystal" ? cfg.crystal(c) : st.set === "first" ? c.name.includes("1st Edition") : c.set === st.set));
+  const pick = holos.filter((c) => st.set === "all" || (cfg.match ? cfg.match(c, st.set) : st.set === "crystal" ? cfg.crystal(c) : st.set === "first" ? c.name.includes("1st Edition") : c.set === st.set));
   const sales = pick.flatMap((c) => c.sales.map(([d, p, src, flag]) => ({ d, p, src, flag, c }))).sort((a, b) => b.d.localeCompare(a.d) || b.p - a.p);
   const n30 = sales.filter((x) => (dts(D.today) - dts(x.d)) / 864e5 <= 30 && !x.flag).length;
-  $k("count").textContent = `${pick.length} holos · ${sales.length} sales on record`;
+  $k("count").textContent = `${pick.length} ${cfg.noun || "holos"} · ${sales.length} sales on record`;
   const seg = D.segments[cfg.seg];
   $k("stats").innerHTML = seg ? `
-    <div><small>Typical card now</small><b>${usd(seg.median_now)}</b></div>
+    <div><small>Typical ${key === "sealed" ? "box" : "card"} now</small><b>${usd(seg.median_now)}</b></div>
     <div><small>vs 2021 peak</small><b>${seg.cycle.peak ? (seg.cycle.now / seg.cycle.peak).toFixed(1) + "×" : "—"}</b></div>
     <div><small>30-day sales vs 60 before</small><b class="${cls(seg.chg30)}">${pct(seg.chg30, 1)}</b></div>
     <div><small>Sales, last 30 days</small><b>${n30}</b></div>` : "";
@@ -259,7 +262,7 @@ function renderEcard(key = "ecard") {
     $k("grid").innerHTML = grid.map((c) => `<div class="holo ${c.sales.length ? "" : "nosale"}" data-id="${esc(c.id)}">
       <img loading="lazy" src="${esc(thumb(c.img))}" alt="">
       <div class="t">${esc(c.name.replace(/ \[(?!1st).*?\]/, "").replace("[1st Edition]", "1st Ed."))}</div>
-      <div class="s">${c.now ? usd(c.now) : "no sales"}${c.last_sale ? " · " + fmtDay(c.last_sale) : ""}</div></div>`).join("");
+      <div class="s">${c.now ? usd(c.now) : "no sales"}${c.last_sale ? " · " + fmtDay(c.last_sale) : ""}</div>${key === "sealed" && c.ask?.low ? `<div class="s">eBay from ${usd(c.ask.low)}</div>` : ""}</div>`).join("");
     $k("grid").querySelectorAll(".holo").forEach((el) => el.onclick = () => openCard(el.dataset.id));
   }
 }
@@ -338,7 +341,7 @@ function renderCard(id, range = "all") {
   const cy = c.cycle || {}; const cp = cardProj(c);
   v.innerHTML = `<button class="back" id="back">‹ Back</button>
     <div class="card-head"><img src="${esc(c.img)}" alt="">
-      <div><h1>${esc(c.name)}</h1><div class="s">${esc(c.set)} · ${SEG_SHORT[c.segment]} · PSA 10</div>
+      <div><h1>${esc(c.name)}</h1><div class="s">${esc(c.set)} · ${SEG_SHORT[c.segment]} · ${c.segment === "sealed" ? "factory sealed" : "PSA 10"}</div>
         <div class="stats">
           <div><small>Now (median of recent sales)</small><b>${usd(c.now)}</b></div>
           <div><small>Last sale</small><b>${c.sales[0] ? usd(c.sales[0][1]) : "—"}</b> <small>${c.last_sale ? fmtDay(c.last_sale) : ""}</small></div>
@@ -385,14 +388,14 @@ function renderCard(id, range = "all") {
 function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "cycle") route(); }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const view = h.startsWith("card=") ? "card" : ["sales", "cards", "ecard", "jecard"].includes(h) ? h : "cycle";
+  const view = h.startsWith("card=") ? "card" : ["sales", "cards", "ecard", "jecard", "sealed"].includes(h) ? h : "cycle";
   state.view = view;
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view || (view === "card" && b.dataset.view === "cards")));
   if (view === "cycle") renderCycle();
   if (view === "sales") renderSales();
   if (view === "cards") renderCards();
-  if (view === "ecard" || view === "jecard") renderEcard(view);
+  if (view === "ecard" || view === "jecard" || view === "sealed") renderEcard(view);
   if (view === "card") renderCard(h.slice(5));
   window.scrollTo(0, 0);
 }
