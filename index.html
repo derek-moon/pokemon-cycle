@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=81271db8">
+<link rel="stylesheet" href="style.css?v=0a1fb663">
 </head>
 <body>
 <header class="top">
@@ -33,15 +33,23 @@
           <button data-r="all" class="on">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button>
         </div>
       </div>
-      <div class="howto"><b>How to read this:</b> each colored line is one era of cards. In <b>$</b> mode it's what a typical PSA 10 from that era sells for, month by month.
-        <span class="sw red"></span> red = the 2021–24 crash. <span class="sw green"></span> green = the run since. <b>Dotted</b> = my best guess of where it bottoms next. Tap a line's name to hide it.</div>
       <div class="seg-toggle" id="unit-cycle" style="margin-bottom:8px"><button data-u="usd">$ typical card</button><button data-u="x">× 2021 peak</button></div>
       <div class="legend" id="legend-cycle"></div>
       <div class="chart-box tall"><canvas id="chart-cycle"></canvas></div>
       <label class="check"><input type="checkbox" id="log-cycle"> log scale</label>
       <label class="check" style="margin-left:14px"><input type="checkbox" id="proj-cycle"> projection</label>
-      <ul class="proj-notes" id="proj-notes"></ul>
-      <p class="hint">The projection is a best guess, not a forecast: last cycle's depth and length per era, made shallower when sale prices and volume are rising and deeper when they're falling. It updates every day with new sales.</p>
+      <div class="key"><span><i class="ln"></i>price</span><span><i class="ln dash"></i>projected</span><span><i class="sq red"></i>2021–24 crash</span><span><i class="sq green"></i>run since</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Short term</h2>
+        <div class="seg-toggle" id="range-short"><button data-d="14">2W</button><button data-d="30" class="on">1M</button><button data-d="90">3M</button></div>
+      </div>
+      <div class="chips" id="short-segs"></div>
+      <div class="stats" id="short-stats"></div>
+      <h3 class="mini">Google searches for "pokemon cards" <small>daily · thick = 7-day average</small></h3>
+      <div class="chart-box short"><canvas id="chart-gday"></canvas></div>
+      <h3 class="mini">Sale prices <small>line = vs each card's previous sales, 7-day avg · bars = sales per day</small></h3>
+      <div class="chart-box short"><canvas id="chart-sday"></canvas></div>
     </div>
     <div class="panel">
       <div class="panel-head"><h2>Long view: hype since 2016</h2></div>
@@ -151,6 +159,6 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=b7f124c0"></script>
+<script src="app.js?v=c342743f"></script>
 </body>
 </html>

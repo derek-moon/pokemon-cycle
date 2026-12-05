@@ -68,6 +68,50 @@ function draw(key, canvas, config) {
   charts[key] = new Chart(canvas, config);
 }
 
+// ---------- short term: daily Google searches and daily sales, last 2 weeks to 3 months ----------
+const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
+const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+function renderShort(segs) {
+  const days = state.shortDays ||= 30, seg = state.shortSeg ||= "all";
+  $("#short-segs").innerHTML = ["all", ...segs].filter((k) => D.daily?.[k]).map((k) =>
+    `<button data-k="${k}" class="${k === seg ? "on" : ""}">${k === "all" ? "All PSA 10s" : SEG_SHORT[k]}</button>`).join("");
+  $("#short-segs").querySelectorAll("button").forEach((b) => b.onclick = () => { state.shortSeg = b.dataset.k; renderShort(segs); });
+  // sales: PriceCharting copies eBay sales within a day or two, so the newest days are short; leave them out until they fill in
+  let rows = D.daily?.[seg] || [];
+  const typical = (rows.slice(-30, -3).map((r) => r[1]).sort((a, b) => a - b)[13]) || 0;
+  while (rows.length && rows.length > 1 && rows[rows.length - 1][1] < typical * 0.5) rows = rows.slice(0, -1);
+  const roll = rows.map((r, i) => {
+    const w = rows.slice(Math.max(0, i - 6), i + 1).filter((x) => x[2] != null);
+    const n = w.reduce((s, x) => s + x[1], 0);
+    return n ? w.reduce((s, x) => s + x[2] * x[1], 0) / n : null;
+  });
+  const g = (D.trends_daily || []).filter((r) => !r[2]);  // drop today's partial value
+  const gRoll = g.map((r, i) => avg(g.slice(Math.max(0, i - 6), i + 1).map((x) => x[1])));
+  const wk = (a, f) => [avg(a.slice(-7).map(f)), avg(a.slice(-14, -7).map(f))];
+  const [g1, g0] = wk(g, (r) => r[1]), [n1, n0] = wk(rows, (r) => r[1]);
+  const p1 = roll[roll.length - 1], p0 = roll[roll.length - 8];
+  const tile = (label, v, sub) => `<div><small>${label}</small><b class="${cls(v)}">${pct(v, 1)}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  $("#short-stats").innerHTML = tile("Google searches, 7d vs week before", g1 && g0 ? g1 / g0 - 1 : null) +
+    tile("Sales per day, 7d vs week before", n1 && n0 ? n1 / n0 - 1 : null, n1 ? Math.round(n1) + "/day" : "") +
+    tile("Sale prices, last 7d", p1, p0 != null ? `week before ${pct(p0, 1)}` : "");
+  const end = Math.max(dts(g.length ? g[g.length - 1][0] : D.today), rows.length ? dts(rows[rows.length - 1][0]) : 0);
+  const min = end - days * 864e5;
+  const dayAxis = (o) => { o.scales.x.min = min; o.scales.x.max = end; o.scales.x.ticks.callback = (v) => fmtDay(isoDay(v)); return o; };
+  const go = dayAxis(baseOptions()); go.scales.y.ticks.callback = (v) => v; go.plugins.tooltip.callbacks.label = (it) => `${it.dataset.label}: ${Math.round(it.parsed.y)}`;
+  const inWin = (d) => dts(d) >= min - 864e5;
+  draw("gday", $("#chart-gday"), { type: "line", options: go, data: { datasets: [
+    { label: "7-day avg", data: g.map((r, i) => ({ x: dts(r[0]), y: gRoll[i], d: r[0] })).filter((p) => inWin(p.d)), borderColor: css("--accent"), borderWidth: 2.6, pointRadius: 0, tension: 0.3 },
+    { label: "searches", data: g.map((r) => ({ x: dts(r[0]), y: r[1], d: r[0] })).filter((p) => inWin(p.d)), borderColor: css("--muted"), borderWidth: 1, pointRadius: days <= 30 ? 2 : 0, tension: 0.2 }] } });
+  const so = dayAxis(baseOptions());
+  so.scales.y.ticks.callback = (v) => pct(v); so.scales.y.grid = { color: (c) => c.tick.value === 0 ? css("--muted") : css("--line") };
+  so.scales.n = { position: "right", grid: { display: false }, ticks: { color: css("--muted"), maxTicksLimit: 4 }, beginAtZero: true };
+  so.plugins.tooltip.callbacks.label = (it) => it.dataset.yAxisID === "n" ? `${it.parsed.y} sales` : `prices ${pct(it.parsed.y, 1)} vs previous sales`;
+  const col = segColor(seg === "all" ? "accent" : seg);
+  draw("sday", $("#chart-sday"), { data: { datasets: [
+    { type: "line", label: "prices", data: rows.map((r, i) => ({ x: dts(r[0]), y: roll[i], d: r[0] })).filter((p) => inWin(p.d) && p.y != null), borderColor: col, borderWidth: 2.6, pointRadius: 0, tension: 0.3, order: 1 },
+    { type: "bar", label: "sales", yAxisID: "n", data: rows.map((r) => ({ x: dts(r[0]), y: r[1], d: r[0] })).filter((p) => inWin(p.d)), backgroundColor: css("--chip-on") + "55", barThickness: days <= 30 ? 6 : 2, order: 2 }] }, options: so });
+}
+
 // ---------- cycle view ----------
 function normalized(seg) {
   const s = D.segments[seg];
@@ -77,7 +121,7 @@ function normalized(seg) {
   return { base, pts: s.guide.map(conv), proj: (s.projection?.path || []).map(conv) };
 }
 function renderCycle() {
-  const segs = SEG_ORDER.filter((k) => D.segments[k]);
+  const segs = SEG_ORDER.filter((k) => D.segments[k] && k !== "sealed");  // PSA 10s only; sealed has its own tab
   // verdict
   const lines = segs.filter((k) => D.segments[k].cycle.peak).map((k) => {
     const c = D.segments[k].cycle; return { k, x: c.now / c.peak, fromAth: c.now / c.ath - 1, s: D.segments[k] };
@@ -128,8 +172,7 @@ function renderCycle() {
   const opt = baseOptions({ log: state.log, min, money: state.unit === "usd" });
   opt.scales.y.title = { display: true, text: state.unit === "usd" ? "typical PSA 10 in the era (median card)" : "× 2021 peak  (¹ × launch)", color: css("--muted"), font: { size: 11 } };
   draw("cycle", $("#chart-cycle"), { type: "line", data: { datasets: ds }, options: opt, plugins: [bearBand] });
-  $("#proj-notes").innerHTML = state.proj ? shown.filter((k) => D.segments[k].projection?.basis).map((k) =>
-    `<li><i style="background:${segColor(k)}"></i><b>${SEG_SHORT[k]}:</b> ${esc(D.segments[k].projection.basis)}${D.segments[k].last_cycle_from !== k ? ` (Not enough of its own 2021–24 history; uses ${SEG_SHORT[D.segments[k].last_cycle_from]}'s last cycle.)` : ""}</li>`).join("") : "";
+  renderShort(segs);
   // long view (Google Trends back to 2016)
   if (D.trends?.length) {
     const to = baseOptions({ min: mts(D.trends[0][0]) }); to.scales.y.ticks.callback = (v) => v; to.plugins.tooltip.callbacks.label = (it) => `searches: ${it.parsed.y}`;
@@ -408,6 +451,9 @@ async function init() {
   const upd = new Date(D.updated);
   $("#updated").textContent = "updated " + upd.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => go(b.dataset.view));
+  document.querySelectorAll("#range-short button").forEach((b) => b.onclick = () => {
+    state.shortDays = +b.dataset.d; document.querySelectorAll("#range-short button").forEach((x) => x.classList.toggle("on", x === b)); renderShort(SEG_ORDER.filter((k) => D.segments[k] && k !== "sealed"));
+  });
   document.querySelectorAll("#range-cycle button").forEach((b) => b.onclick = () => {
     state.range = b.dataset.r === "all" ? "all" : +b.dataset.r;
     document.querySelectorAll("#range-cycle button").forEach((x) => x.classList.toggle("on", x === b)); renderCycle();
