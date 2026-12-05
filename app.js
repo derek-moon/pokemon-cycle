@@ -9,6 +9,8 @@ const BANDS = [{ from: "2020-03", to: "2021-03", fill: "--bull", label: "COVID b
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const segColor = (k) => css("--" + k);
 const $ = (s) => document.querySelector(s);
+// PriceCharting serves each image at 60, 240 and 1600 px; lists and grids use 240 (about 13 KB instead of 100 KB)
+const thumb = (u) => (u || "").replace(/\/1600\.(jpg|png)$/, "/240.$1");
 const usd = (v) => v == null ? "—" : "$" + (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(2));
 const pct = (v, d = 0) => v == null ? "—" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
 const cls = (v) => v == null ? "" : v >= 0 ? "up" : "down";
@@ -102,7 +104,7 @@ function renderCycle() {
   document.querySelectorAll(".seg").forEach((el) => el.onclick = () => { state.cardsSeg = el.dataset.seg; go("cards"); });
   // movers
   const mv = D.cards.filter((c) => c.chg30 != null && c.n30 >= 3).sort((a, b) => b.chg30 - a.chg30);
-  const li = (c) => `<li data-id="${esc(c.id)}"><img loading="lazy" src="${esc(c.img)}" alt="">
+  const li = (c) => `<li data-id="${esc(c.id)}"><img loading="lazy" src="${esc(thumb(c.img))}" alt="">
     <div><div class="t">${esc(c.name)}</div><div class="s">${esc(c.set)} · ${c.n30} sales</div></div>
     <div class="p"><b>${usd(c.now)}</b><small class="${cls(c.chg30)}">${pct(c.chg30)}</small></div></li>`;
   $("#movers-up").innerHTML = mv.slice(0, 6).map(li).join("") || `<li class="empty">Not enough sales.</li>`;
@@ -167,7 +169,7 @@ function renderSales() {
     const c = byId[id];
     if (d !== day) { day = d; html += `<li class="day">${fmtDay(d)}${d === D.today ? " · today" : ""}</li>`; }
     html += `<li class="${flag ? "flag" : ""}" data-id="${esc(id)}" title="${esc(title)}">
-      <img loading="lazy" src="${esc(c.img)}" alt="">
+      <img loading="lazy" src="${esc(thumb(c.img))}" alt="">
       <div><div class="t">${esc(c.name)}</div><div class="s">${esc(c.set)} · ${src === "t" ? "TCGplayer" : "eBay"}${flag ? " · flagged" : ""}</div></div>
       <div class="p"><b>${usd(price)}</b><small class="${cls(vs)}">${vs == null ? "" : pct(vs) + " vs usual"}</small></div></li>`;
   }
@@ -191,7 +193,7 @@ function renderCards() {
     const sub = sort === "vspeak" ? `${vsPeak(c) ? vsPeak(c).toFixed(1) + "× 2021 peak" : "no 2021 history"}`
       : sort === "drawdown" ? `last bear ${pct(c.cycle?.drawdown)}`
       : sort === "deal" ? (c.ask?.low ? `ask ${usd(c.ask.low)} (${pct(c.ask.low / c.now - 1)} vs recent sales)` : "no Buy It Now listed") : `${c.n30} sales / 30d · last ${c.last_sale ? fmtDay(c.last_sale) : "—"}`;
-    return `<li data-id="${esc(c.id)}"><img loading="lazy" src="${esc(c.img)}" alt="">
+    return `<li data-id="${esc(c.id)}"><img loading="lazy" src="${esc(thumb(c.img))}" alt="">
       <div><div class="t">${esc(c.name)}${c.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div><div class="s">${esc(c.set)} · ${sub}</div></div>
       <div class="p"><b>${usd(c.now)}</b><small class="${cls(c.chg30)}">${c.chg30 == null ? "" : pct(c.chg30) + " 30d"}</small></div></li>`;
   }).join("") || `<li class="empty">No cards match.</li>`;
@@ -243,7 +245,7 @@ function renderEcard(key = "ecard") {
     let html = "", day = "";
     for (const x of sales.slice(0, st.shown)) {
       if (x.d !== day) { day = x.d; html += `<li class="day">${fmtDay(x.d)}, ${x.d.slice(0, 4)}</li>`; }
-      html += `<li class="${x.flag ? "flag" : ""}" data-id="${esc(x.c.id)}"><img loading="lazy" src="${esc(x.c.img)}" alt="">
+      html += `<li class="${x.flag ? "flag" : ""}" data-id="${esc(x.c.id)}"><img loading="lazy" src="${esc(thumb(x.c.img))}" alt="">
         <div><div class="t">${esc(x.c.name)}</div><div class="s">${esc(x.c.set)} · ${x.src === "t" ? "TCGplayer" : "eBay"}${x.flag ? " · flagged" : ""}</div></div>
         <div class="p"><b>${usd(x.p)}</b></div></li>`;
     }
@@ -255,7 +257,7 @@ function renderEcard(key = "ecard") {
     const order = cfg.sets.map(([k]) => k);
     const grid = [...pick].sort((a, b) => order.indexOf(a.set) - order.indexOf(b.set) || holoNum(a) - holoNum(b) || a.name.length - b.name.length);
     $k("grid").innerHTML = grid.map((c) => `<div class="holo ${c.sales.length ? "" : "nosale"}" data-id="${esc(c.id)}">
-      <img loading="lazy" src="${esc(c.img)}" alt="">
+      <img loading="lazy" src="${esc(thumb(c.img))}" alt="">
       <div class="t">${esc(c.name.replace(/ \[(?!1st).*?\]/, "").replace("[1st Edition]", "1st Ed."))}</div>
       <div class="s">${c.now ? usd(c.now) : "no sales"}${c.last_sale ? " · " + fmtDay(c.last_sale) : ""}</div></div>`).join("");
     $k("grid").querySelectorAll(".holo").forEach((el) => el.onclick = () => openCard(el.dataset.id));
@@ -270,13 +272,14 @@ async function renderLive(key, cfg, st, pick) {
   if (!liveCache[key] || Date.now() - liveCache[key].t > 5 * 60e3) {
     $k("live-head").textContent = "Loading live listings…";
     try { const r = await fetch(cfg.live + "?v=" + Date.now(), { cache: "no-store" }); liveCache[key] = { t: Date.now(), d: await r.json() }; }
-    catch (e) { $k("live-head").textContent = "Live listings aren't available yet."; return; }
+    catch (e) { $k("live-head").textContent = "Couldn't load live listings. Tap Live eBay to retry."; return; }
+    if (st.mode !== "live") return;  // switched tabs while loading
   }
   const L = liveCache[key].d; st.live ||= "auction";
   const ids = new Set(pick.map((c) => c.id));
   const all = L.listings.filter((x) => ids.has(x.card));
   const deal = (x) => x.kind === "bin" && x.share != null && x.share <= L.deal_share;
-  const rows = st.live === "auction" ? all.filter((x) => x.kind === "auction").sort((a, b) => a.ends.localeCompare(b.ends))
+  const rows = st.live === "auction" ? all.filter((x) => x.kind === "auction").sort((a, b) => (a.ends || "~").localeCompare(b.ends || "~"))
     : all.filter((x) => x.kind === "bin" && (st.live === "bin" || deal(x))).sort((a, b) => (a.share ?? 9) - (b.share ?? 9));
   const mins = Math.round((Date.now() - new Date(L.at)) / 60e3);
   $k("live-head").innerHTML = `US eBay, checked ${mins < 1 ? "just now" : mins < 90 ? mins + " min ago" : Math.round(mins / 60) + " h ago"} · ` +
@@ -284,11 +287,11 @@ async function renderLive(key, cfg, st, pick) {
     `<b>${all.filter(deal).length} under ${Math.round(L.deal_share * 100)}% of market</b>. Market = median of the card's last 10 PSA 10 sales. Check the photos before buying.`;
   $k("live-chips").innerHTML = LIVE_FILTERS.map(([k, n]) => `<button data-k="${k}" class="${k === st.live ? "on" : ""}">${n}</button>`).join("");
   $k("live-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { st.live = b.dataset.k; renderLive(key, cfg, st, pick); });
-  const left = (iso) => { const m = (new Date(iso) - Date.now()) / 60e3; return m < 0 ? "ended" : m < 60 ? Math.round(m) + "m left" : m < 2880 ? Math.round(m / 60) + "h left" : Math.round(m / 1440) + "d left"; };
+  const left = (iso) => { if (!iso) return "auction"; const m = (new Date(iso) - Date.now()) / 60e3; return m < 0 ? "ended" : m < 60 ? Math.round(m) + "m left" : m < 2880 ? Math.round(m / 60) + "h left" : Math.round(m / 1440) + "d left"; };
   $k("live-list").innerHTML = rows.map((x) => {
     const sh = x.share == null ? "" : `<small class="${x.kind === "auction" ? "" : x.share <= L.deal_share ? "up" : x.share > 1.15 ? "down" : ""}">${x.kind === "auction" ? "bid " : ""}${Math.round(x.share * 100)}% of mkt</small>`;
     const sub = x.kind === "auction" ? `${left(x.ends)} · ${x.bids} bid${x.bids === 1 ? "" : "s"}` : `Buy It Now${x.offer ? " · or offer" : ""}`;
-    return `<li class="live-row"><a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.photo || x.img)}" alt="">
+    return `<li class="live-row"><a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.photo || thumb(x.img))}" alt="">
       <div><div class="t">${esc(x.name)}</div><div class="s">${esc(x.set)} · ${sub}${x.market ? " · mkt " + usd(x.market) : ""}</div></div>
       <div class="p"><b>${usd(x.total)}</b>${sh}</div></a></li>`;
   }).join("") || `<li class="empty">${st.live === "deal" ? "No Buy It Nows under market right now." : "Nothing live right now."}</li>`;
