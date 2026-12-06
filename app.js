@@ -202,13 +202,15 @@ function chips(el, current, onPick, withTags = true) {
   el.innerHTML = opts.map(([k, n]) => `<button data-k="${k}" class="${k === current ? "on" : ""}">${n}</button>`).join("");
   el.querySelectorAll("button").forEach((b) => b.onclick = () => onPick(b.dataset.k));
 }
+// a sale's own eBay listing (eBay keeps sold listings up about 90 days); linked from the card's details page
+const saleUrl = (sid) => sid ? "https://www.ebay.com/itm/" + sid : "";
 const matches = (c, k) => k === "all" || c.segment === k || c.tags.includes(k);
 function renderSales() {
   chips($("#chips-sales"), state.salesSeg, (k) => { state.salesSeg = k; state.feedShown = 80; renderSales(); });
   const q = $("#q-sales").value.trim().toLowerCase();
   const rows = D.feed.filter(([d, id]) => { const c = byId[id]; return c && matches(c, state.salesSeg) && (!q || (c.name + " " + c.set).toLowerCase().includes(q)); });
   let html = "", day = "";
-  for (const [d, id, price, vs, src, title, flag] of rows.slice(0, state.feedShown)) {
+  for (const [d, id, price, vs, src, title, flag, sid] of rows.slice(0, state.feedShown)) {
     const c = byId[id];
     if (d !== day) { day = d; html += `<li class="day">${fmtDay(d)}${d === D.today ? " · today" : ""}</li>`; }
     html += `<li class="${flag ? "flag" : ""}" data-id="${esc(id)}" title="${esc(title)}">
@@ -266,7 +268,7 @@ function renderEcard(key = "ecard") {
   const $k = (id) => $(`#${key}-${id}`);
   const holos = D.cards.filter((c) => cfg.tag ? c.tags.includes(cfg.tag) || c.tags.includes(cfg.also) : c.segment === cfg.seg);
   const pick = holos.filter((c) => st.set === "all" || (st.set === "mine" && c.tags.includes("mine")) || (cfg.match ? cfg.match(c, st.set) : st.set === "crystal" ? cfg.crystal(c) : st.set === "first" ? c.name.includes("1st Edition") : c.set === st.set));
-  const sales = pick.flatMap((c) => c.sales.map(([d, p, src, flag]) => ({ d, p, src, flag, c }))).sort((a, b) => b.d.localeCompare(a.d) || b.p - a.p);
+  const sales = pick.flatMap((c) => c.sales.map(([d, p, src, flag, sid]) => ({ d, p, src, flag, sid, c }))).sort((a, b) => b.d.localeCompare(a.d) || b.p - a.p);
   const n30 = sales.filter((x) => (dts(D.today) - dts(x.d)) / 864e5 <= 30 && !x.flag).length;
   $k("count").textContent = `${pick.length} ${cfg.noun || "holos"} · ${sales.length} sales on record`;
   const seg = D.segments[cfg.seg];
@@ -408,9 +410,10 @@ function renderCard(id, range = "all") {
       ${c.ask ? `<p class="hint">Asks are live US eBay listings as of ${D.asks_at ? new Date(D.asks_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "the last update"}. Check the seller and photos: listings far under recent sales are often mislabeled or scams.</p>` : ""}
       <div class="links"><a href="${esc(c.ebay)}" target="_blank" rel="noopener">eBay sold</a><a href="${esc(c.url)}" target="_blank" rel="noopener">PriceCharting</a></div></div>
     <div class="panel"><div class="panel-head"><h2>Recent sales</h2></div>
-      <ul class="feed">${c.sales.slice(0, 40).map(([d, p, src, flag]) => `<li class="${flag ? "flag" : ""}" style="grid-template-columns:1fr auto;cursor:default">
-        <div><div class="t">${fmtDay(d)}, ${d.slice(0, 4)}</div><div class="s">${src === "t" ? "TCGplayer" : "eBay"}${flag ? " · flagged" : ""}</div></div>
-        <div class="p"><b>${usd(p)}</b></div></li>`).join("") || `<li class="empty">No sales recorded yet.</li>`}</ul></div>`;
+      <ul class="feed">${c.sales.slice(0, 40).map(([d, p, src, flag, sid]) => `<li class="${flag ? "flag" : ""} ${sid ? "live-row" : ""}" style="grid-template-columns:1fr auto;cursor:${sid ? "pointer" : "default"}">
+        ${sid ? `<a href="${esc(saleUrl(sid))}" target="_blank" rel="noopener" style="grid-template-columns:1fr auto">` : ""}
+        <div><div class="t">${fmtDay(d)}, ${d.slice(0, 4)}</div><div class="s">${src === "t" ? "TCGplayer" : "eBay"}${flag ? " · flagged" : ""}${sid ? " · view listing ›" : ""}</div></div>
+        <div class="p"><b>${usd(p)}</b></div>${sid ? "</a>" : ""}</li>`).join("") || `<li class="empty">No sales recorded yet.</li>`}</ul></div>`;
   $("#back").onclick = () => history.length > 1 ? history.back() : go("sales");
   v.querySelectorAll("#range-card button").forEach((b) => { b.classList.toggle("on", b.dataset.r === String(range)); b.onclick = () => renderCard(id, b.dataset.r); });
   const lastT = Math.max(...c.months.map(([m]) => mts(m)), ...c.sales.map(([d]) => dts(d)));
