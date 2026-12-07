@@ -393,6 +393,8 @@ function renderCard(id, range = "all") {
           <div><small>Last sale</small><b>${c.sales[0] ? usd(c.sales[0][1]) : "—"}</b> <small>${c.last_sale ? fmtDay(c.last_sale) : ""}</small></div>
           <div><small>30 days vs 60 before</small><b class="${cls(c.chg30)}">${pct(c.chg30)}</b></div>
           <div><small>Sales, last 30 days</small><b>${c.n30}</b></div>
+          ${c.pop ? `<div><small>PSA 10 pop</small><b>${c.pop.psa10.toLocaleString()}</b> <small>${(c.pop.psa10 / c.pop.psa * 100).toFixed(0)}% of ${c.pop.psa.toLocaleString()} graded</small></div>
+          <div><small>PSA 9 pop</small><b>${c.pop.psa9.toLocaleString()}</b> <small>census ${fmtDay(c.pop.at)}</small></div>` : ""}
           <div><small>2021 peak (guide)</small><b>${usd(cy.peak)}</b> <small>${cy.peak_month ? fmtMonth(mts(cy.peak_month)) : ""}</small></div>
           <div><small>Bear low (guide)</small><b>${usd(cy.low)}</b> <small class="down">${pct(cy.drawdown)}</small></div>
           <div><small>Now vs 2021 peak</small><b>${vsPeak(c) ? vsPeak(c).toFixed(2) + "×" : "—"}</b></div>
