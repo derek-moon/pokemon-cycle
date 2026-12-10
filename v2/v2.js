@@ -66,7 +66,16 @@ function renderMovers() {
     .map((s) => li(s, `<span class="${cls(s.sold4w / s.sold_prev4w - 1)}">${pct(s.sold4w / s.sold_prev4w - 1)}</span>`, `${s.sold_prev4w} → ${s.sold4w} sold`)).join("");
   $("#mv-stock").innerHTML = pool.filter((s) => s.days_stock != null).sort((a, b) => a.days_stock - b.days_stock).slice(0, 6)
     .map((s) => li(s, `${s.days_stock} days`, `${s.units} listed · ${s.per_day >= 10 ? Math.round(s.per_day) : s.per_day.toFixed(1)}/day`)).join("");
-  [$("#mv-up"), $("#mv-down"), $("#mv-demand"), $("#mv-stock")].forEach(bindRows);
+  // day over day, from the daily logs (supply row: [date, boxes within 20%, listings within 20%, all listings, eBay within 20%, market])
+  const dd = pool.map((s) => { const r = s.supply.filter((x) => x[1] != null), a = r.at(-2), b = r.at(-1);
+    return a && b ? { s, du: b[1] - a[1], dp: a[5] && b[5] ? b[5] / a[5] - 1 : null, from: a[0], to: b[0] } : null; }).filter(Boolean);
+  $("#dd-hint").textContent = dd.length ? `${fmtDay(dd[0].from)} → ${fmtDay(dd[0].to)}` : "";
+  const ddEmpty = `<li class="noimg" style="cursor:default"><div class="t"><small>Starts after the second daily log (tomorrow evening).</small></div><div></div></li>`;
+  $("#dd-supply").innerHTML = dd.length ? dd.filter((x) => x.du).sort((a, b) => Math.abs(b.du) - Math.abs(a.du)).slice(0, 8)
+    .map((x) => li(x.s, `<span class="${x.du < 0 ? "up" : "down"}">${x.du > 0 ? "+" : ""}${x.du}</span>`, `now ${x.s.units} listed`)).join("") || ddEmpty : ddEmpty;
+  $("#dd-price").innerHTML = dd.length ? dd.filter((x) => x.dp).sort((a, b) => Math.abs(b.dp) - Math.abs(a.dp)).slice(0, 8)
+    .map((x) => li(x.s, `<span class="${cls(x.dp)}">${pct(x.dp, 1)}</span>`)).join("") || ddEmpty : ddEmpty;
+  [$("#mv-up"), $("#mv-down"), $("#mv-demand"), $("#mv-stock"), $("#dd-supply"), $("#dd-price")].forEach(bindRows);
   renderIndex();
 }
 function renderIndex() {
@@ -229,6 +238,8 @@ function renderSet(pid) {
       <div><small>Sold, 4 weeks (vs 4 before)</small><b>${s.sold4w} <small class="${cls(s.sold_prev4w ? s.sold4w / s.sold_prev4w - 1 : null)}">${s.sold_prev4w ? pct(s.sold4w / s.sold_prev4w - 1) : ""}</small></b></div>
       <div><small>Days of stock</small><b>${s.days_stock ?? "—"}</b></div>
       <div><small>eBay listed within 20%</small><b>${s.supply.at(-1)?.[4] ?? "—"}</b></div>
+      <div><small>Per pack</small><b>${usd(s.market / (s.kind === "Booster Box" ? 36 : 9))}</b></div>
+      <div><small>Set value ÷ box price</small><b>${c.set_value ? (c.set_value / s.market).toFixed(1) + "×" : "—"}</b></div>
     </div>
     <div class="links"><a href="${tcgUrl}" target="_blank" rel="noopener">TCGplayer</a><a href="${ebayUrl}" target="_blank" rel="noopener">eBay (US)</a></div>
     <div class="panel">
@@ -240,6 +251,8 @@ function renderSet(pid) {
       <div class="sd-legend" id="sd-legend"></div>
       <p class="note">Supply = boxes listed within 20% of market. Daily logs started Dec 2026, so supply bars fill in from there; price and sales go back a year.</p>
     </div>
+    <div class="panel" id="set-gt" hidden><div class="panel-head"><h2>Search interest</h2><span class="hint">Google, US, 90 days</span></div>
+      <div class="chart-box short"><canvas id="set-gt-chart"></canvas></div></div>
     <div class="two">
       <div class="panel"><div class="panel-head"><h2>Set score</h2><span class="badge ${s.tier}">${s.tier}</span></div>
         <div class="big-score"><b>${s.score.toFixed(1)}</b><span>of 10 · hold value</span></div>
@@ -260,6 +273,20 @@ function renderSet(pid) {
       <div class="cardgrid">${top.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.img.replace("_200w", "_400w"))}" alt=""><div class="t">${esc(x.name)}</div><div class="s">${usd(x.price)} · ${esc(x.number)}</div></a>`).join("")}</div>
     </div>`;
   drawSD(s);
+  setTrends(s);
+}
+async function setTrends(s) {
+  if (GT === null) { try { GT = await (await fetch("../set_trends.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { GT = false; } }
+  const n = short(s), ser = GT && GT.series[n]; if (!ser) return;
+  $("#set-gt").hidden = false;
+  const ink = css("--muted"), grid = css("--line"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
+  const avg = ser.map((_, i) => { const w = ser.slice(Math.max(0, i - 6), i + 1).filter((v) => v != null); return w.length ? w.reduce((a, v) => a + v, 0) / w.length : null; });
+  draw("setgt", $("#set-gt-chart"), { type: "line", data: { labels: GT.days, datasets: [
+      { label: "Daily", data: ser, borderColor: "rgba(165,150,191,.45)", borderWidth: 1, pointRadius: 0, tension: 0.2 },
+      { label: "7-day avg", data: avg, borderColor: css("--sv"), borderWidth: 2.2, pointRadius: 0, tension: 0.3 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 5, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
+        y: { beginAtZero: true, grid: { color: grid }, ticks: { color: ink, font: mono, maxTicksLimit: 4 } } } } });
 }
 
 // ---------- routing ----------
