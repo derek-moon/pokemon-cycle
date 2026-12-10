@@ -160,7 +160,15 @@ function renderTrends() {
     scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
       y: { beginAtZero: true, grid: { color: grid }, ticks: { color: ink, font: mono } } } } });
 }
+function renderMentions() {
+  const m = YT.mentions || [];
+  $("#yt-mentions").innerHTML = m.map((x) => { const s = S.sets.find((y) => y.pid === x.pid);
+    return `<li data-id="${x.pid}"><img loading="lazy" src="${esc(s?.img || "")}" alt=""><div class="t">${esc(x.set)}<small>${esc(x.top)}</small></div>
+      <div class="v">${x.views.toLocaleString()}<small>${x.videos} video${x.videos > 1 ? "s" : ""}</small></div></li>`; }).join("") || `<li class="noimg"><div class="t"><small>No sets named in recent titles.</small></div><div></div></li>`;
+  bindRows($("#yt-mentions"));
+}
 function renderYT() {
+  renderMentions();
   const g = state.ytGroup;
   $("#yt-group").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.g === g); b.onclick = () => { state.ytGroup = b.dataset.g; renderYT(); }; });
   $("#yt-at").textContent = YT.at ? new Date(YT.at).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
