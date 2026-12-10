@@ -316,7 +316,7 @@ function renderEcard(key = "ecard") {
 // Supply & demand for the sealed products the alerts watch (site/supply.json, from pmt.sealed_supply every 2 hours).
 // Price line, supply bars (listings within 20% of market), sales bars, and signal bands:
 // BUY = sales rising, supply down 10%+ in a week and under 25 days of it left; WATCH = two of the three.
-let supplyData = null; const supplyState = { k: "prismatic", days: 0, show: { price: 1, supply: 1, sales: 1, signals: 1 } };
+let supplyData = null; const supplyState = { k: "prismatic", src: "tcg", days: 0, show: { price: 1, supply: 1, sales: 1, signals: 1 } };
 const SD_SIG = { buy: ["rgba(61,214,140,.13)", "#3dd68c", "BUY"], watch: ["rgba(232,185,49,.12)", "#e8b931", "WATCH"], neutral: ["rgba(165,150,191,.06)", "#a596bf", "NEUTRAL"] };
 function sdSignals(win, w) {
   const L = Math.ceil(7 / w), sold7 = (i) => win.slice(Math.max(0, i - L + 1), i + 1).reduce((a, x) => a + (x.sold ?? 0), 0);
@@ -363,22 +363,39 @@ async function renderSupply() {
   $("#supply-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { supplyState.k = b.dataset.k; renderSupply(); });
   $("#supply-range").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === supplyState.days);
     b.onclick = () => { supplyState.days = +b.dataset.d; renderSupply(); }; });
-  // one label per day, first log to last, so gaps show as gaps
-  const first = [p.supply[0]?.[0], p.sales[0]?.[0]].filter(Boolean).sort()[0], last = [p.supply.at(-1)?.[0], p.sales.at(-1)?.[0]].filter(Boolean).sort().at(-1);
-  let days = []; for (let t = dts(first); first && t <= dts(last); t += 864e5) days.push(isoDay(t));
-  const sup = Object.fromEntries(p.supply.map((r) => [r[0], r])), sal = Object.fromEntries(p.sales.map((r) => [r[0], r]));
-  // windows: one day each up to ~2 months shown, a week each beyond that (supply = the window's last log, sales = its total)
-  if (supplyState.days) { const cut = isoDay(dts(last) - supplyState.days * 864e5); days = days.filter((d) => d >= cut); }
-  const w = days.length > 60 ? 7 : 1, win = [];
-  for (let e = days.length; e > 0; e -= w) {
-    const chunk = days.slice(Math.max(0, e - w), e), ps = chunk.map((d) => sal[d]?.[2] ?? sup[d]?.[3]).filter((v) => v != null);
-    const sups = chunk.map((d) => sup[d]?.[1]).filter((v) => v != null), sold = chunk.map((d) => sal[d]?.[1]).filter((v) => v != null);
-    win.unshift({ label: chunk.at(-1), supply: sups.length ? sups.at(-1) : null, sold: sold.length ? sold.reduce((a, v) => a + v, 0) : null,
-                  price: ps.length ? ps.reduce((a, v) => a + v, 0) / ps.length : null });
+  $("#supply-src").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.s === supplyState.src);
+    b.onclick = () => { supplyState.src = b.dataset.s; renderSupply(); }; });
+  let win = [], w = 1, days = 0;
+  if (supplyState.src === "tcg" && p.tcg) {
+    // TCGplayer: its own sales buckets (3-day for 3M, weekly beyond), supply = the bucket's last snapshot (boxes within 20%)
+    w = supplyState.days && supplyState.days <= 90 ? 3 : 7;
+    const today = isoDay(Date.now()), cut = supplyState.days ? isoDay(Date.now() - supplyState.days * 864e5) : "";
+    const bk = (p.tcg["sales" + w] || []).filter((r) => isoDay(dts(r[0]) + w * 864e5) <= today && r[0] >= cut);  // whole buckets only
+    win = bk.map((r, i) => { const end = bk[i + 1]?.[0] ?? isoDay(dts(r[0]) + w * 864e5);
+      const snaps = p.tcg.supply.filter((x) => x[0] >= r[0] && x[0] < end);
+      return { label: r[0], supply: snaps.length ? snaps.at(-1)[1] : null, sold: r[1], price: r[2] }; });
+    // snapshots newer than the last whole bucket go in one more bar (supply only) so today's count shows
+    const lastEnd = bk.length ? isoDay(dts(bk.at(-1)[0]) + w * 864e5) : "";
+    const tail = p.tcg.supply.filter((x) => x[0] >= lastEnd);
+    if (tail.length) win.push({ label: tail.at(-1)[0], supply: tail.at(-1)[1], sold: null, price: tail.at(-1)[4] });
+    days = win.length * w;
+  } else {
+    // eBay: one label per day, first log to last, so gaps show as gaps
+    const first = [p.supply[0]?.[0], p.sales[0]?.[0]].filter(Boolean).sort()[0], last = [p.supply.at(-1)?.[0], p.sales.at(-1)?.[0]].filter(Boolean).sort().at(-1);
+    let dl = []; for (let t = dts(first); first && t <= dts(last); t += 864e5) dl.push(isoDay(t));
+    const sup = Object.fromEntries(p.supply.map((r) => [r[0], r])), sal = Object.fromEntries(p.sales.map((r) => [r[0], r]));
+    if (supplyState.days) { const cut = isoDay(dts(last) - supplyState.days * 864e5); dl = dl.filter((d) => d >= cut); }
+    w = dl.length > 60 ? 7 : 1; days = dl.length;  // a week per bar past ~2 months
+    for (let e = dl.length; e > 0; e -= w) {
+      const chunk = dl.slice(Math.max(0, e - w), e), ps = chunk.map((d) => sal[d]?.[2] ?? sup[d]?.[3]).filter((v) => v != null);
+      const sups = chunk.map((d) => sup[d]?.[1]).filter((v) => v != null), sold = chunk.map((d) => sal[d]?.[1]).filter((v) => v != null);
+      win.unshift({ label: chunk.at(-1), supply: sups.length ? sups.at(-1) : null, sold: sold.length ? sold.reduce((a, v) => a + v, 0) : null,
+                    price: ps.length ? ps.reduce((a, v) => a + v, 0) / ps.length : null });
+    }
   }
   const sig = sdSignals(win, w);
   const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0);
-  $("#supply-sold").innerHTML = `≈ <b>${sold}</b> boxes sold · ${days.length} days (${win.length} ${w === 7 ? "weeks" : "days"})`;
+  $("#supply-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold · ${win.length} ${w === 7 ? "weeks" : w === 3 ? "3-day windows" : "days"}`;
   const sh = supplyState.show, legend = [["price", "Price", "--up"], ["supply", "Supply", "--swsh"], ["sales", "Sales volume", "--accent"], ["signals", "Signals", "--up"]];
   $("#supply-legend").innerHTML = legend.map(([key, n, col]) => `<label style="--c:${css(col)}"><input type="checkbox" data-k="${key}" ${sh[key] ? "checked" : ""}>${n}</label>`).join("");
   $("#supply-legend").querySelectorAll("input").forEach((x) => x.onchange = () => { sh[x.dataset.k] = x.checked ? 1 : 0; renderSupply(); });
@@ -391,7 +408,7 @@ async function renderSupply() {
   draw("supply", $("#supply-chart"), { type: "bar", data: { labels: win.map((x) => x.label), datasets: ds }, plugins: [sdBands], options: {
     sdSig: sig, responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
     plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => it.length ? fmtDay(it[0].label) + (sig[it[0].dataIndex] ? " · " + SD_SIG[sig[it[0].dataIndex]][2] : "") : "",
-      label: (it) => `${it.dataset.label}${w === 7 && it.dataset.label === "Sold" ? " (week)" : ""}: ${it.dataset.yAxisID === "y" ? usd(it.parsed.y) : it.parsed.y}` } } },
+      label: (it) => `${it.dataset.label}${w > 1 && it.dataset.label === "Sold" ? (w === 7 ? " (week)" : " (3 days)") : ""}: ${it.dataset.yAxisID === "y" ? usd(it.parsed.y) : it.parsed.y}` } } },
     scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6,
                    callback: function (v) { const d = this.getLabelForValue(v); return `${+d.slice(5, 7)}/${+d.slice(8)}/${d.slice(2, 4)}`; } } },
       y: { position: "left", beginAtZero: true, grid: { color: grid }, ticks: { color: css("--up"), font: mono, maxTicksLimit: 6, callback: (v) => "$" + v } },
