@@ -43,6 +43,14 @@ function renderSets() {
     <div><small>Boxes sold, 4 weeks</small><b>${sold.toLocaleString()}</b><div class="sub2 ${cls(prev ? sold / prev - 1 : null)}">${prev ? pct(sold / prev - 1) + " vs 4 before" : ""}</div></div>
     <div><small>Buy signals</small><b>${buys.length}</b><div class="sub2">${buys.slice(0, 2).map(short).join(", ") || "none today"}</div></div>
     <div><small>Top mover, 4 weeks</small><b class="up">${top ? pct(top.chg4w) : "—"}</b><div class="sub2">${top ? esc(short(top)) : ""}</div></div>`;
+  // one-line read of the whole market from the same numbers
+  const vol = prev ? sold / prev - 1 : 0, px = med(all.map((s) => s.chg4w)) ?? 0, px12 = med(all.map((s) => s.chg12w)) ?? 0;
+  const up = all.filter((s) => (s.chg4w ?? 0) > 0.02).length, down = all.filter((s) => (s.chg4w ?? 0) < -0.02).length;
+  const head = vol > 0.15 && px < 0.03 ? "Busy but flat" : vol > 0.1 && px >= 0.03 ? "Heating up" : vol < -0.15 && px < 0 ? "Cooling off" : px <= -0.03 ? "Sliding" : "Steady";
+  const why = vol > 0.15 && px < 0.03 ? "Lots of boxes changing hands without prices moving: holiday and store-credit buying, not a breakout. Expect fewer buyers after the holidays."
+    : vol > 0.1 && px >= 0.03 ? "More boxes selling and prices rising together: real demand." : vol < -0.15 ? "Fewer boxes selling; sellers will have to cut prices to move stock."
+    : "No strong push either way.";
+  $("#read").innerHTML = `<b>${head}.</b> <p>Boxes sold ${pct(vol)} vs the 4 weeks before; typical price ${pct(px, 1)} in 4 weeks, ${pct(px12, 1)} in 12. ${up} sets up, ${down} down. ${why}</p>`;
   eraChips($("#era-chips"), state.era, (k) => { state.era = k; renderSets(); });
   $("#sort").value = state.sort; $("#sort").onchange = (e) => { state.sort = e.target.value; renderSets(); };
   $("#kind-toggle").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.k === state.kind); b.onclick = () => { state.kind = b.dataset.k; renderSets(); }; });
@@ -128,8 +136,9 @@ function renderTrends() {
   $("#gt-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k;
     state.gt = state.gt.includes(k) ? state.gt.filter((x) => x !== k) : [...state.gt, k].slice(-6); renderTrends(); });
   const days = GT.days, pal = ["--sv", "--swsh", "--accent", "--up", "--ecard", "--vintage"];
+  const top = Math.max(1, ...state.gt.flatMap((n) => GT.series[n] || []).filter((v) => v != null));  // 100 = busiest day among the sets shown
   const ink = css("--muted"), grid = css("--line"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
-  draw("gt", $("#gt-chart"), { type: "line", data: { labels: days, datasets: state.gt.map((n, i) => ({ label: n, data: GT.series[n], borderColor: css(pal[i % pal.length]),
+  draw("gt", $("#gt-chart"), { type: "line", data: { labels: days, datasets: state.gt.map((n, i) => ({ label: n, data: (GT.series[n] || []).map((v) => v == null ? null : +(v / top * 100).toFixed(1)), borderColor: css(pal[i % pal.length]),
     borderWidth: 2, pointRadius: 0, tension: 0.3, spanGaps: true })) }, options: { responsive: true, maintainAspectRatio: false, animation: false,
     interaction: { mode: "index", intersect: false }, plugins: { legend: { labels: { color: ink, boxWidth: 10, font: { size: 11 } } } },
     scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
@@ -255,7 +264,7 @@ function renderSet(pid) {
       <div class="stats" id="lad-stats"></div>
       <div class="chart-box"><canvas id="lad-chart"></canvas></div>
       <p class="note">Every live TCGplayer listing, boxes per 5% price step vs market. What has to sell before the price can climb.</p></div>
-    <div class="panel" id="set-gt" hidden><div class="panel-head"><h2>Search interest</h2><span class="hint">Google, US, 90 days</span></div>
+    <div class="panel" id="set-gt" hidden><div class="panel-head"><h2>Search interest</h2><span class="hint">Google, US, 90 days · 100 = busiest day</span></div>
       <div class="chart-box short"><canvas id="set-gt-chart"></canvas></div></div>
     <div class="two">
       <div class="panel"><div class="panel-head"><h2>Set score</h2><span class="badge ${s.tier}">${s.tier}</span></div>
@@ -298,7 +307,8 @@ async function setLadder(s) {
 }
 async function setTrends(s) {
   if (GT === null) { try { GT = await (await fetch("../set_trends.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { GT = false; } }
-  const n = short(s), ser = GT && GT.series[n]; if (!ser) return;
+  const n = short(s), raw = GT && GT.series[n]; if (!raw) return;
+  const peak = Math.max(...raw.filter((v) => v != null)) || 1, ser = raw.map((v) => v == null ? null : v / peak * 100);  // 100 = this set's busiest day
   $("#set-gt").hidden = false;
   const ink = css("--muted"), grid = css("--line"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
   const avg = ser.map((_, i) => { const w = ser.slice(Math.max(0, i - 6), i + 1).filter((v) => v != null); return w.length ? w.reduce((a, v) => a + v, 0) / w.length : null; });
