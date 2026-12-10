@@ -259,7 +259,7 @@ function renderSet(pid) {
         ${meter([["Chase", sp.chase, 2.5], ["Depth", sp.depth, 2.5], ["Growth", sp.growth, 2.5], ["Scarcity", sp.scarcity, 2.5]], 2.5, css("--gen"))}</div>
       <div class="panel"><div class="panel-head"><h2>Buy signal</h2><span class="badge ${s.signal_tier}">${s.signal_tier}</span></div>
         <div class="big-score"><b>${s.signal}</b><span>of 10 · timing</span></div>
-        ${meter([["Demand", gp.demand, 3], ["Supply", gp.supply, 3], ["Stock", gp.stock, 3], ["Price", gp.price, 1]], 3, css("--buy"))}
+        ${meter([["Demand", gp.demand, 3], ["Supply", gp.supply, 3], ["Stock", gp.stock, 2], ["Price", gp.price, 2]], 3, css("--buy"))}
         ${gp.supply == null ? `<p class="note">Supply part needs a week of daily logs.</p>` : ""}</div>
     </div>
     <div class="panel">
