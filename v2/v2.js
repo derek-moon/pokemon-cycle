@@ -14,7 +14,7 @@ const ERA_NAME = { all: "All", ME: "Mega", SV: "Scarlet & Violet", SWSH: "Sword 
 const ERA_COLOR = { ME: "--mega", SV: "--sv", SWSH: "--swsh", SM: "--accent" };
 const short = (s) => s.name.replace(/ (Booster Box|Elite Trainer Box)$/, "");
 const kindShort = (s) => s.kind === "Booster Box" ? "Box" : "ETB";
-let S = null, YT = null, GT = null;
+let S = null, YT = null, GT = null, LAD = null;
 const charts = {};
 function draw(key, canvas, config) { charts[key]?.destroy(); charts[key] = new Chart(canvas, config); }
 const state = { era: "all", sort: "score", kind: "all", mvWin: "chg4w", mvEra: "all", sigEra: "all", ytGroup: "market", gt: null };
@@ -251,6 +251,10 @@ function renderSet(pid) {
       <div class="sd-legend" id="sd-legend"></div>
       <p class="note">Supply = boxes listed within 20% of market. Daily logs started Dec 2026, so supply bars fill in from there; price and sales go back a year.</p>
     </div>
+    <div class="panel" id="set-ladder" hidden><div class="panel-head"><h2>Supply wall</h2><span class="hint" id="lad-hint"></span></div>
+      <div class="stats" id="lad-stats"></div>
+      <div class="chart-box"><canvas id="lad-chart"></canvas></div>
+      <p class="note">Every live TCGplayer listing, boxes per 5% price step vs market. What has to sell before the price can climb.</p></div>
     <div class="panel" id="set-gt" hidden><div class="panel-head"><h2>Search interest</h2><span class="hint">Google, US, 90 days</span></div>
       <div class="chart-box short"><canvas id="set-gt-chart"></canvas></div></div>
     <div class="two">
@@ -274,6 +278,23 @@ function renderSet(pid) {
     </div>`;
   drawSD(s);
   setTrends(s);
+  setLadder(s);
+}
+async function setLadder(s) {
+  if (LAD === null) { try { LAD = await (await fetch("../ladder.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { LAD = false; } }
+  const L = LAD && LAD[s.pid]; if (!L) return;
+  $("#set-ladder").hidden = false;
+  $("#lad-hint").textContent = new Date(L.at).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  $("#lad-stats").innerHTML = `<div><small>At or under market</small><b>${L.cum0}</b></div><div><small>Under market +10%</small><b>${L.cum10}</b></div>
+    <div><small>Under market +20%</small><b>${L.cum20}</b></div><div><small>All listed (boxes)</small><b>${L.boxes.toLocaleString()}</b></div>`;
+  const ink = css("--muted"), grid = css("--line"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
+  draw("lad", $("#lad-chart"), { type: "bar", data: { labels: L.steps.map((x) => x[0]), datasets: [{ label: "Boxes", data: L.steps.map((x) => x[1]),
+      backgroundColor: L.steps.map((x) => x[0] < 0 ? "rgba(61,214,140,.6)" : x[0] < 0.1 ? "rgba(232,185,49,.6)" : "rgba(91,155,255,.5)"), borderRadius: 3 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: {
+        title: (it) => { const v = +it[0].label; return `${usd(L.market * (1 + v))}–${usd(L.market * (1 + v + 0.05))} (${v >= 0 ? "+" : ""}${Math.round(v * 100)}% to ${v + 0.05 >= 0 ? "+" : ""}${Math.round((v + 0.05) * 100)}%)`; },
+        label: (it) => `${it.parsed.y} boxes, ${L.steps[it.dataIndex][2]} listings` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 7, callback: function (v) { const x = +this.getLabelForValue(v); return (x > 0 ? "+" : "") + Math.round(x * 100) + "%"; } } },
+        y: { beginAtZero: true, grid: { color: grid }, ticks: { color: ink, font: mono, precision: 0 } } } } });
 }
 async function setTrends(s) {
   if (GT === null) { try { GT = await (await fetch("../set_trends.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { GT = false; } }
