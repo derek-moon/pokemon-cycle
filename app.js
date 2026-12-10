@@ -313,41 +313,89 @@ function renderEcard(key = "ecard") {
   }
 }
 
-// Supply vs demand for the sealed products the alerts watch (site/supply.json, from pmt.sealed_supply every 2 hours)
-let supplyData = null; const supplyState = { k: "prismatic" };
+// Supply & demand for the sealed products the alerts watch (site/supply.json, from pmt.sealed_supply every 2 hours).
+// Price line, supply bars (listings within 20% of market), sales bars, and signal bands:
+// BUY = sales rising, supply down 10%+ in a week and under 25 days of it left; WATCH = two of the three.
+let supplyData = null; const supplyState = { k: "prismatic", days: 0, show: { price: 1, supply: 1, sales: 1, signals: 1 } };
+const SD_SIG = { buy: ["rgba(61,214,140,.13)", "#3dd68c", "BUY"], watch: ["rgba(232,185,49,.12)", "#e8b931", "WATCH"], neutral: ["rgba(165,150,191,.06)", "#a596bf", "NEUTRAL"] };
+function sdSignals(win, w) {
+  const L = Math.ceil(7 / w), sold7 = (i) => win.slice(Math.max(0, i - L + 1), i + 1).reduce((a, x) => a + (x.sold ?? 0), 0);
+  const raw = win.map((x, i) => {
+    const then = i >= L ? win[i - L].supply : null;
+    if (x.supply == null || then == null || i < 2 * L) return null;  // needs two weeks of log
+    const perDay = sold7(i) / (L * w), rising = sold7(i) > sold7(i - L), falling = x.supply <= then * 0.9, thin = perDay > 0 && x.supply / perDay < 25;
+    const n = rising + falling + thin;
+    return n === 3 ? "buy" : n === 2 ? "watch" : "neutral";
+  });
+  // daily windows: a signal has to hold 3 days to show, so one noisy day doesn't flip the band
+  const out = [...raw];
+  if (w === 1) for (let i = 0; i < raw.length;) { let j = i; while (j + 1 < raw.length && raw[j + 1] === raw[i]) j++;
+    if (j - i < 2 && i > 0 && out[i - 1]) for (let k = i; k <= j; k++) out[k] = out[i - 1];
+    i = j + 1; }
+  return out;
+}
+const sdBands = {
+  id: "sdBands",
+  beforeDatasetsDraw(chart) {
+    const sig = chart.config.options.sdSig; if (!sig || !supplyState.show.signals) return;
+    const x = chart.scales.x, a = chart.chartArea, c = chart.ctx, half = (x.getPixelForValue(1) - x.getPixelForValue(0)) / 2 || 0;
+    c.save();
+    for (let i = 0; i < sig.length;) {
+      let j = i; while (j + 1 < sig.length && sig[j + 1] === sig[i]) j++;
+      if (sig[i]) {
+        const [fill, line, label] = SD_SIG[sig[i]], x0 = Math.max(x.getPixelForValue(i) - half, a.left), x1 = Math.min(x.getPixelForValue(j) + half, a.right);
+        c.fillStyle = fill; c.fillRect(x0, a.top, x1 - x0, a.bottom - a.top);
+        c.strokeStyle = line; c.setLineDash([4, 4]); c.globalAlpha = 0.8; c.beginPath(); c.moveTo(x0, a.top); c.lineTo(x0, a.bottom); c.stroke(); c.globalAlpha = 1;
+        if (x1 - x0 > 16) { c.save(); c.translate(x0 + 14, a.top + (a.bottom - a.top) * 0.45); c.rotate(-Math.PI / 2); c.fillStyle = line; c.globalAlpha = 0.75;
+          c.font = "600 13px ui-monospace, Menlo, monospace"; c.textAlign = "center"; c.fillText(label, 0, 0); c.restore(); }
+      }
+      i = j + 1;
+    }
+    c.restore();
+  },
+};
 async function renderSupply() {
   if (!supplyData) { try { const r = await fetch("supply.json?v=" + Date.now(), { cache: "no-store" }); supplyData = await r.json(); } catch { return; } }
   const P = supplyData.products, k = P[supplyState.k] ? supplyState.k : Object.keys(P)[0], p = P[k];
   $("#supply-panel").hidden = false;
-  $("#supply-at").textContent = "updated " + new Date(supplyData.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  $("#supply-at").textContent = new Date(supplyData.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   $("#supply-chips").innerHTML = Object.entries(P).map(([key, v]) => `<button data-k="${key}" class="${key === k ? "on" : ""}">${esc(v.name.replace(/ ETB$/, ""))}</button>`).join("");
   $("#supply-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { supplyState.k = b.dataset.k; renderSupply(); });
-  // one label per day from the first logged day to the last, so gaps show as gaps
-  const first = [p.supply[0]?.[0], p.sales[0]?.[0]].filter(Boolean).sort()[0];
-  const last = [p.supply.at(-1)?.[0], p.sales.at(-1)?.[0]].filter(Boolean).sort().at(-1);
-  const days = []; for (let t = dts(first); first && t <= dts(last); t += 864e5) days.push(isoDay(t));
+  $("#supply-range").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === supplyState.days);
+    b.onclick = () => { supplyState.days = +b.dataset.d; renderSupply(); }; });
+  // one label per day, first log to last, so gaps show as gaps
+  const first = [p.supply[0]?.[0], p.sales[0]?.[0]].filter(Boolean).sort()[0], last = [p.supply.at(-1)?.[0], p.sales.at(-1)?.[0]].filter(Boolean).sort().at(-1);
+  let days = []; for (let t = dts(first); first && t <= dts(last); t += 864e5) days.push(isoDay(t));
   const sup = Object.fromEntries(p.supply.map((r) => [r[0], r])), sal = Object.fromEntries(p.sales.map((r) => [r[0], r]));
-  const s = p.supply.at(-1) || [], wk = p.sales.slice(-7), perDay = wk.length ? wk.reduce((a, r) => a + r[1], 0) / wk.length : null;
-  $("#supply-stats").innerHTML = `
-    <div><small>Listed within ±20%</small><b>${s[1] ?? "—"}</b></div>
-    <div><small>All single-box listings</small><b>${s[2] ?? "—"}</b></div>
-    <div><small>Sold per day (last ${wk.length}d)</small><b>${perDay != null ? perDay.toFixed(1) : "—"}</b></div>
-    <div><small>Days of supply (±20%)</small><b>${perDay && s[1] != null ? Math.round(s[1] / perDay) : "—"}</b></div>
-    <div><small>Market, shipped</small><b>${usd(s[3])}</b></div>
-    <div><small>New listings, last 24h</small><b>${s[4] ?? "—"}</b></div>`;
-  const grid = css("--line"), ink = css("--muted");
+  // windows: one day each up to ~2 months shown, a week each beyond that (supply = the window's last log, sales = its total)
+  if (supplyState.days) { const cut = isoDay(dts(last) - supplyState.days * 864e5); days = days.filter((d) => d >= cut); }
+  const w = days.length > 60 ? 7 : 1, win = [];
+  for (let e = days.length; e > 0; e -= w) {
+    const chunk = days.slice(Math.max(0, e - w), e), ps = chunk.map((d) => sal[d]?.[2] ?? sup[d]?.[3]).filter((v) => v != null);
+    const sups = chunk.map((d) => sup[d]?.[1]).filter((v) => v != null), sold = chunk.map((d) => sal[d]?.[1]).filter((v) => v != null);
+    win.unshift({ label: chunk.at(-1), supply: sups.length ? sups.at(-1) : null, sold: sold.length ? sold.reduce((a, v) => a + v, 0) : null,
+                  price: ps.length ? ps.reduce((a, v) => a + v, 0) / ps.length : null });
+  }
+  const sig = sdSignals(win, w);
+  const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0);
+  $("#supply-sold").innerHTML = `≈ <b>${sold}</b> boxes sold · ${days.length} days (${win.length} ${w === 7 ? "weeks" : "days"})`;
+  const sh = supplyState.show, legend = [["price", "Price", "--up"], ["supply", "Supply", "--swsh"], ["sales", "Sales volume", "--accent"], ["signals", "Signals", "--up"]];
+  $("#supply-legend").innerHTML = legend.map(([key, n, col]) => `<label style="--c:${css(col)}"><input type="checkbox" data-k="${key}" ${sh[key] ? "checked" : ""}>${n}</label>`).join("");
+  $("#supply-legend").querySelectorAll("input").forEach((x) => x.onchange = () => { sh[x.dataset.k] = x.checked ? 1 : 0; renderSupply(); });
+  const grid = css("--line"), ink = css("--muted"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
   const ds = [
-    { type: "line", label: "Listed within ±20%", data: days.map((d) => sup[d]?.[1] ?? null), borderColor: css("--accent"), backgroundColor: css("--accent"), borderWidth: 2.2, pointRadius: 2.5, tension: 0.2, spanGaps: true, yAxisID: "y" },
-    { type: "bar", label: "Sold", data: days.map((d) => sal[d]?.[1] ?? null), backgroundColor: css("--swsh"), borderRadius: 3, maxBarThickness: 18, yAxisID: "y1" },
+    { type: "line", label: "Price", data: win.map((x) => x.price), hidden: !sh.price, borderColor: css("--up"), borderWidth: 2.4, pointRadius: 0, tension: 0.3, spanGaps: true, yAxisID: "y", order: 0 },
+    { type: "bar", label: "Supply", data: win.map((x) => x.supply), hidden: !sh.supply, backgroundColor: "rgba(91,155,255,.55)", borderColor: "rgba(91,155,255,.9)", borderWidth: 1, yAxisID: "y1", order: 1, barPercentage: 0.9, categoryPercentage: 0.75 },
+    { type: "bar", label: "Sold", data: win.map((x) => x.sold), hidden: !sh.sales, backgroundColor: "rgba(232,185,49,.6)", borderColor: "rgba(232,185,49,.95)", borderWidth: 1, yAxisID: "y1", order: 1, barPercentage: 0.9, categoryPercentage: 0.75 },
   ];
-  draw("supply", $("#supply-chart"), { type: "bar", data: { labels: days, datasets: ds }, options: {
-    responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-    plugins: { legend: { display: true, labels: { color: ink, boxWidth: 10, font: { size: 11 } } },
-      tooltip: { callbacks: { title: (it) => it.length ? fmtDay(it[0].label) : "",
-        afterBody: (it) => { const r = sal[it[0]?.label]; return r ? `Median sale: ${usd(r[2])}` : ""; } } } },
-    scales: { x: { grid: { color: grid }, ticks: { color: ink, maxRotation: 0, autoSkip: true, maxTicksLimit: 7, callback: function (v) { return fmtDay(this.getLabelForValue(v)); } } },
-      y: { position: "left", beginAtZero: true, grid: { color: grid }, ticks: { color: css("--accent"), maxTicksLimit: 6 }, title: { display: true, text: "listed", color: ink } },
-      y1: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { color: css("--swsh"), maxTicksLimit: 6, precision: 0 }, title: { display: true, text: "sold / day", color: ink } } } } });
+  draw("supply", $("#supply-chart"), { type: "bar", data: { labels: win.map((x) => x.label), datasets: ds }, plugins: [sdBands], options: {
+    sdSig: sig, responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+    plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => it.length ? fmtDay(it[0].label) + (sig[it[0].dataIndex] ? " · " + SD_SIG[sig[it[0].dataIndex]][2] : "") : "",
+      label: (it) => `${it.dataset.label}${w === 7 && it.dataset.label === "Sold" ? " (week)" : ""}: ${it.dataset.yAxisID === "y" ? usd(it.parsed.y) : it.parsed.y}` } } },
+    scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6,
+                   callback: function (v) { const d = this.getLabelForValue(v); return `${+d.slice(5, 7)}/${+d.slice(8)}/${d.slice(2, 4)}`; } } },
+      y: { position: "left", beginAtZero: true, grid: { color: grid }, ticks: { color: css("--up"), font: mono, maxTicksLimit: 6, callback: (v) => "$" + v } },
+      y1: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { color: ink, font: mono, maxTicksLimit: 6, precision: 0 } } } } });
 }
 
 // Live eBay listings (site/live_jp.json, refreshed every 30 minutes; the 3-minute alert pass adds new ones): auctions by end time, Buy It Nows by % of market
