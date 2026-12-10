@@ -181,7 +181,9 @@ function sdWindows(s) {
   const col = sdState.src === "ebay" ? 4 : 1;
   const bk = (s["sales" + w] || []).filter((r) => isoDay(dts(r[0]) + w * 864e5) <= today && r[0] >= cut);
   const win = bk.map((r, i) => { const end = bk[i + 1]?.[0] ?? isoDay(dts(r[0]) + w * 864e5), snaps = s.supply.filter((x) => x[0] >= r[0] && x[0] < end && x[col] != null);
-    return { label: r[0], supply: snaps.length ? snaps.at(-1)[col] : null, sold: sdState.src === "ebay" ? null : r[1], price: r[2] }; });
+    if (sdState.src !== "ebay") return { label: r[0], supply: snaps.length ? snaps.at(-1)[col] : null, sold: r[1], price: r[2] };
+    const es = (s.sales_ebay || []).filter((x) => x[0] >= r[0] && x[0] < end), meds = es.map((x) => x[2]).sort((a, b) => a - b);
+    return { label: r[0], supply: snaps.length ? snaps.at(-1)[col] : null, sold: es.length ? es.reduce((a, x) => a + x[1], 0) : null, price: meds.length ? meds[Math.floor(meds.length / 2)] : null }; });
   const lastEnd = bk.length ? isoDay(dts(bk.at(-1)[0]) + w * 864e5) : "", tail = s.supply.filter((x) => x[0] >= lastEnd && x[col] != null);
   if (tail.length) win.push({ label: tail.at(-1)[0], supply: tail.at(-1)[col], sold: null, price: tail.at(-1)[5] });
   return { win, w };
@@ -191,7 +193,7 @@ function drawSD(s) {
   $("#sd-range").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === sdState.days); b.onclick = () => { sdState.days = +b.dataset.d; drawSD(s); }; });
   const { win, w } = sdWindows(s), sig = sdSignals(win, w), sh = sdState.show;
   const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0);
-  $("#sd-sold").innerHTML = sdState.src === "ebay" ? `eBay listings within 20% · sales from TCGplayer view` : `≈ <b>${sold.toLocaleString()}</b> boxes sold · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
+  $("#sd-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold${sdState.src === "ebay" ? " on eBay (logged since Dec 2026)" : ""} · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
   $("#sd-legend").innerHTML = [["price", "Price", "--up"], ["supply", "Supply", "--swsh"], ["sales", "Sales volume", "--accent"], ["signals", "Signals", "--up"]]
     .map(([k, n, c]) => `<label style="--c:${css(c)}"><input type="checkbox" data-k="${k}" ${sh[k] ? "checked" : ""}>${n}</label>`).join("");
   $("#sd-legend").querySelectorAll("input").forEach((x) => x.onchange = () => { sh[x.dataset.k] = x.checked ? 1 : 0; drawSD(s); });
