@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sealed Lab</title>
+<meta name="description" content="Pokémon sealed supply and demand: every set's booster box, scored and charted daily.">
+<meta name="theme-color" content="#130b1f">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sealed Lab">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="v2.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>Sealed Lab <a class="sub ver" href="../">V1 ↗</a></div>
+  <div class="updated" id="updated">loading…</div>
+</header>
+
+<main>
+  <section id="view-sets" class="view">
+    <div class="pulse" id="pulse"></div>
+    <div class="filters">
+      <div class="chips" id="era-chips"></div>
+      <div class="row-ctl">
+        <select id="sort">
+          <option value="score">Sort: set score</option>
+          <option value="signal">Sort: buy signal</option>
+          <option value="days">Sort: days of stock (least)</option>
+          <option value="chg4w">Sort: 4-week price change</option>
+          <option value="sold">Sort: boxes sold (4 weeks)</option>
+          <option value="market">Sort: price</option>
+          <option value="new">Sort: newest set</option>
+        </select>
+        <div class="seg-toggle" id="kind-toggle"><button data-k="all" class="on">All</button><button data-k="Booster Box">Boxes</button><button data-k="Elite Trainer Box">ETBs</button></div>
+      </div>
+    </div>
+    <ul class="setlist" id="setlist"></ul>
+  </section>
+
+  <section id="view-movers" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>What's moving</h2><div class="seg-toggle" id="mv-window"><button data-w="chg1w">1W</button><button data-w="chg4w" class="on">4W</button><button data-w="chg12w">12W</button><button data-w="chg52w">1Y</button></div></div>
+      <div class="chips" id="mv-era"></div>
+      <div class="movers2">
+        <div><h3 class="mini">Price up</h3><ul class="mini-list" id="mv-up"></ul></div>
+        <div><h3 class="mini">Price down</h3><ul class="mini-list" id="mv-down"></ul></div>
+        <div><h3 class="mini">Demand rising <small>boxes sold, last 4 weeks vs 4 before</small></h3><ul class="mini-list" id="mv-demand"></ul></div>
+        <div><h3 class="mini">Supply drying up <small>least days of stock</small></h3><ul class="mini-list" id="mv-stock"></ul></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Market index</h2><span class="hint" id="idx-hint"></span></div>
+      <p class="hint">Every tracked box, price vs a year ago (each set = 100 at its first week), median by era. Bars = boxes sold per week, all sets.</p>
+      <div class="chart-box tall"><canvas id="idx-chart"></canvas></div>
+    </div>
+  </section>
+
+  <section id="view-signals" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Buy signals</h2><span class="hint" id="sig-count"></span></div>
+      <p class="hint">Demand rising + supply falling + few days of stock + price holding. 7+ BUY, 5–6 WATCH.</p>
+      <div class="chips" id="sig-era"></div>
+      <ul class="setlist" id="sig-list"></ul>
+    </div>
+  </section>
+
+  <section id="view-hype" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Search interest by set</h2><span class="hint" id="gt-at"></span></div>
+      <div class="chips" id="gt-chips"></div>
+      <div class="chart-box"><canvas id="gt-chart"></canvas></div>
+      <p class="hint" id="gt-hint">Google Trends, US, last 90 days. 100 = the busiest day for the busiest set shown.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>YouTube attention</h2><span class="hint" id="yt-at"></span></div>
+      <div class="seg-toggle" id="yt-group"><button data-g="market" class="on">Market channels</button><button data-g="hobby">Hobby / rips</button><button data-g="live">Live rips</button></div>
+      <div class="chart-box"><canvas id="yt-chart"></canvas></div>
+      <ul class="mini-list" id="yt-list"></ul>
+    </div>
+  </section>
+
+  <section id="view-about" class="view" hidden>
+    <div class="panel about">
+      <h2>How it works</h2>
+      <p><b>Product:</b> each set's booster box; its Elite Trainer Box when it has no booster box.</p>
+      <p><b>Supply:</b> boxes listed on TCGplayer within 20% of market (the stock that has to clear before prices climb), logged daily, plus eBay listings in the same band.</p>
+      <p><b>Demand:</b> boxes sold per week on TCGplayer.</p>
+      <p><b>Days of stock:</b> supply ÷ boxes sold per day (last 4 weeks).</p>
+      <h3 class="mini">Set score 0–10</h3>
+      <p>Chase (top card) + depth (10th best card) + growth (× MSRP) + scarcity (days of stock), 2.5 each. 8+ Generational, 6.5+ Strong, 4.5+ Moderate.</p>
+      <h3 class="mini">Buy signal 0–10</h3>
+      <p>Demand trend (0–3) + supply falling over 7 days (0–3) + days of stock (0–3) + price holding (0–1). 7+ BUY, 5–6 WATCH.</p>
+      <h3 class="mini">Value concentration</h3>
+      <p>Top-10 share = how much of the set's card value is in its 10 best cards. High = one or two chases carry it.</p>
+      <p class="hint">Sources: TCGplayer (via TCGCSV and its product pages, gently, once a day), eBay Browse API, Google Trends, YouTube channel feeds. Not advice.</p>
+    </div>
+  </section>
+
+  <section id="view-set" class="view" hidden></section>
+</main>
+
+<nav class="tabs">
+  <button data-view="sets" class="on"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Sets</button>
+  <button data-view="movers"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 7-9"/><path d="M14 6h5v5"/></svg>Movers</button>
+  <button data-view="signals" class="main"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5"/></svg>Signals</button>
+  <button data-view="hype"><svg viewBox="0 0 24 24"><path d="M4 18V9M9 18V5M14 18v-7M19 18V8"/></svg>Hype</button>
+  <button data-view="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="v2.js"></script>
+</body>
+</html>
