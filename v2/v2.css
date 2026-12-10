@@ -80,3 +80,5 @@
 .about p { font-size: 14px; color: var(--ink); margin: 8px 0; }
 .about .hint { font-size: 12.5px; }
 .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.row-ctl.row3 { grid-template-columns: minmax(0, 1fr) auto auto; }
+.cmp-link { text-decoration: none; color: var(--ink); background: var(--chip); padding: 7px 11px; border-radius: 9px; font-size: 13px; font-weight: 600; white-space: nowrap; }

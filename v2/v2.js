@@ -24,7 +24,7 @@ function eraChips(el, cur, on) {
   el.querySelectorAll("button").forEach((b) => b.onclick = () => on(b.dataset.k));
 }
 const inEra = (era) => (s) => era === "all" || s.era === era;
-const badges = (s) => `<div class="badges"><span class="badge ${s.tier}">${s.score.toFixed(1)} ${s.tier}</span><span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge era">${s.era} · ${kindShort(s)}</span></div>`;
+const badges = (s) => `<div class="badges"><span class="badge ${s.tier}">${s.score.toFixed(1)} ${s.tier}</span><span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge era">${s.era} · ${kindShort(s)}</span>${s.likely_oop ? `<span class="badge era" title="Released over 18 months ago">OOP?</span>` : ""}</div>`;
 function setRow(s, right) {
   return `<li data-id="${s.pid}"><img loading="lazy" src="${esc(s.img)}" alt=""><div><div class="t">${esc(short(s))}</div>
     <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
@@ -282,6 +282,7 @@ function renderSet(pid) {
         <div><small>Top 10 = of set value</small><b>${c.top10_share != null ? Math.round(c.top10_share * 100) + "%" : "—"}</b></div><div><small>Cards $100+ / $20+</small><b>${c.over_100 ?? "—"} / ${c.over_20 ?? "—"}</b></div>
       </div>
       <div class="conc">${shares.map((v, i) => `<i style="width:${(v * 100).toFixed(2)}%;background:hsl(${265 - i * 14} 70% ${72 - i * 3}%)" title="${esc(top[i].name)}"></i>`).join("")}</div>
+      ${s.stars?.length ? `<p class="note">Star Pokémon in the top 10: <b style="color:var(--ink)">${s.stars.map(esc).join(", ")}</b></p>` : ""}
       <p class="note">${c.top10_share >= 0.8 ? "Carried by one or two chase cards." : c.top10_share <= 0.55 ? "Value spread across many cards: deep set." : "Some depth past the top chases."}</p>
       <div class="cardgrid">${top.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.img.replace("_200w", "_400w"))}" alt=""><div class="t">${esc(x.name)}</div><div class="s">${usd(x.price)} · ${esc(x.number)}</div></a>`).join("")}</div>
     </div>`;
@@ -320,14 +321,38 @@ async function setTrends(s) {
         y: { beginAtZero: true, grid: { color: grid }, ticks: { color: ink, font: mono, maxTicksLimit: 4 } } } } });
 }
 
+// ---------- Compare ----------
+const cmp = { ids: [], mode: "price" };
+function renderCompare() {
+  if (!cmp.ids.length) cmp.ids = S.sets.filter((s) => /Prismatic|Crown Zenith|Ascended|Evolving Skies/.test(s.name)).map((s) => s.pid).slice(0, 4);
+  const pick = cmp.ids.map((id) => S.sets.find((s) => s.pid === id)).filter(Boolean);
+  $("#cmp-add").innerHTML = `<option value="">+ Add a set</option>` + [...S.sets].sort((a, b) => short(a).localeCompare(short(b)))
+    .filter((s) => !cmp.ids.includes(s.pid)).map((s) => `<option value="${s.pid}">${esc(short(s))} (${s.era} ${kindShort(s)})</option>`).join("");
+  $("#cmp-add").onchange = (e) => { if (e.target.value) { cmp.ids = [...cmp.ids, +e.target.value].slice(-4); renderCompare(); } };
+  const pal = ["--sv", "--swsh", "--accent", "--up"];
+  $("#cmp-chips").innerHTML = pick.map((s, i) => `<button data-id="${s.pid}" class="on" style="background:${css(pal[i])};color:#130b1f">${esc(short(s))} ✕</button>`).join("");
+  $("#cmp-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { cmp.ids = cmp.ids.filter((x) => x !== +b.dataset.id); renderCompare(); });
+  $("#cmp-mode").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.m === cmp.mode); b.onclick = () => { cmp.mode = b.dataset.m; renderCompare(); }; });
+  const weeks = [...new Set(pick.flatMap((s) => s.sales7.map((r) => r[0])))].sort().slice(0, -1);
+  const ds = pick.map((s, i) => { const m = Object.fromEntries(s.sales7.map((r) => [r[0], r])), base = s.sales7.find((r) => r[2] > 0)?.[2];
+    return { label: short(s), borderColor: css(pal[i]), backgroundColor: css(pal[i]), borderWidth: 2.2, pointRadius: 0, tension: 0.3, spanGaps: true,
+      data: weeks.map((w) => { const r = m[w]; if (!r) return null; return cmp.mode === "sold" ? r[1] : cmp.mode === "index" ? (r[2] && base ? (r[2] / base - 1) * 100 : null) : r[2] || null; }) }; });
+  const ink = css("--muted"), grid = css("--line"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
+  const fmt = (v) => cmp.mode === "price" ? usd(v) : cmp.mode === "index" ? (v > 0 ? "+" : "") + Math.round(v) + "%" : v;
+  draw("cmp", $("#cmp-chart"), { type: "line", data: { labels: weeks, datasets: ds }, options: { responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => it.length ? "Week of " + fmtDay(it[0].label) : "", label: (it) => `${it.dataset.label}: ${fmt(it.parsed.y)}` } } },
+    scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
+      y: { type: cmp.mode === "price" ? "logarithmic" : "linear", grid: { color: grid }, ticks: { color: ink, font: mono, maxTicksLimit: 7, callback: fmt } } } } });
+}
+
 // ---------- routing ----------
-const VIEWS = ["sets", "movers", "signals", "hype", "about"];
+const VIEWS = ["sets", "movers", "signals", "hype", "about", "compare"];
 function route() {
   const h = location.hash.slice(1), isSet = h.startsWith("set="), view = isSet ? "set" : VIEWS.includes(h) ? h : "sets";
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
   if (view === "sets") renderSets(); else if (view === "movers") renderMovers(); else if (view === "signals") renderSignals();
-  else if (view === "hype") renderHype(); else if (view === "set") renderSet(h.slice(4));
+  else if (view === "hype") renderHype(); else if (view === "set") renderSet(h.slice(4)); else if (view === "compare") renderCompare();
   if (isSet) window.scrollTo(0, 0);
 }
 document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => { location.hash = b.dataset.view === "sets" ? "" : b.dataset.view; if (b.dataset.view === "sets") route(); });

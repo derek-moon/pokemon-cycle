@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon-192.png">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="v2.css?v=d25dbf0b">
+<link rel="stylesheet" href="v2.css?v=5b5e3550">
 </head>
 <body>
 <header class="top">
@@ -28,7 +28,7 @@
     <div class="pulse" id="pulse"></div>
     <div class="filters">
       <div class="chips" id="era-chips"></div>
-      <div class="row-ctl">
+      <div class="row-ctl row3">
         <select id="sort">
           <option value="score">Sort: set score</option>
           <option value="signal">Sort: buy signal</option>
@@ -38,6 +38,7 @@
           <option value="market">Sort: price</option>
           <option value="new">Sort: newest set</option>
         </select>
+        <a href="#compare" class="cmp-link">Compare</a>
         <div class="seg-toggle" id="kind-toggle"><button data-k="all" class="on">All</button><button data-k="Booster Box">Boxes</button><button data-k="Elite Trainer Box">ETBs</button></div>
       </div>
     </div>
@@ -110,6 +111,16 @@
     </div>
   </section>
 
+  <section id="view-compare" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Compare</h2><div class="seg-toggle" id="cmp-mode"><button data-m="price" class="on">Price</button><button data-m="index">% change</button><button data-m="sold">Sold / week</button></div></div>
+      <select id="cmp-add" style="width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)"></select>
+      <div class="chips" id="cmp-chips" style="margin-top:8px"></div>
+      <div class="chart-box tall"><canvas id="cmp-chart"></canvas></div>
+      <p class="note">Up to 4 sets. TCGplayer weekly market price and boxes sold, last year. Tap a chip to remove it.</p>
+    </div>
+  </section>
+
   <section id="view-set" class="view" hidden></section>
 </main>
 
@@ -122,6 +133,6 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="v2.js?v=3f0f08d9"></script>
+<script src="v2.js?v=3602cf85"></script>
 </body>
 </html>
