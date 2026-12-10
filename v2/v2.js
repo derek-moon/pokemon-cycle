@@ -85,6 +85,22 @@ function renderMovers() {
     .map((x) => li(x.s, `<span class="${cls(x.dp)}">${pct(x.dp, 1)}</span>`)).join("") || ddEmpty : ddEmpty;
   [$("#mv-up"), $("#mv-down"), $("#mv-demand"), $("#mv-stock"), $("#dd-supply"), $("#dd-price")].forEach(bindRows);
   renderIndex();
+  renderSeason();
+}
+let SEA = null;
+async function renderSeason() {
+  if (SEA === null) { try { SEA = await (await fetch("../seasonality.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { SEA = false; } }
+  if (!SEA) return;
+  const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], now = new Date().getMonth() + 1;
+  $("#sea-hint").textContent = `${SEA.products} products`;
+  const best = [...SEA.months].sort((a, b) => a.median - b.median), hot = [...SEA.months].sort((a, b) => b.median - a.median);
+  $("#sea-note").innerHTML = `Calmest: <b>${best.slice(0, 3).map((x) => M[x.m - 1]).join(", ")}</b>. Biggest jumps: <b>${hot.slice(0, 3).map((x) => `${M[x.m - 1]} ${pct(x.median, 1)}`).join(", ")}</b>. Smoothed guide prices in a mostly rising market, so the sizes run high; the order is what matters.`;
+  const ink = css("--muted"), grid = css("--line"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
+  draw("sea", $("#sea-chart"), { type: "bar", data: { labels: SEA.months.map((x) => M[x.m - 1]), datasets: [{ data: SEA.months.map((x) => x.median * 100),
+      backgroundColor: SEA.months.map((x) => x.m === now ? css("--accent") : x.median >= 0.03 ? "rgba(255,107,129,.55)" : "rgba(61,214,140,.5)"), borderRadius: 3 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: {
+        label: (it) => { const x = SEA.months[it.dataIndex]; return [`Median ${pct(x.median, 1)}, up ${Math.round(x.up_share * 100)}% of the time`, ...Object.entries(x.by_year).map(([y, v]) => `${y}: ${pct(v, 1)}`)]; } } } },
+      scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono } }, y: { grid: { color: grid }, ticks: { color: ink, font: mono, callback: (v) => v + "%" } } } } });
 }
 function renderIndex() {
   // price index: each set's weekly market / its first week in the last year, median per era; bars = all boxes sold that week
