@@ -263,6 +263,8 @@ function renderSet(pid) {
       <div><small>Sold, 4 weeks (vs 4 before)</small><b>${s.sold4w} <small class="${cls(s.sold_prev4w ? s.sold4w / s.sold_prev4w - 1 : null)}">${s.sold_prev4w ? pct(s.sold4w / s.sold_prev4w - 1) : ""}</small></b></div>
       <div><small>Days of stock</small><b>${s.days_stock ?? "—"}</b></div>
       <div><small>eBay listed within 20%</small><b>${s.supply.at(-1)?.[4] ?? "—"}</b></div>
+      <div><small>eBay sold, last 14 days</small><b>${s.ebay_sold14 || "—"}</b></div>
+      <div><small>eBay median sale vs TCGplayer</small><b>${usd(s.ebay_median14)} <small class="${s.ebay_gap < 0 ? "up" : "down"}">${s.ebay_gap != null ? pct(s.ebay_gap) : ""}</small></b></div>
       <div><small>Per pack</small><b>${usd(s.market / (s.kind === "Booster Box" ? 36 : 9))}</b></div>
       <div><small>Set value ÷ box price</small><b>${c.set_value ? (c.set_value / s.market).toFixed(1) + "×" : "—"}</b></div>
     </div>
