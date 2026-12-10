@@ -133,6 +133,13 @@
   </section>
 
   <section id="view-sealed" class="view" hidden>
+    <div class="panel" id="supply-panel" hidden>
+      <div class="panel-head"><h2>Supply vs demand</h2><span class="hint" id="supply-at"></span></div>
+      <p class="hint">Line = eBay Buy It Now listings within 20% of market (median recent sale + shipping), logged every 2 hours. Bars = single sealed boxes sold each day (eBay via PriceCharting, a day late). Line falling while bars hold = supply drying up.</p>
+      <div class="chips" id="supply-chips"></div>
+      <div class="stats" id="supply-stats"></div>
+      <div class="chart-box"><canvas id="supply-chart"></canvas></div>
+    </div>
     <div class="panel">
       <div class="panel-head"><h2>Sealed</h2><span class="hint" id="sealed-count"></span></div>
       <p class="hint">Factory-sealed boxes you follow: Tag Team era (Team Up, Unbroken Bonds, Unified Minds, Cosmic Eclipse, Hidden Fates ETB, Japanese Tag All Stars), Evolving Skies, Chilling Reign, Furious Fists, Shining Legends ETB, Hidden Legends, Legendary Treasures, Legendary Collection. Line = typical box's price; dotted = projected bottom. eBay prices are only from sellers with 500+ feedback at 99%+, and never far under recent sales: sealed boxes get resealed, so check photos and seller.</p>
@@ -159,6 +166,6 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=551ca339"></script>
+<script src="app.js?v=ae9be5e3"></script>
 </body>
 </html>

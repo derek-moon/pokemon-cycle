@@ -313,6 +313,43 @@ function renderEcard(key = "ecard") {
   }
 }
 
+// Supply vs demand for the sealed products the alerts watch (site/supply.json, from pmt.sealed_supply every 2 hours)
+let supplyData = null; const supplyState = { k: "prismatic" };
+async function renderSupply() {
+  if (!supplyData) { try { const r = await fetch("supply.json?v=" + Date.now(), { cache: "no-store" }); supplyData = await r.json(); } catch { return; } }
+  const P = supplyData.products, k = P[supplyState.k] ? supplyState.k : Object.keys(P)[0], p = P[k];
+  $("#supply-panel").hidden = false;
+  $("#supply-at").textContent = "updated " + new Date(supplyData.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  $("#supply-chips").innerHTML = Object.entries(P).map(([key, v]) => `<button data-k="${key}" class="${key === k ? "on" : ""}">${esc(v.name.replace(/ ETB$/, ""))}</button>`).join("");
+  $("#supply-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { supplyState.k = b.dataset.k; renderSupply(); });
+  // one label per day from the first logged day to the last, so gaps show as gaps
+  const first = [p.supply[0]?.[0], p.sales[0]?.[0]].filter(Boolean).sort()[0];
+  const last = [p.supply.at(-1)?.[0], p.sales.at(-1)?.[0]].filter(Boolean).sort().at(-1);
+  const days = []; for (let t = dts(first); first && t <= dts(last); t += 864e5) days.push(isoDay(t));
+  const sup = Object.fromEntries(p.supply.map((r) => [r[0], r])), sal = Object.fromEntries(p.sales.map((r) => [r[0], r]));
+  const s = p.supply.at(-1) || [], wk = p.sales.slice(-7), perDay = wk.length ? wk.reduce((a, r) => a + r[1], 0) / wk.length : null;
+  $("#supply-stats").innerHTML = `
+    <div><small>Listed within ±20%</small><b>${s[1] ?? "—"}</b></div>
+    <div><small>All single-box listings</small><b>${s[2] ?? "—"}</b></div>
+    <div><small>Sold per day (last ${wk.length}d)</small><b>${perDay != null ? perDay.toFixed(1) : "—"}</b></div>
+    <div><small>Days of supply (±20%)</small><b>${perDay && s[1] != null ? Math.round(s[1] / perDay) : "—"}</b></div>
+    <div><small>Market, shipped</small><b>${usd(s[3])}</b></div>
+    <div><small>New listings, last 24h</small><b>${s[4] ?? "—"}</b></div>`;
+  const grid = css("--line"), ink = css("--muted");
+  const ds = [
+    { type: "line", label: "Listed within ±20%", data: days.map((d) => sup[d]?.[1] ?? null), borderColor: css("--accent"), backgroundColor: css("--accent"), borderWidth: 2.2, pointRadius: 2.5, tension: 0.2, spanGaps: true, yAxisID: "y" },
+    { type: "bar", label: "Sold", data: days.map((d) => sal[d]?.[1] ?? null), backgroundColor: css("--swsh"), borderRadius: 3, maxBarThickness: 18, yAxisID: "y1" },
+  ];
+  draw("supply", $("#supply-chart"), { type: "bar", data: { labels: days, datasets: ds }, options: {
+    responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+    plugins: { legend: { display: true, labels: { color: ink, boxWidth: 10, font: { size: 11 } } },
+      tooltip: { callbacks: { title: (it) => it.length ? fmtDay(it[0].label) : "",
+        afterBody: (it) => { const r = sal[it[0]?.label]; return r ? `Median sale: ${usd(r[2])}` : ""; } } } },
+    scales: { x: { grid: { color: grid }, ticks: { color: ink, maxRotation: 0, autoSkip: true, maxTicksLimit: 7, callback: function (v) { return fmtDay(this.getLabelForValue(v)); } } },
+      y: { position: "left", beginAtZero: true, grid: { color: grid }, ticks: { color: css("--accent"), maxTicksLimit: 6 }, title: { display: true, text: "listed", color: ink } },
+      y1: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { color: css("--swsh"), maxTicksLimit: 6, precision: 0 }, title: { display: true, text: "sold / day", color: ink } } } } });
+}
+
 // Live eBay listings (site/live_jp.json, refreshed every 30 minutes; the 3-minute alert pass adds new ones): auctions by end time, Buy It Nows by % of market
 const LIVE_FILTERS = [["auction", "Auctions"], ["deal", "Deals"], ["bin", "All Buy It Now"]];
 const liveCache = {};
@@ -445,6 +482,7 @@ function route() {
   if (view === "sales") renderSales();
   if (view === "cards") renderCards();
   if (view === "ecard" || view === "jecard" || view === "sealed") renderEcard(view);
+  if (view === "sealed") renderSupply();
   if (view === "card") renderCard(h.slice(5));
   window.scrollTo(0, 0);
 }
