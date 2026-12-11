@@ -12,8 +12,9 @@ const fmtDay = (d) => new Date(dts(d)).toLocaleDateString("en-US", { month: "sho
 const mdY = (d) => `${+d.slice(5, 7)}/${+d.slice(8)}/${d.slice(2, 4)}`;
 const ERA_NAME = { all: "All", ME: "Mega", SV: "Scarlet & Violet", SWSH: "Sword & Shield", SM: "Sun & Moon" };
 const ERA_COLOR = { ME: "--mega", SV: "--sv", SWSH: "--swsh", SM: "--accent" };
-const short = (s) => s.name.replace(/ (Booster Box|Elite Trainer Box)$/, "");
-const kindShort = (s) => s.kind === "Booster Box" ? "Box" : "ETB";
+const short = (s) => s.name.replace(/ (Booster Box|Elite Trainer Box)$/, "").replace(/ Ultra-Premium Collection \[(\w+)\]$/, " UPC $1");
+const kindShort = (s) => ({ "Booster Box": "Box", "Ultra-Premium Collection": "UPC" })[s.kind] || "ETB";
+const PACKS = { "Booster Box": 36, "Elite Trainer Box": 9, "Ultra-Premium Collection": 29 };
 let S = null, YT = null, GT = null, LAD = null, RIP = null;
 const charts = {};
 function draw(key, canvas, config) { charts[key]?.destroy(); charts[key] = new Chart(canvas, config); }
@@ -273,7 +274,7 @@ function renderSet(pid) {
       <div><small>eBay listed within 20%</small><b>${s.supply.at(-1)?.[4] ?? "—"}</b></div>
       <div><small>eBay sold, last 14 days</small><b>${s.ebay_sold14 || "—"}</b></div>
       <div><small>eBay median sale vs TCGplayer</small><b>${usd(s.ebay_median14)} <small class="${s.ebay_gap < 0 ? "up" : "down"}">${s.ebay_gap != null ? pct(s.ebay_gap) : ""}</small></b></div>
-      <div><small>Per pack</small><b>${usd(s.market / (s.kind === "Booster Box" ? 36 : 9))}</b></div>
+      <div><small>Per pack</small><b>${usd(s.market / (PACKS[s.kind] || 9))}</b></div>
       <div><small>Set value ÷ box price</small><b>${c.set_value ? (c.set_value / s.market).toFixed(1) + "×" : "—"}</b></div>
     </div>
     <div class="links"><a href="${tcgUrl}" target="_blank" rel="noopener">TCGplayer</a><a href="${ebayUrl}" target="_blank" rel="noopener">eBay (US)</a></div>
