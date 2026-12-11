@@ -131,6 +131,30 @@
     </div>
   </section>
 
+  <section id="view-rip" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Rip value</h2><span class="hint" id="rip-at"></span></div>
+      <div class="chips" id="rip-sets"></div>
+      <div class="pulse" id="rip-pulse"></div>
+      <h3 class="mini">Which product to rip <small>price ÷ packs vs average pack value</small></h3>
+      <ul class="mini-list rip-prods" id="rip-prods"></ul>
+      <p class="note" id="rip-pnote"></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Cost per pack</h2><span class="hint">TCGplayer weekly</span></div>
+      <div class="chart-box"><canvas id="rip-chart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Hit rates</h2><span class="hint" id="rip-ev"></span></div>
+      <ul class="mini-list" id="rip-tiers"></ul>
+      <p class="note" id="rip-src"></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Chase cards</h2></div>
+      <div class="cardgrid" id="rip-chase"></div>
+    </div>
+  </section>
+
   <section id="view-set" class="view" hidden></section>
 </main>
 
@@ -139,10 +163,11 @@
   <button data-view="movers"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 7-9"/><path d="M14 6h5v5"/></svg>Movers</button>
   <button data-view="signals" class="main"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5"/></svg>Signals</button>
   <button data-view="hype"><svg viewBox="0 0 24 24"><path d="M4 18V9M9 18V5M14 18v-7M19 18V8"/></svg>Hype</button>
+  <button data-view="rip"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 8l3 1.5L12 8l3 1.5L18 8"/></svg>Rip</button>
   <button data-view="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="v2.js?v=fcd2bf46"></script>
+<script src="v2.js?v=43c2bf81"></script>
 </body>
 </html>

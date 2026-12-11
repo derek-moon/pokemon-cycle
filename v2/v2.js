@@ -14,7 +14,7 @@ const ERA_NAME = { all: "All", ME: "Mega", SV: "Scarlet & Violet", SWSH: "Sword 
 const ERA_COLOR = { ME: "--mega", SV: "--sv", SWSH: "--swsh", SM: "--accent" };
 const short = (s) => s.name.replace(/ (Booster Box|Elite Trainer Box)$/, "");
 const kindShort = (s) => s.kind === "Booster Box" ? "Box" : "ETB";
-let S = null, YT = null, GT = null, LAD = null;
+let S = null, YT = null, GT = null, LAD = null, RIP = null;
 const charts = {};
 function draw(key, canvas, config) { charts[key]?.destroy(); charts[key] = new Chart(canvas, config); }
 const state = { era: "all", sort: "score", kind: "all", mvWin: "chg4w", mvEra: "all", sigEra: "all", ytGroup: "market", gt: null };
@@ -371,14 +371,50 @@ function renderCompare() {
       y: { type: cmp.mode === "price" ? "logarithmic" : "linear", grid: { color: grid }, ticks: { color: ink, font: mono, maxTicksLimit: 7, callback: fmt } } } } });
 }
 
+// ---------- Rip ----------
+async function renderRip() {
+  if (RIP === null) { try { RIP = await (await fetch("../rip.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { RIP = false; } }
+  if (!RIP || !RIP.sets.length) { $("#rip-prods").innerHTML = `<li class="noimg"><div class="t"><small>No rip data yet.</small></div><div></div></li>`; return; }
+  state.rip ||= RIP.sets[0].set;
+  const s = RIP.sets.find((x) => x.set === state.rip) || RIP.sets[0];
+  $("#rip-sets").innerHTML = RIP.sets.map((x) => `<button data-k="${esc(x.set)}" class="${x.set === s.set ? "on" : ""}">${esc(x.set)}</button>`).join("");
+  $("#rip-sets").querySelectorAll("button").forEach((b) => b.onclick = () => { state.rip = b.dataset.k; renderRip(); });
+  $("#rip-at").textContent = new Date(RIP.at).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const P = s.products.filter((p) => p.price), best = [...P].sort((a, b) => a.per_pack - b.per_pack)[0];
+  const sir = s.tiers.find((t) => /Special Illustration/.test(t.label));
+  $("#rip-pulse").innerHTML = [["Avg pack value", usd(s.ev_pack), "hits + guaranteed slot"], ["Cheapest per pack", usd(best.per_pack), best.label],
+    ["SIR odds", sir ? "1 in " + sir.odds : "—", "per pack"], ["Pack price", usd(P.find((p) => p.packs === 1)?.price), "loose, TCGplayer"]]
+    .map(([k, v, sub]) => `<div><small>${k}</small><b>${v}</b><div class="sub2">${esc(sub)}</div></div>`).join("");
+  $("#rip-prods").innerHTML = [...P].sort((a, b) => a.per_pack - b.per_pack).map((p) => `<li><img loading="lazy" src="${esc(p.img)}" alt="">
+    <div class="t">${esc(p.label)} · ${usd(p.price)}<small>${p.packs} pack${p.packs > 1 ? "s" : ""}${p.bonus ? " + Classic pack" : ""} · ${Math.round(p.p_sir * 100)}% SIR chance · ${pct(p.chg4w)} 4w</small></div>
+    <div class="v">${usd(p.per_pack)}<small>back ~${Math.round(p.ret * 100)}%</small></div></li>`).join("");
+  $("#rip-pnote").textContent = "Per pack = (price − bonus pack value) ÷ packs. \"Back\" = average card value you pull ÷ price; promos and accessories not counted.";
+  const pal = ["--muted", "--sv", "--accent", "--up", "--swsh"], ink = css("--muted"), grid = css("--line"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
+  const days = [...new Set(P.flatMap((p) => p.weeks.map((w) => w[0])))].sort().slice(-20);
+  draw("rip", $("#rip-chart"), { type: "line", data: { labels: days, datasets: [
+    ...P.map((p, i) => { const m = Object.fromEntries(p.weeks.map((w) => [w[0], (w[2] - (p.bonus || 0)) / p.packs]));
+      return { label: p.label, data: days.map((d) => m[d] != null ? +m[d].toFixed(2) : null), borderColor: css(pal[i % pal.length]), borderWidth: 2, pointRadius: 0, tension: 0.3, spanGaps: true }; }),
+    { label: "Avg pack value", data: days.map(() => s.ev_pack), borderColor: css("--down"), borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+      plugins: { legend: { labels: { color: ink, boxWidth: 10, font: { size: 11 } } }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${usd(c.parsed.y)}` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
+        y: { beginAtZero: true, grid: { color: grid }, ticks: { color: ink, font: mono, callback: (v) => "$" + v } } } } });
+  $("#rip-ev").textContent = `avg pack ${usd(s.ev_pack)}`;
+  $("#rip-tiers").innerHTML = [`<li class="noimg"><div class="t">${esc(s.base.name)}<small>every pack · avg ${usd(s.base.avg)}</small></div><div class="v">${usd(s.base.avg)}<small>per pack</small></div></li>`,
+    ...s.tiers.map((t) => `<li>${t.top ? `<img loading="lazy" src="${esc(t.top.img)}" alt="">` : "<span></span>"}<div class="t">${esc(t.label)} · 1 in ${t.odds.toLocaleString()}
+      <small>${t.cards} cards · avg ${usd(t.avg)}${t.top ? " · best " + esc(t.top.name) + " " + usd(t.top.price) : ""}</small></div><div class="v">${usd(t.ev)}<small>per pack</small></div></li>`)].join("");
+  $("#rip-src").textContent = `Odds: ${s.source}. ${s.note} Card prices: TCGplayer market.`;
+  $("#rip-chase").innerHTML = s.chase.map((c) => `<a><img loading="lazy" src="${esc(c.img)}" alt=""><div class="t">${esc(c.name)}</div><div class="s">${usd(c.price)} · ${esc(c.rarity)}</div></a>`).join("");
+}
+
 // ---------- routing ----------
-const VIEWS = ["sets", "movers", "signals", "hype", "about", "compare"];
+const VIEWS = ["sets", "movers", "signals", "hype", "rip", "about", "compare"];
 function route() {
   const h = location.hash.slice(1), isSet = h.startsWith("set="), view = isSet ? "set" : VIEWS.includes(h) ? h : "sets";
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
   if (view === "sets") renderSets(); else if (view === "movers") renderMovers(); else if (view === "signals") renderSignals();
-  else if (view === "hype") renderHype(); else if (view === "set") renderSet(h.slice(4)); else if (view === "compare") renderCompare();
+  else if (view === "hype") renderHype(); else if (view === "set") renderSet(h.slice(4)); else if (view === "compare") renderCompare(); else if (view === "rip") renderRip();
   if (isSet) window.scrollTo(0, 0);
 }
 document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => { location.hash = b.dataset.view === "sets" ? "" : b.dataset.view; if (b.dataset.view === "sets") route(); });
