@@ -18,7 +18,7 @@ const PACKS = { "Booster Box": 36, "Elite Trainer Box": 9, "Ultra-Premium Collec
 let S = null, YT = null, GT = null, LAD = null, RIP = null;
 const charts = {};
 function draw(key, canvas, config) { charts[key]?.destroy(); charts[key] = new Chart(canvas, config); }
-const state = { era: "all", sort: "score", kind: "all", mvWin: "chg4w", mvEra: "all", sigEra: "all", ytGroup: "market", gt: null };
+const state = { era: "all", sort: "signal", kind: "all", mvWin: "chg4w", mvEra: "all", sigEra: "all", ytGroup: "market", gt: null };
 
 function eraChips(el, cur, on) {
   el.innerHTML = Object.entries(ERA_NAME).map(([k, n]) => `<button data-k="${k}" class="${k === cur ? "on" : ""}">${n}</button>`).join("");
@@ -294,7 +294,7 @@ function renderSet(pid) {
     <div class="panel" id="set-gt" hidden><div class="panel-head"><h2>Search interest</h2><span class="hint">Google, US, 90 days · 100 = busiest day</span></div>
       <div class="chart-box short"><canvas id="set-gt-chart"></canvas></div></div>
     <div class="two">
-      <div class="panel"><div class="panel-head"><h2>Set score</h2><span class="badge ${s.tier}">${s.tier}</span></div>
+      <div class="panel"><div class="panel-head"><h2>Set quality</h2><span class="badge ${s.tier}">${s.tier}</span></div>
         <div class="big-score"><b>${s.score.toFixed(1)}</b><span>of 10 · hold value</span></div>
         ${meter([["Chase", sp.chase, 2.5], ["Depth", sp.depth, 2.5], ["Growth", sp.growth, 2.5], ["Scarcity", sp.scarcity, 2.5]], 2.5, css("--gen"))}</div>
       <div class="panel"><div class="panel-head"><h2>Buy signal</h2><span class="badge ${s.signal_tier}">${s.signal_tier}</span></div>

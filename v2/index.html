@@ -30,8 +30,8 @@
       <div class="chips" id="era-chips"></div>
       <div class="row-ctl row3">
         <select id="sort">
-          <option value="score">Sort: set score</option>
           <option value="signal">Sort: buy signal</option>
+          <option value="score">Sort: set quality</option>
           <option value="days">Sort: days of stock (least)</option>
           <option value="chg4w">Sort: 4-week price change</option>
           <option value="sold">Sort: boxes sold (4 weeks)</option>
@@ -111,7 +111,7 @@
       <p><b>Supply:</b> boxes listed on TCGplayer within 20% of market (the stock that has to clear before prices climb), logged daily, plus eBay listings in the same band.</p>
       <p><b>Demand:</b> boxes sold per week on TCGplayer.</p>
       <p><b>Days of stock:</b> supply ÷ boxes sold per day (last 4 weeks).</p>
-      <h3 class="mini">Set score 0–10</h3>
+      <h3 class="mini">Set quality 0–10</h3>
       <p>Chase (top card) + depth (10th best card) + growth (× MSRP) + scarcity (days of stock), 2.5 each. 8+ Generational, 6.5+ Strong, 4.5+ Moderate.</p>
       <h3 class="mini">Buy signal 0–10</h3>
       <p>Demand trend (0–3) + supply falling over 7 days (0–3) + days of stock (0–2) + 4-week price trend (0–2). 7+ BUY, 5–6 WATCH.</p><p class="hint">Backtest, 57 sets, past year: price up 5%+ over 4 weeks → median +4.8% next 8 weeks (up 65% of the time); price down → −2.2% (37%); sales up 10–30% with price up → +9.7% (75%).</p>
@@ -168,6 +168,6 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="v2.js?v=e7cb4d3b"></script>
+<script src="v2.js?v=eed40e23"></script>
 </body>
 </html>
