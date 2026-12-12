@@ -24,7 +24,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 let D, byId = {}, charts = {};
-const state = { view: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: store.get("log", true), unit: store.get("unit2", "usd"), proj: store.get("proj", true),
+const state = { view: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: store.get("log2", false), unit: store.get("unit2", "usd"), proj: store.get("proj", true),
                 salesSeg: "all", cardsSeg: "all", feedShown: 80, cardsShown: 80,
                 };
 
@@ -135,6 +135,34 @@ function renderVolume() {
     backgroundColor: c.map((_, i) => i === c.length - 1 ? col + "55" : col), borderRadius: 3 }] }, options: o });
 }
 
+// ---------- sale prices vs each card's own summer price (100 = Jun-Aug 2026) ----------
+function renderVsBase() {
+  const V = D.vs_base;
+  if (!V) return;
+  const segs = ["all", ...SEG_ORDER.filter((k) => V.series[k] && V.series[k].cards >= 15)];
+  const seg = segs.includes(state.vbSeg) ? state.vbSeg : (state.vbSeg = "all");
+  $("#vb-segs").innerHTML = segs.map((k) => `<button data-k="${k}" class="${k === seg ? "on" : ""}">${k === "all" ? "All PSA 10s" : SEG_SHORT[k]}</button>`).join("");
+  $("#vb-segs").querySelectorAll("button").forEach((b) => b.onclick = () => { state.vbSeg = b.dataset.k; renderVsBase(); });
+  const s = V.series[seg], vals = s.values;
+  const pts = vals.map((v, i) => v == null ? null : i).filter((i) => i != null);
+  const nowI = pts[pts.length - 1], now = vals[nowI];
+  const peak = Math.max(...vals.filter((v) => v != null)), peakI = vals.indexOf(peak);
+  const tile = (label, v, sub) => `<div><small>${label}</small><b class="${cls(v)}">${pct(v)}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  $("#vb-stats").innerHTML = tile("Now vs summer", now / 100 - 1, `wk of ${fmtDay(V.weeks[nowI])}`) +
+    tile("Now vs peak", now / peak - 1, `peak ${pct(peak / 100 - 1)} wk of ${fmtDay(V.weeks[peakI])}`);
+  $("#vb-hint").textContent = `${s.cards} cards`;
+  $("#vb-note").textContent = `Each PSA 10 sale divided by that card's own median sale in Jun–Aug 2026, weekly median (100 = summer price). Doesn't reset after a drop, so it shows how much of the run is left. Cards with 2+ summer sales; newest week is partial.`;
+  const col = segColor(seg === "all" ? "accent" : seg), ink = css("--muted"), grid = css("--line");
+  draw("vb", $("#chart-vb"), { type: "line", data: { labels: V.weeks, datasets: [
+    { label: "vs summer", data: vals, borderColor: col, backgroundColor: col + "22", fill: true, borderWidth: 2.4, pointRadius: 2, tension: 0.3, spanGaps: true },
+    { label: "summer", data: V.weeks.map(() => 100), borderColor: ink, borderDash: [4, 4], borderWidth: 1, pointRadius: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => "week of " + fmtDay(V.weeks[it[0].dataIndex]),
+        label: (it) => it.datasetIndex ? "" : `${Math.round(it.parsed.y)} (${pct(it.parsed.y / 100 - 1)} vs summer) · ${s.n[it.dataIndex]} sales` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: ink, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: (v) => fmtDay(V.weeks[v]) } },
+        y: { beginAtZero: true, grid: { color: grid }, ticks: { color: ink, callback: (v) => v } } } } });
+}
+
 // ---------- cycle view ----------
 function normalized(seg) {
   const s = D.segments[seg];
@@ -197,6 +225,7 @@ function renderCycle() {
   draw("cycle", $("#chart-cycle"), { type: "line", data: { datasets: ds }, options: opt, plugins: [bearBand] });
   renderShort(segs);
   renderVolume();
+  renderVsBase();
   // long view (Google Trends back to 2016)
   if (D.trends?.length) {
     const to = baseOptions({ min: mts(D.trends[0][0]) }); to.scales.y.ticks.callback = (v) => v; to.plugins.tooltip.callbacks.label = (it) => `searches: ${it.parsed.y}`;
@@ -597,7 +626,7 @@ async function init() {
     state.unit = b.dataset.u; store.set("unit2", state.unit);
     document.querySelectorAll("#unit-cycle button").forEach((x) => x.classList.toggle("on", x === b)); renderCycle(); }; });
   $("#log-cycle").checked = state.log;
-  $("#log-cycle").onchange = (e) => { state.log = e.target.checked; store.set("log", state.log); renderCycle(); };
+  $("#log-cycle").onchange = (e) => { state.log = e.target.checked; store.set("log2", state.log); renderCycle(); };
   $("#q-sales").oninput = () => { state.feedShown = 80; renderSales(); };
   $("#q-cards").oninput = () => { state.cardsShown = 80; renderCards(); };
   $("#sort-cards").onchange = renderCards;
