@@ -30,7 +30,9 @@ function setRow(s, right) {
   return `<li data-id="${s.pid}"><img loading="lazy" src="${esc(s.img)}" alt=""><div><div class="t">${esc(short(s))}</div>
     <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
 }
-const priceCell = (s) => `<div class="p"><b>${usd(s.market)}</b><small class="${cls(s.chg4w)}">${pct(s.chg4w, 1)} 4w</small></div>`;
+const thinTcg = (s) => s.sold4w < 4 && s.ebay30?.n >= 3;  // TCGplayer market barely trades: eBay sales tell the price
+const priceCell = (s) => thinTcg(s) ? `<div class="p"><b>${usd(s.ebay30.median)}</b><small>eBay 30d · TCG ${usd(s.market)}</small></div>`
+  : `<div class="p"><b>${usd(s.market)}</b><small class="${cls(s.chg4w)}">${pct(s.chg4w, 1)} 4w</small></div>`;
 function bindRows(el) { el.querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => { location.hash = "set=" + li.dataset.id; }); }
 
 // ---------- Sets ----------
@@ -236,7 +238,7 @@ function drawSD(s) {
   $("#sd-range").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === sdState.days); b.onclick = () => { sdState.days = +b.dataset.d; drawSD(s); }; });
   const { win, w } = sdWindows(s), sig = sdSignals(win, w), sh = sdState.show;
   const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0);
-  $("#sd-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold${sdState.src === "ebay" ? " on eBay (logged since Dec 2026)" : ""} · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
+  $("#sd-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold${sdState.src === "ebay" ? " on eBay (PriceCharting's copy of eBay sold)" : ""} · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
   $("#sd-legend").innerHTML = [["price", "Price", "--up"], ["supply", "Supply", "--swsh"], ["sales", "Sales volume", "--accent"], ["signals", "Signals", "--up"]]
     .map(([k, n, c]) => `<label style="--c:${css(c)}"><input type="checkbox" data-k="${k}" ${sh[k] ? "checked" : ""}>${n}</label>`).join("");
   $("#sd-legend").querySelectorAll("input").forEach((x) => x.onchange = () => { sh[x.dataset.k] = x.checked ? 1 : 0; drawSD(s); });
@@ -258,6 +260,7 @@ function meter(parts, max, color) {
 function renderSet(pid) {
   const s = S.sets.find((x) => String(x.pid) === String(pid)); if (!s) { location.hash = ""; return; }
   const c = s.cards || {}, sp = s.score_parts, gp = s.signal_parts;
+  sdState.src = thinTcg(s) ? "ebay" : "tcg";
   const tcgUrl = `https://www.tcgplayer.com/product/${s.pid}`, ebayUrl = "https://www.ebay.com/sch/i.html?_nkw=" + encodeURIComponent(`${short(s)} ${s.kind} sealed`) + "&LH_PrefLoc=1";
   const top = c.top || [], shares = top.map((x) => x.price / (c.set_value || 1));
   $("#view-set").innerHTML = `
@@ -265,6 +268,7 @@ function renderSet(pid) {
     <div class="set-head"><img src="${esc(s.img)}" alt=""><div><h1>${esc(short(s))}</h1><div class="s">${esc(s.set)} · ${s.kind} · released ${s.published.slice(0, 7)}</div>${badges(s)}</div></div>
     <div class="stats">
       <div><small>Market (TCGplayer)</small><b>${usd(s.market)}</b></div>
+      <div><small>eBay sold, 30 days</small><b>${s.ebay30 ? `${usd(s.ebay30.median)} <small>${s.ebay30.n} sales · ${usd(s.ebay30.lo)}–${usd(s.ebay30.hi)}</small>` : "—"}</b></div>
       <div><small>4 weeks · 12 weeks</small><b><span class="${cls(s.chg4w)}">${pct(s.chg4w, 1)}</span> · <span class="${cls(s.chg12w)}">${pct(s.chg12w, 1)}</span></b></div>
       <div><small>× MSRP</small><b>${s.x_msrp ? s.x_msrp.toFixed(1) + "×" : "—"}</b></div>
       <div><small>1 year</small><b class="${cls(s.chg52w)}">${pct(s.chg52w, 0)}</b></div>
