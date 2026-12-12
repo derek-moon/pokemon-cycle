@@ -149,3 +149,12 @@ h3.mini { font-size: 13px; margin: 14px 0 6px; } h3.mini small { font-weight: 40
 .sd-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 8px; }
 .sd-legend label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
 .sd-legend input { accent-color: var(--c); width: 16px; height: 16px; margin: 0; }
+
+/* 30-day buying pause (timer.js) */
+.buy-timer { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 4px 0 12px; text-align: center; }
+.buy-timer small { display: block; color: var(--muted); font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
+.buy-timer .bt-big { font: 700 40px/1.15 ui-monospace, Menlo, monospace; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.buy-timer .bt-big span { font-size: 18px; color: var(--muted); margin-left: 1px; }
+.buy-timer .bt-bar { height: 8px; border-radius: 4px; background: var(--chip); overflow: hidden; }
+.buy-timer .bt-bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.buy-timer .bt-sub { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
