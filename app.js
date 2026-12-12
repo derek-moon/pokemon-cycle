@@ -111,6 +111,30 @@ function renderShort(segs) {
     { type: "line", label: "prices", data: rows.map((r, i) => ({ x: dts(r[0]), y: roll[i], d: r[0] })).filter((p) => inWin(p.d) && p.y != null), borderColor: col, borderWidth: 2.6, pointRadius: 0, tension: 0.3, order: 1 } ] }, options: so });
 }
 
+// ---------- sales volume: PSA 10 sales per week, same cards every week ----------
+function renderVolume() {
+  const V = D.volume;
+  if (!V) return;
+  const segs = ["all", ...SEG_ORDER.filter((k) => V.series[k] && V.series[k].cards >= 30)];
+  const seg = segs.includes(state.volSeg) ? state.volSeg : (state.volSeg = "all");
+  $("#vol-segs").innerHTML = segs.map((k) => `<button data-k="${k}" class="${k === seg ? "on" : ""}">${k === "all" ? "All PSA 10s" : SEG_SHORT[k]}</button>`).join("");
+  $("#vol-segs").querySelectorAll("button").forEach((b) => b.onclick = () => { state.volSeg = b.dataset.k; renderVolume(); });
+  const s = V.series[seg], c = s.counts, full = c.slice(0, -1), part = c[c.length - 1], pace = Math.round(part / V.days_in_last * 7);
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const last4 = sum(full.slice(-4)), prev4 = sum(full.slice(-8, -4)), peak = Math.max(...full), peakAt = V.weeks[full.indexOf(peak)];
+  const tile = (label, v, sub) => `<div><small>${label}</small><b class="${cls(v)}">${pct(v)}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  $("#vol-stats").innerHTML = tile("Last 4 weeks vs 4 before", prev4 ? last4 / prev4 - 1 : null, `${last4} vs ${prev4} sales`) +
+    tile("Last full week vs peak week", peak ? full[full.length - 1] / peak - 1 : null, `${full[full.length - 1]} vs ${peak} (wk of ${fmtDay(peakAt)})`);
+  $("#vol-hint").textContent = `${s.cards} cards`;
+  $("#vol-note").textContent = `PSA 10 sales per week (eBay, via PriceCharting), counting only the ${s.cards} cards with full sale history back to ${fmtDay(V.weeks[0])}, so every week compares the same cards. Faded bar = this week so far (${V.days_in_last} of 7 days; pace ≈ ${pace}). Newest days fill in over a day or two.`;
+  const col = segColor(seg === "all" ? "accent" : seg);
+  const o = baseOptions(); o.scales.x = { type: "category", grid: { display: false }, ticks: { color: css("--muted"), maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return fmtDay(V.weeks[v]); } } };
+  o.scales.y.ticks.callback = (v) => v; o.scales.y.beginAtZero = true;
+  o.plugins.tooltip.callbacks = { title: (it) => "week of " + fmtDay(V.weeks[it[0].dataIndex]), label: (it) => `${it.parsed.y} sales` + (it.dataIndex === c.length - 1 ? ` so far (pace ${pace})` : "") };
+  draw("vol", $("#chart-vol"), { type: "bar", data: { labels: V.weeks, datasets: [{ label: "sales", data: c,
+    backgroundColor: c.map((_, i) => i === c.length - 1 ? col + "55" : col), borderRadius: 3 }] }, options: o });
+}
+
 // ---------- cycle view ----------
 function normalized(seg) {
   const s = D.segments[seg];
@@ -120,7 +144,7 @@ function normalized(seg) {
   return { base, pts: s.guide.map(conv), proj: (s.projection?.path || []).map(conv) };
 }
 function renderCycle() {
-  const segs = SEG_ORDER.filter((k) => D.segments[k] && k !== "sealed");  // PSA 10s only; sealed has its own tab
+  const segs = SEG_ORDER.filter((k) => D.segments[k] && D.segments[k].guide?.length && k !== "sealed");  // a new segment with no price history yet (dp) waits  // PSA 10s only; sealed has its own tab
   // verdict
   const lines = segs.filter((k) => D.segments[k].cycle.peak).map((k) => {
     const c = D.segments[k].cycle; return { k, x: c.now / c.peak, fromAth: c.now / c.ath - 1, s: D.segments[k] };
@@ -172,6 +196,7 @@ function renderCycle() {
   opt.scales.y.title = { display: true, text: state.unit === "usd" ? "typical PSA 10 in the era (median card)" : "× 2021 peak  (¹ × launch)", color: css("--muted"), font: { size: 11 } };
   draw("cycle", $("#chart-cycle"), { type: "line", data: { datasets: ds }, options: opt, plugins: [bearBand] });
   renderShort(segs);
+  renderVolume();
   // long view (Google Trends back to 2016)
   if (D.trends?.length) {
     const to = baseOptions({ min: mts(D.trends[0][0]) }); to.scales.y.ticks.callback = (v) => v; to.plugins.tooltip.callbacks.label = (it) => `searches: ${it.parsed.y}`;
