@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon-192.png">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="v2.css?v=9040f2d4">
+<link rel="stylesheet" href="v2.css?v=bec1b62d">
 </head>
 <body>
 <header class="top">
@@ -106,23 +106,6 @@
     </div>
   </section>
 
-  <section id="view-about" class="view" hidden>
-    <div class="panel about">
-      <h2>How it works</h2>
-      <p><b>Product:</b> each set's booster box; its Elite Trainer Box when it has no booster box.</p>
-      <p><b>Supply:</b> boxes listed within 20% of market on TCGplayer and eBay combined (the stock that has to clear before prices climb), logged daily.</p>
-      <p><b>Demand:</b> boxes sold on TCGplayer and eBay combined. The demand trend in the buy signal uses TCGplayer only, since its sales history is longer.</p>
-      <p><b>Days of stock:</b> combined supply ÷ combined boxes sold per day (last 4 weeks).</p>
-      <h3 class="mini">Set quality 0–10</h3>
-      <p>Chase (top card) + depth (10th best card) + growth (× MSRP) + scarcity (days of stock), 2.5 each. 8+ Generational, 6.5+ Strong, 4.5+ Moderate.</p>
-      <h3 class="mini">Buy signal 0–10</h3>
-      <p>Demand trend (0–3) + supply falling over 7 days (0–3) + days of stock (0–2) + 4-week price trend (0–2). 7+ BUY, 5–6 WATCH.</p><p class="hint">Backtest, 57 sets, past year: price up 5%+ over 4 weeks → median +4.8% next 8 weeks (up 65% of the time); price down → −2.2% (37%); sales up 10–30% with price up → +9.7% (75%).</p>
-      <h3 class="mini">Value concentration</h3>
-      <p>Top-10 share = how much of the set's card value is in its 10 best cards. High = one or two chases carry it.</p>
-      <p class="hint">Sources: TCGplayer (via TCGCSV and its product pages, gently, once a day), eBay Browse API, Google Trends, YouTube channel feeds. Not advice.</p>
-    </div>
-  </section>
-
   <section id="view-compare" class="view" hidden>
     <div class="panel">
       <div class="panel-head"><h2>Compare</h2><div class="seg-toggle" id="cmp-mode"><button data-m="price" class="on">Price</button><button data-m="index">% change</button><button data-m="sold">Sold / week</button></div></div>
@@ -185,11 +168,10 @@
   <button data-view="signals" class="main"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5"/></svg>Signals</button>
   <button data-view="hype"><svg viewBox="0 0 24 24"><path d="M4 18V9M9 18V5M14 18v-7M19 18V8"/></svg>Hype</button>
   <button data-view="rip"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 8l3 1.5L12 8l3 1.5L18 8"/></svg>Rip</button>
-  <button data-view="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="v2.js?v=9ee5125a"></script>
+<script src="v2.js?v=1865a3f1"></script>
 <script src="../timer.js"></script>
 </body>
 </html>

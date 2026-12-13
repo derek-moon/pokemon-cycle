@@ -438,7 +438,7 @@ async function renderToday() {
 }
 
 // ---------- routing ----------
-const VIEWS = ["sets", "movers", "signals", "hype", "rip", "about", "compare", "today"];
+const VIEWS = ["sets", "movers", "signals", "hype", "rip", "compare", "today"];
 function route() {
   const h = location.hash.slice(1), isSet = h.startsWith("set="), view = isSet ? "set" : VIEWS.includes(h) ? h : "sets";
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
