@@ -219,7 +219,7 @@ function renderYT() {
 }
 
 // ---------- Set detail ----------
-const sdState = { src: "tcg", days: 0, show: { price: 1, supply: 1, sales: 1, signals: 1 } };
+const sdState = { src: "tcg", days: 365, show: { price: 1, supply: 1, sales: 1, signals: 1 } };
 const SD_SIG = { buy: ["rgba(61,214,140,.13)", "#3dd68c", "BUY"], watch: ["rgba(232,185,49,.12)", "#e8b931", "WATCH"], neutral: ["rgba(165,150,191,.06)", "#a596bf", "NEUTRAL"] };
 function sdSignals(win, w) {
   const L = Math.ceil(7 / w), sold7 = (i) => win.slice(Math.max(0, i - L + 1), i + 1).reduce((a, x) => a + (x.sold ?? 0), 0);
@@ -257,32 +257,14 @@ function sdWindows(s) {
     // sold = TCGplayer (a full year of it); eBay sold only from the first day our eBay log has, shown as its own stacked bar
     return { label: r[0], supply: both(lastIn(r[0], end, 1), lastIn(r[0], end, 4)), sold: r[1], esold: end > ebayFrom ? es.reduce((a, x) => a + x[1], 0) : null,
              price: thin ? (meds.length ? meds[Math.floor(meds.length / 2)] : pcAt(r[0])) : r[2] }; });
+  // past TCGplayer's year: one entry per week back to the range start (or PriceCharting's first month), price only
+  const first = bk[0]?.[0] ?? today, start = cut || (s.pc_months?.[0]?.[0] ? s.pc_months[0][0] + "-01" : first);
+  const pre = []; for (let t = dts(first) - 7 * 864e5; isoDay(t) >= start; t -= 7 * 864e5) pre.unshift({ label: isoDay(t), supply: null, sold: null, esold: null, price: null });
+  win.unshift(...pre);
+  win.forEach((x) => { x.pc = pcAt(x.label); });
   const lastEnd = bk.length ? isoDay(dts(bk.at(-1)[0]) + w * 864e5) : "", tail = s.supply.filter((x) => x[0] >= lastEnd && (x[1] != null || x[4] != null));
-  if (tail.length) win.push({ label: tail.at(-1)[0], supply: both(tail.at(-1)[1], tail.at(-1)[4]), sold: null, price: thin ? null : tail.at(-1)[5] });
+  if (tail.length) win.push({ label: tail.at(-1)[0], supply: both(tail.at(-1)[1], tail.at(-1)[4]), sold: null, price: thin ? null : tail.at(-1)[5], pc: pcAt(tail.at(-1)[0]) });
   return { win, w };
-}
-const phState = { y: 0 };
-function drawPH(s) {
-  // monthly: PriceCharting (eBay sales, years back); weekly: TCGplayer market (last year); eBay sold medians per month (our log)
-  $("#ph-range").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.y === phState.y); b.onclick = () => { phState.y = +b.dataset.y; drawPH(s); }; });
-  const cut = phState.y ? isoDay(Date.now() - phState.y * 365.25 * 864e5) : "";
-  const pc = (s.pc_months || []).map(([m, v]) => [m + "-15", v]).filter((r) => r[0] >= cut);
-  const tcg = (s.sales7 || []).filter((r) => r[2] > 0 && r[0] >= cut).map((r) => [r[0], r[2]]);
-  const eb = {}; (s.sales_ebay || []).forEach((r) => { (eb[r[0].slice(0, 7)] ||= []).push(...Array(r[1]).fill(r[2])); });
-  const ebm = Object.entries(eb).map(([m, v]) => { v.sort((a, b) => a - b); return [m + "-15", v[Math.floor(v.length / 2)]]; }).filter((r) => r[0] >= cut);
-  const days = [...new Set([...pc, ...tcg, ...ebm].map((r) => r[0]))].sort();
-  const at = (rows) => { const m = Object.fromEntries(rows); return days.map((d) => m[d] ?? null); };
-  const ink = css("--muted"), grid = css("--line"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
-  draw("ph", $("#ph-chart"), { type: "line", data: { labels: days, datasets: [
-      { label: "PriceCharting monthly (eBay sales)", data: at(pc), borderColor: css("--accent"), borderWidth: 2.2, pointRadius: 0, tension: 0.25, spanGaps: true },
-      { label: "TCGplayer weekly", data: at(tcg), borderColor: css("--up"), borderWidth: 1.6, pointRadius: 0, tension: 0.25, spanGaps: true },
-      { label: "eBay sold median (month)", data: at(ebm), borderColor: css("--swsh"), backgroundColor: css("--swsh"), showLine: false, pointRadius: 4 }] },
-    options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
-      plugins: { legend: { labels: { color: ink, boxWidth: 10, font: { size: 11 } } }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${usd(c.parsed.y)}` } } },
-      scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { const d = this.getLabelForValue(v); return `${+d.slice(5, 7)}/${d.slice(2, 4)}`; } } },
-        y: { type: "linear", beginAtZero: false, grid: { color: grid }, ticks: { color: ink, font: mono, callback: (v) => "$" + v.toLocaleString() } } } } });
-  const first = s.pc_months?.[0], last = s.pc_months?.at(-1);
-  $("#ph-note").textContent = first && last ? `PriceCharting since ${first[0]}: ${usd(first[1])} → ${usd(last[1])} (${pct(last[1] / first[1] - 1, 0)}). Monthly values are PriceCharting's from eBay sales; TCGplayer only goes back a year.` : "No long price history for this product.";
 }
 function drawSD(s) {
   $("#sd-range").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === sdState.days); b.onclick = () => { sdState.days = +b.dataset.d; drawSD(s); }; });
@@ -296,6 +278,7 @@ function drawSD(s) {
   const grid = css("--line"), ink = css("--muted"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
   draw("sd", $("#sd-chart"), { type: "bar", data: { labels: win.map((x) => x.label), datasets: [
       { type: "line", label: "Price", data: win.map((x) => x.price), hidden: !sh.price, borderColor: css("--up"), borderWidth: 2.4, pointRadius: 0, tension: 0.3, spanGaps: true, yAxisID: "y" },
+      { type: "line", label: "PriceCharting (eBay, monthly)", data: win.map((x) => x.pc), hidden: !sh.price, borderColor: css("--accent"), borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, tension: 0.25, spanGaps: true, yAxisID: "y" },
       { label: "Supply", data: win.map((x) => x.supply), hidden: !sh.supply, stack: "supply", backgroundColor: "rgba(91,155,255,.55)", borderColor: "rgba(91,155,255,.9)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 },
       { label: "Sold (TCGplayer)", data: win.map((x) => x.sold), hidden: !sh.sales, stack: "sold", backgroundColor: "rgba(232,185,49,.6)", borderColor: "rgba(232,185,49,.95)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 },
       { label: "Sold (eBay)", data: win.map((x) => x.esold), hidden: !sh.sales, stack: "sold", backgroundColor: "rgba(255,92,147,.55)", borderColor: "rgba(255,92,147,.9)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 }] },
@@ -334,18 +317,13 @@ function renderSet(pid) {
     </div>
     <div class="links"><a href="${tcgUrl}" target="_blank" rel="noopener">TCGplayer</a><a href="${ebayUrl}" target="_blank" rel="noopener">eBay (US)</a></div>
     <div class="panel">
-      <div class="panel-head"><h2>Price history</h2><div class="seg-toggle" id="ph-range"><button data-y="1">1Y</button><button data-y="3">3Y</button><button data-y="0">All</button></div></div>
-      <div class="chart-box"><canvas id="ph-chart"></canvas></div>
-      <p class="note" id="ph-note"></p>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2>Supply &amp; demand</h2></div>
+      <div class="panel-head"><h2>Price, supply &amp; demand</h2></div>
       <div class="sd-bar">
-        <div class="seg-toggle" id="sd-range"><button data-d="90">3M</button><button data-d="180">6M</button><button data-d="365">12M</button><button data-d="0">All</button></div></div>
+        <div class="seg-toggle" id="sd-range"><button data-d="90">3M</button><button data-d="180">6M</button><button data-d="365">1Y</button><button data-d="1096">3Y</button><button data-d="0">All</button></div></div>
       <div class="sd-sold" id="sd-sold" style="margin-top:6px"></div>
       <div class="chart-box tall"><canvas id="sd-chart"></canvas></div>
       <div class="sd-legend" id="sd-legend"></div>
-      <p class="note">Supply = boxes listed within 20% of market. Supply = TCGplayer + eBay; daily logs started Dec 2026. Price and sales go back a year (PriceCharting monthly where eBay has no logged sales).</p>
+      <p class="note">Price = TCGplayer weekly (last year); dashed = PriceCharting monthly from eBay sales (years back). Supply = boxes listed within 20% of market on TCGplayer + eBay, logged daily since Dec 2026. Sold = TCGplayer, plus eBay from when our eBay log starts.</p>
     </div>
     <div class="panel" id="set-ladder" hidden><div class="panel-head"><h2>Supply wall</h2><span class="hint" id="lad-hint"></span></div>
       <div class="stats" id="lad-stats"></div>
@@ -373,7 +351,6 @@ function renderSet(pid) {
       <p class="note">${c.top10_share >= 0.8 ? "Carried by one or two chase cards." : c.top10_share <= 0.55 ? "Value spread across many cards: deep set." : "Some depth past the top chases."}</p>
       <div class="cardgrid">${top.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.img.replace("_200w", "_400w"))}" alt=""><div class="t">${esc(x.name)}</div><div class="s">${usd(x.price)} · ${esc(x.number)}</div></a>`).join("")}</div>
     </div>`;
-  drawPH(s);
   drawSD(s);
   setTrends(s);
   setLadder(s);
