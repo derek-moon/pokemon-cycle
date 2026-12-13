@@ -134,8 +134,7 @@ function renderSignals() {
   eraChips($("#sig-era"), state.sigEra, (k) => { state.sigEra = k; renderSignals(); });
   const rows = S.sets.filter(inEra(state.sigEra)).sort((a, b) => b.signal - a.signal || (a.days_stock ?? 1e9) - (b.days_stock ?? 1e9));
   $("#sig-count").textContent = `${rows.filter((s) => s.signal_tier === "BUY").length} BUY · ${rows.filter((s) => s.signal_tier === "WATCH").length} WATCH`;
-  $("#sig-list").innerHTML = rows.map((s) => { const p = s.signal_parts;
-      return setRow(s, `<div class="p"><b>${s.signal}/10</b><small>D${p.demand} S${p.supply ?? "–"} K${p.stock} P${p.price}</small></div>`); }).join("");
+  $("#sig-list").innerHTML = rows.map((s) => setRow(s, `<div class="p"><b>${s.signal}/10</b></div>`)).join("");
   bindRows($("#sig-list"));
 }
 
