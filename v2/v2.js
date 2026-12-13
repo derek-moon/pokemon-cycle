@@ -25,7 +25,7 @@ function eraChips(el, cur, on) {
   el.querySelectorAll("button").forEach((b) => b.onclick = () => on(b.dataset.k));
 }
 const inEra = (era) => (s) => era === "all" || s.era === era;
-const badges = (s) => `<div class="badges"><span class="badge ${s.tier}">${s.score.toFixed(1)} ${s.tier}</span><span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge era">${s.era} · ${kindShort(s)}</span>${s.oop ? `<span class="badge era" title="Out of print: everything before Scarlet & Violet">OOP</span>` : s.likely_oop ? `<span class="badge era" title="Released over 18 months ago">OOP?</span>` : ""}</div>`;
+const badges = (s) => `<div class="badges"><span class="badge ${s.tier}">${s.score.toFixed(1)} ${s.tier}</span><span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge era">${s.era} · ${kindShort(s)}</span></div>`;
 function setRow(s, right) {
   return `<li data-id="${s.pid}"><img loading="lazy" src="${esc(s.img)}" alt=""><div><div class="t">${esc(short(s))}</div>
     <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w + (s.ebay_sold4w || 0)} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
