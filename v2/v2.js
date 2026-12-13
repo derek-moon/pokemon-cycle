@@ -429,7 +429,7 @@ async function renderToday() {
   ].map(([k, v, c, sub]) => `<div><small>${k}</small><b class="${c}">${v}</b><small>${sub}</small></div>`).join("");
   const row = (f) => `<li data-id="${f.pid}"><img loading="lazy" src="${esc(f.img)}" alt=""><div class="t">${esc(f.name.replace(/ Elite Trainer Box/, " ETB").replace(/ Ultra-Premium Collection/, " UPC"))}
     <small>${f.units ?? "—"} listed${f.units_dd != null ? ` (${f.units_dd > 0 ? "+" : ""}${f.units_dd} today)` : f.market_jump ? " (TCGplayer price jumped, skip today's change)" : ""} · ${f.days_stock ?? "—"} days of stock · ${f.sold4w} sold / 4 wks${f.ebay30 ? ` · eBay ${usd(f.ebay30)}` : ""}</small></div>
-    <div class="v">${usd(f.market)}<small class="${cls(f.chg1w)}">${pct(f.chg1w, 1)} wk · <span class="${cls(f.chg4w)}">${pct(f.chg4w, 1)} 4w</span></small><small>${f.signal_tier} ${f.signal}</small></div></li>`;
+    <div class="v">${usd(f.market)}<small><span class="${cls(f.chg4w)}">${pct(f.chg4w, 1)} 4w</span> · <span class="${cls(f.chg1w)}">${pct(f.chg1w, 1)} wk</span></small><small>${f.signal_tier} ${f.signal}</small></div></li>`;
   $("#today-focus").innerHTML = b.focus.map(row).join("");
   $("#today-up").innerHTML = x.up.map(row).join("");
   $("#today-down").innerHTML = x.down.map(row).join("");
