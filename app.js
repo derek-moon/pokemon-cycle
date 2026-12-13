@@ -322,7 +322,10 @@ function renderEcard(key = "ecard") {
   const $k = (id) => $(`#${key}-${id}`);
   const holos = D.cards.filter((c) => cfg.tag ? c.tags.includes(cfg.tag) || c.tags.includes(cfg.also) : c.segment === cfg.seg);
   const pick = holos.filter((c) => st.set === "all" || (st.set === "mine" && c.tags.includes("mine")) || (cfg.match ? cfg.match(c, st.set) : st.set === "crystal" ? cfg.crystal(c) : st.set === "first" ? c.name.includes("1st Edition") : c.set === st.set));
-  const sales = pick.flatMap((c) => c.sales.map(([d, p, src, flag, sid]) => ({ d, p, src, flag, sid, c }))).sort((a, b) => b.d.localeCompare(a.d) || b.p - a.p);
+  // market at the time of each sale: median of the card's 5 sales before it (unflagged), so each sale reads as above or below the going rate
+  const mktBefore = (c, i) => { const v = c.sales.slice(i + 1).filter((r) => !r[3]).slice(0, 5).map((r) => r[1]).sort((a, b) => a - b);
+    return v.length >= 2 ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
+  const sales = pick.flatMap((c) => c.sales.map(([d, p, src, flag, sid], i) => ({ d, p, src, flag, sid, c, mkt: mktBefore(c, i) }))).sort((a, b) => b.d.localeCompare(a.d) || b.p - a.p);
   const n30 = sales.filter((x) => (dts(D.today) - dts(x.d)) / 864e5 <= 30 && !x.flag).length;
   $k("count").textContent = `${pick.length} ${cfg.noun || "holos"} · ${sales.length} sales on record`;
   const seg = D.segments[cfg.seg];
@@ -335,7 +338,7 @@ function renderEcard(key = "ecard") {
     const n = (() => { const b = seg.cycle.now / seg.median_now; const conv = ([m, v]) => ({ x: mts(m), y: v / b }); return { pts: seg.guide.map(conv), proj: (seg.projection?.path || []).map(conv) }; })();
     const ds = [{ label: "Typical card", data: n.pts, borderColor: segColor(cfg.seg), borderWidth: 2.2, pointRadius: 0, tension: 0.25 },
                 { label: "Projected", proj: 1, data: n.proj, borderColor: segColor(cfg.seg), borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.3 }];
-    draw(key, $k("chart"), { type: "line", data: { datasets: ds }, options: baseOptions({ money: true, log: true }), plugins: [bearBand] });
+    draw(key, $k("chart"), { type: "line", data: { datasets: ds }, options: baseOptions({ money: true }), plugins: [bearBand] });
   }
   $k("chips").innerHTML = cfg.sets.map(([k, n]) => `<button data-k="${esc(k)}" class="${k === st.set ? "on" : ""}">${n}</button>`).join("");
   $k("chips").querySelectorAll("button").forEach((b) => b.onclick = () => { st.set = b.dataset.k; st.shown = 100; renderEcard(key); });
@@ -350,7 +353,7 @@ function renderEcard(key = "ecard") {
       if (x.d !== day) { day = x.d; html += `<li class="day">${fmtDay(x.d)}, ${x.d.slice(0, 4)}</li>`; }
       html += `<li class="${x.flag ? "flag" : ""}" data-id="${esc(x.c.id)}"><img loading="lazy" src="${esc(thumb(x.c.img))}" alt="">
         <div><div class="t">${esc(x.c.name)}</div><div class="s">${esc(x.c.set)} · ${x.src === "t" ? "TCGplayer" : "eBay"}${x.flag ? " · flagged" : ""}</div></div>
-        <div class="p"><b>${usd(x.p)}</b></div></li>`;
+        <div class="p"><b>${usd(x.p)}</b>${x.mkt ? `<small class="${cls(x.p / x.mkt - 1)}">${pct(x.p / x.mkt - 1, 0)} vs ${usd(x.mkt)}</small>` : ""}</div></li>`;
     }
     $k("feed").innerHTML = html || `<li class="empty">No sales yet.</li>`;
     if (sales.length > st.shown) $k("feed").insertAdjacentHTML("beforeend", `<li style="display:block;border:0"><button class="more" id="${key}-more">Show more (${sales.length - st.shown})</button></li>`);
