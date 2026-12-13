@@ -158,3 +158,4 @@ h3.mini { font-size: 13px; margin: 14px 0 6px; } h3.mini small { font-weight: 40
 .buy-timer .bt-bar { height: 8px; border-radius: 4px; background: var(--chip); overflow: hidden; }
 .buy-timer .bt-bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 .buy-timer .bt-sub { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+.live-row .p .bids { color: var(--ink); font-weight: 600; }

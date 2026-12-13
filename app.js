@@ -493,16 +493,17 @@ async function renderLive(key, cfg, st, pick) {
   const mins = Math.round((Date.now() - new Date(L.at)) / 60e3);
   $k("live-head").innerHTML = `US eBay, checked ${mins < 1 ? "just now" : mins < 90 ? mins + " min ago" : Math.round(mins / 60) + " h ago"} · ` +
     `${all.filter((x) => x.kind === "auction").length} auctions · ${all.filter((x) => x.kind === "bin").length} Buy It Now · ` +
-    `<b>${all.filter(deal).length} under ${Math.round(L.deal_share * 100)}% of market</b>. Market = median of the card's recent PSA 10 sales. Check the photos before buying.`;
+    `<b>${all.filter(deal).length} under ${Math.round(L.deal_share * 100)}% of market</b>. Prices and bid counts as of ${new Date(L.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} (refreshed hourly). Market = median of the card's recent PSA 10 sales. Check the photos before buying.`;
   $k("live-chips").innerHTML = LIVE_FILTERS.map(([k, n]) => `<button data-k="${k}" class="${k === st.live ? "on" : ""}">${n}</button>`).join("");
   $k("live-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { st.live = b.dataset.k; renderLive(key, cfg, st, pick); });
   const left = (iso) => { if (!iso) return "auction"; const m = (new Date(iso) - Date.now()) / 60e3; return m < 0 ? "ended" : m < 60 ? Math.round(m) + "m left" : m < 2880 ? Math.round(m / 60) + "h left" : Math.round(m / 1440) + "d left"; };
   $k("live-list").innerHTML = rows.map((x) => {
     const sh = x.share == null ? "" : `<small class="${x.kind === "auction" ? "" : x.share <= L.deal_share ? "up" : x.share > 1.15 ? "down" : ""}">${x.kind === "auction" ? "bid " : ""}${Math.round(x.share * 100)}% of mkt</small>`;
-    const sub = x.kind === "auction" ? `${left(x.ends)} · ${x.bids} bid${x.bids === 1 ? "" : "s"}` : `Buy It Now${x.offer ? " · or offer" : ""}`;
+    const sub = x.kind === "auction" ? left(x.ends) : `Buy It Now${x.offer ? " · or offer" : ""}`;
+    const bids = x.kind === "auction" ? `<small class="bids">${x.bids} bid${x.bids === 1 ? "" : "s"}</small>` : "";
     return `<li class="live-row"><a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.photo || thumb(x.img))}" alt="">
       <div><div class="t">${esc(x.name)}</div><div class="s">${esc(x.set)} · ${sub}${x.market ? " · mkt " + usd(x.market) : ""}</div></div>
-      <div class="p"><b>${usd(x.total)}</b>${sh}</div></a></li>`;
+      <div class="p"><b>${usd(x.total)}</b>${bids}${sh}</div></a></li>`;
   }).join("") || `<li class="empty">${st.live === "deal" ? "No Buy It Nows under market right now." : "Nothing live right now."}</li>`;
 }
 
