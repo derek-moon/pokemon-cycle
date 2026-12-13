@@ -4,7 +4,7 @@
   --bg: #130b1f; --panel: #1c1230; --ink: #efe9f8; --muted: #a596bf; --line: #2f2347;
   --up: #3dd68c; --down: #ff6b81; --accent: #e8b931; --shade: rgba(255, 107, 129, 0.09);
   --chip: #2a1d42; --bull: rgba(61, 214, 140, 0.08); --chip-on: #c9b6f2; --chip-on-ink: #130b1f;
-  --vintage: #f0954a; --ecard: #a98bff; --ex: #3cc2b3; --swsh: #5b9bff; --sv: #ff5c93; --mega: #94a3b8; --jp: #e07a4f; --dp: #2cc7d9; --hgss: #c5ca4a;
+  --vintage: #f0954a; --ecard: #a98bff; --ex: #3cc2b3; --swsh: #5b9bff; --sv: #ff5c93; --mega: #94a3b8; --jp: #e07a4f; --dp: #2cc7d9; --hgss: #c5ca4a; --xysm: #e8679a;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
