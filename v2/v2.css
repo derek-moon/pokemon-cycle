@@ -89,3 +89,9 @@
 .today-read small { display: block; margin-top: 6px; color: var(--muted); }
 .today-link { display: block; margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-weight: 600; text-decoration: none; }
 .hype-read { font-size: 14.5px; line-height: 1.5; margin: 4px 0 10px; }
+.stars { color: var(--gen, #c9a7ff); white-space: nowrap; }
+.st { position: relative; display: inline-block; letter-spacing: 2px; line-height: 1; }
+.st .on { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; }
+.big-score b.stars { font: 400 30px/1 system-ui, -apple-system, sans-serif; margin-right: 6px; }
+.meter .row .stars { font-size: 15px; }
+.big-score b.stars span { font-size: inherit; color: inherit; }
