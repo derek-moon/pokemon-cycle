@@ -142,7 +142,32 @@ function renderSignals() {
 async function renderHype() {
   if (!YT) { try { YT = await (await fetch("../youtube.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { YT = { channels: [] }; } }
   if (GT === null) { try { GT = await (await fetch("../set_trends.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { GT = false; } }
-  renderTrends(); renderYT();
+  renderHypeSummary(); renderTrends(); renderYT();
+}
+function renderHypeSummary() {
+  // per set: Google search interest, last 7 days vs the 7 before (GT, every set on one scale), plus YouTube videos naming it
+  // (tracked channels' recent uploads); the Rising / Cooling label is search only, which has the history
+  const avg = (xs) => { const v = xs.filter((x) => x != null); return v.length ? v.reduce((a, x) => a + x, 0) / v.length : null; };
+  const yt = Object.fromEntries((YT.mentions || []).map((m) => [m.set, m]));
+  const rows = Object.entries(GT ? GT.series : {}).map(([name, v]) => {
+    const now = avg(v.slice(-7)), before = avg(v.slice(-14, -7)), m = yt[name];
+    const chg = now != null && before >= 1 ? now / before - 1 : null;
+    const s = S.sets.find((x) => short(x) === name || x.set.endsWith(name));
+    return { name, now, chg, m, s, label: chg == null ? "" : chg >= 0.25 ? "Rising" : chg <= -0.25 ? "Cooling" : "Steady" };
+  }).filter((r) => r.now != null);
+  const top = Math.max(1, ...rows.map((r) => r.now));
+  rows.forEach((r) => { r.heat = r.now / top + (r.m ? Math.min(1, r.m.views / 1e6) * 0.5 : 0); });
+  rows.sort((a, b) => b.heat - a.heat);
+  const names = (xs) => xs.slice(0, 3).map((r) => `<b>${esc(r.name)}</b>`).join(", ") || "none";
+  const rising = rows.filter((r) => r.label === "Rising").sort((a, b) => (b.chg ?? 0) - (a.chg ?? 0));
+  const cooling = rows.filter((r) => r.label === "Cooling").sort((a, b) => a.chg - b.chg);
+  const vids = (YT.mentions || []).slice().sort((a, b) => b.views - a.views);
+  $("#hype-read").innerHTML = `Most attention: ${names(rows)}. Heating up: ${names(rising)}. Cooling off: ${names(cooling)}.` +
+    (vids.length ? ` On YouTube: ${vids.slice(0, 2).map((m) => `<b>${esc(m.set)}</b> (${m.videos} video${m.videos > 1 ? "s" : ""}, ${m.views >= 1e6 ? (m.views / 1e6).toFixed(1) + "M" : Math.round(m.views / 1e3) + "K"} views)`).join(", ")}.` : "");
+  $("#hype-list").innerHTML = rows.slice(0, 10).map((r) => `<li${r.s ? ` data-id="${r.s.pid}"` : ` class="noimg"`}>${r.s ? `<img loading="lazy" src="${esc(r.s.img)}" alt="">` : ""}<div class="t">${esc(r.name)}
+    <small>search ${Math.round(r.now / top * 100)}${r.chg != null ? ` (<span class="${cls(r.chg)}">${pct(r.chg, 0)}</span> wk)` : ""}${r.m ? ` · ${r.m.videos} video${r.m.videos > 1 ? "s" : ""}, ${r.m.views.toLocaleString()} views` : ""}</small></div>
+    <div class="v"><span class="${r.label === "Rising" ? "up" : r.label === "Cooling" ? "down" : ""}">${r.label}</span></div></li>`).join("");
+  bindRows($("#hype-list"));
 }
 function renderTrends() {
   if (!GT) { $("#gt-chart").parentElement.hidden = true; $("#gt-hint").textContent = "Search interest by set is still collecting; check back tomorrow."; return; }
