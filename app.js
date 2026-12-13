@@ -1,7 +1,7 @@
 "use strict";
 const SEG_ORDER = ["vintage", "ecard", "jp", "ex", "dp", "hgss", "xysm", "swsh", "sv", "mega", "sealed"];
 const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", dp: "DP / Platinum", hgss: "HGSS", xysm: "XY / Sun & Moon", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card", sealed: "Sealed" };
-const TAGS = { watch: "Watch list", rainbow: "Rainbow crystal", basket: "Check-in basket", mine: "My list" };
+const TAGS = { watch: "Watch list", prime: "Primes", rainbow: "Rainbow crystal", basket: "Check-in basket", mine: "My list" };
 // cycle phases shaded on charts (PriceCharting history starts Dec 2020, near the last top)
 const BANDS = [{ from: "2020-03", to: "2021-03", fill: "--bull", label: "COVID boom" },
                { from: "2021-03", to: "2024-03", fill: "--shade", label: "last bear market" },

@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon-192.png">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="v2.css?v=5b5e3550">
+<link rel="stylesheet" href="v2.css?v=9040f2d4">
 </head>
 <body>
 <header class="top">
@@ -25,6 +25,7 @@
 <main>
   <section id="view-sets" class="view">
     <div class="buy-timer"></div>
+    <a class="today-link" href="#today">This morning's brief ›</a>
     <div class="verdict" id="read"></div>
     <div class="pulse" id="pulse"></div>
     <div class="filters">
@@ -156,6 +157,25 @@
     </div>
   </section>
 
+  <section id="view-today" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>This morning</h2><span class="hint" id="today-at"></span></div>
+      <p class="today-read" id="today-read"></p>
+      <div class="pulse" id="today-pulse"></div>
+      <p class="note" id="today-buy"></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Your products</h2><span class="hint">TCGplayer market · stock is TCGplayer + eBay</span></div>
+      <ul class="mini-list" id="today-focus"></ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Scarlet &amp; Violet + Mega movers</h2><span class="hint">4 weeks</span></div>
+      <h3 class="mini">Up</h3><ul class="mini-list" id="today-up"></ul>
+      <h3 class="mini">Down</h3><ul class="mini-list" id="today-down"></ul>
+    </div>
+    <p class="note"><a href="#">All sets ›</a></p>
+  </section>
+
   <section id="view-set" class="view" hidden></section>
 </main>
 
@@ -169,7 +189,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="v2.js?v=94b1df6c"></script>
+<script src="v2.js?v=d285a45a"></script>
 <script src="../timer.js"></script>
 </body>
 </html>

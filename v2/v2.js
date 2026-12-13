@@ -413,14 +413,38 @@ async function renderRip() {
   $("#rip-chase").innerHTML = s.chase.map((c) => `<a><img loading="lazy" src="${esc(c.img)}" alt=""><div class="t">${esc(c.name)}</div><div class="s">${usd(c.price)} · ${esc(c.rarity)}</div></a>`).join("");
 }
 
+// ---------- today (the 8 AM brief, pmt.brief) ----------
+let BRIEF = null;
+async function renderToday() {
+  if (BRIEF === null) { try { BRIEF = await (await fetch("../brief.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { BRIEF = false; } }
+  const b = BRIEF; if (!b) { $("#today-read").textContent = "No brief yet."; return; }
+  $("#today-at").textContent = new Date(b.at).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  $("#today-read").innerHTML = `<b>${esc(b.read)}</b>${b.pause_days > 0 ? `<small>Your buying pause: ${b.pause_days} days left (Jan 12).</small>` : ""}`;
+  const p = b.psa, x = b.sealed;
+  $("#today-pulse").innerHTML = [
+    ["PSA 10s vs summer", pct(p.vs_summer, 0), cls(p.vs_summer), `peak ${pct(p.peak, 0)}`],
+    ["PSA 10 sales, 4 wks", pct(p.volume_4w, 0), cls(p.volume_4w), `${pct(p.volume_from_peak, 0)} from peak week`],
+    ["S&V PSA 10s vs summer", pct(p.sv_vs_summer, 0), cls(p.sv_vs_summer), ""],
+    ["Modern sealed, 4 wks", pct(x.chg4w, 1), cls(x.chg4w), `1 wk ${pct(x.chg1w, 1)}`],
+  ].map(([k, v, c, sub]) => `<div><small>${k}</small><b class="${c}">${v}</b><small>${sub}</small></div>`).join("");
+  const row = (f) => `<li data-id="${f.pid}"><img loading="lazy" src="${esc(f.img)}" alt=""><div class="t">${esc(f.name.replace(/ Elite Trainer Box/, " ETB").replace(/ Ultra-Premium Collection/, " UPC"))}
+    <small>${f.units ?? "—"} listed${f.units_dd != null ? ` (${f.units_dd > 0 ? "+" : ""}${f.units_dd} today)` : f.market_jump ? " (TCGplayer price jumped, skip today's change)" : ""} · ${f.days_stock ?? "—"} days of stock · ${f.sold4w} sold / 4 wks${f.ebay30 ? ` · eBay ${usd(f.ebay30)}` : ""}</small></div>
+    <div class="v">${usd(f.market)}<small class="${cls(f.chg1w)}">${pct(f.chg1w, 1)} wk · <span class="${cls(f.chg4w)}">${pct(f.chg4w, 1)} 4w</span></small><small>${f.signal_tier} ${f.signal}</small></div></li>`;
+  $("#today-focus").innerHTML = b.focus.map(row).join("");
+  $("#today-up").innerHTML = x.up.map(row).join("");
+  $("#today-down").innerHTML = x.down.map(row).join("");
+  $("#today-buy").textContent = x.buy.length ? `BUY signals: ${x.buy.join(", ")} · ${x.watch} on WATCH` : `No BUY signals · ${x.watch} on WATCH`;
+  ["#today-focus", "#today-up", "#today-down"].forEach((id) => bindRows($(id)));
+}
+
 // ---------- routing ----------
-const VIEWS = ["sets", "movers", "signals", "hype", "rip", "about", "compare"];
+const VIEWS = ["sets", "movers", "signals", "hype", "rip", "about", "compare", "today"];
 function route() {
   const h = location.hash.slice(1), isSet = h.startsWith("set="), view = isSet ? "set" : VIEWS.includes(h) ? h : "sets";
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
   if (view === "sets") renderSets(); else if (view === "movers") renderMovers(); else if (view === "signals") renderSignals();
-  else if (view === "hype") renderHype(); else if (view === "set") renderSet(h.slice(4)); else if (view === "compare") renderCompare(); else if (view === "rip") renderRip();
+  else if (view === "hype") renderHype(); else if (view === "set") renderSet(h.slice(4)); else if (view === "compare") renderCompare(); else if (view === "rip") renderRip(); else if (view === "today") renderToday();
   if (isSet) window.scrollTo(0, 0);
 }
 document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => { location.hash = b.dataset.view === "sets" ? "" : b.dataset.view; if (b.dataset.view === "sets") route(); });
