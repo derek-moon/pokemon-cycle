@@ -28,7 +28,7 @@ const inEra = (era) => (s) => era === "all" || s.era === era;
 const badges = (s) => `<div class="badges"><span class="badge ${s.tier}">${s.score.toFixed(1)} ${s.tier}</span><span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge era">${s.era} · ${kindShort(s)}</span>${s.likely_oop ? `<span class="badge era" title="Released over 18 months ago">OOP?</span>` : ""}</div>`;
 function setRow(s, right) {
   return `<li data-id="${s.pid}"><img loading="lazy" src="${esc(s.img)}" alt=""><div><div class="t">${esc(short(s))}</div>
-    <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
+    <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w + (s.ebay_sold4w || 0)} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
 }
 const thinTcg = (s) => s.sold4w < 4 && s.ebay30?.n >= 3;  // TCGplayer market barely trades: eBay sales tell the price
 const priceCell = (s) => thinTcg(s) ? `<div class="p"><b>${usd(s.ebay30.median)}</b><small>eBay 30d · TCG ${usd(s.market)}</small></div>`
@@ -221,24 +221,26 @@ const sdBands = { id: "sdBands", beforeDatasetsDraw(chart) {
     i = j + 1; }
   c.restore(); } };
 function sdWindows(s) {
-  // TCGplayer sales buckets (3-day for 3M, weekly beyond); supply = the bucket's last daily log (TCGplayer or eBay band)
+  // TCGplayer + eBay together: TCGplayer's sales buckets (3-day for 3M, weekly beyond); supply = boxes listed within 20% on both
+  // (each one's last daily log in the bucket), sold = TCGplayer + eBay sales in the bucket; price = TCGplayer market, or eBay's
+  // median sale when TCGplayer barely trades
   const w = sdState.days && sdState.days <= 90 ? 3 : 7, today = isoDay(Date.now()), cut = sdState.days ? isoDay(Date.now() - sdState.days * 864e5) : "";
-  const col = sdState.src === "ebay" ? 4 : 1;
+  const thin = thinTcg(s), both = (a, b) => a == null && b == null ? null : (a ?? 0) + (b ?? 0);
+  const lastIn = (from, to, i) => { const xs = s.supply.filter((x) => x[0] >= from && x[0] < to && x[i] != null); return xs.length ? xs.at(-1)[i] : null; };
   const bk = (s["sales" + w] || []).filter((r) => isoDay(dts(r[0]) + w * 864e5) <= today && r[0] >= cut);
-  const win = bk.map((r, i) => { const end = bk[i + 1]?.[0] ?? isoDay(dts(r[0]) + w * 864e5), snaps = s.supply.filter((x) => x[0] >= r[0] && x[0] < end && x[col] != null);
-    if (sdState.src !== "ebay") return { label: r[0], supply: snaps.length ? snaps.at(-1)[col] : null, sold: r[1], price: r[2] };
+  const win = bk.map((r, i) => { const end = bk[i + 1]?.[0] ?? isoDay(dts(r[0]) + w * 864e5);
     const es = (s.sales_ebay || []).filter((x) => x[0] >= r[0] && x[0] < end), meds = es.map((x) => x[2]).sort((a, b) => a - b);
-    return { label: r[0], supply: snaps.length ? snaps.at(-1)[col] : null, sold: es.length ? es.reduce((a, x) => a + x[1], 0) : null, price: meds.length ? meds[Math.floor(meds.length / 2)] : null }; });
-  const lastEnd = bk.length ? isoDay(dts(bk.at(-1)[0]) + w * 864e5) : "", tail = s.supply.filter((x) => x[0] >= lastEnd && x[col] != null);
-  if (tail.length) win.push({ label: tail.at(-1)[0], supply: tail.at(-1)[col], sold: null, price: tail.at(-1)[5] });
+    return { label: r[0], supply: both(lastIn(r[0], end, 1), lastIn(r[0], end, 4)), sold: both(r[1], es.length ? es.reduce((a, x) => a + x[1], 0) : null),
+             price: thin ? (meds.length ? meds[Math.floor(meds.length / 2)] : null) : r[2] }; });
+  const lastEnd = bk.length ? isoDay(dts(bk.at(-1)[0]) + w * 864e5) : "", tail = s.supply.filter((x) => x[0] >= lastEnd && (x[1] != null || x[4] != null));
+  if (tail.length) win.push({ label: tail.at(-1)[0], supply: both(tail.at(-1)[1], tail.at(-1)[4]), sold: null, price: thin ? null : tail.at(-1)[5] });
   return { win, w };
 }
 function drawSD(s) {
-  $("#sd-src").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.s === sdState.src); b.onclick = () => { sdState.src = b.dataset.s; drawSD(s); }; });
   $("#sd-range").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === sdState.days); b.onclick = () => { sdState.days = +b.dataset.d; drawSD(s); }; });
   const { win, w } = sdWindows(s), sig = sdSignals(win, w), sh = sdState.show;
   const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0);
-  $("#sd-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold${sdState.src === "ebay" ? " on eBay (PriceCharting's copy of eBay sold)" : ""} · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
+  $("#sd-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold (TCGplayer + eBay) · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
   $("#sd-legend").innerHTML = [["price", "Price", "--up"], ["supply", "Supply", "--swsh"], ["sales", "Sales volume", "--accent"], ["signals", "Signals", "--up"]]
     .map(([k, n, c]) => `<label style="--c:${css(c)}"><input type="checkbox" data-k="${k}" ${sh[k] ? "checked" : ""}>${n}</label>`).join("");
   $("#sd-legend").querySelectorAll("input").forEach((x) => x.onchange = () => { sh[x.dataset.k] = x.checked ? 1 : 0; drawSD(s); });
@@ -260,7 +262,6 @@ function meter(parts, max, color) {
 function renderSet(pid) {
   const s = S.sets.find((x) => String(x.pid) === String(pid)); if (!s) { location.hash = ""; return; }
   const c = s.cards || {}, sp = s.score_parts, gp = s.signal_parts;
-  sdState.src = thinTcg(s) ? "ebay" : "tcg";
   const tcgUrl = `https://www.tcgplayer.com/product/${s.pid}`, ebayUrl = "https://www.ebay.com/sch/i.html?_nkw=" + encodeURIComponent(`${short(s)} ${s.kind} sealed`) + "&LH_PrefLoc=1";
   const top = c.top || [], shares = top.map((x) => x.price / (c.set_value || 1));
   $("#view-set").innerHTML = `
@@ -272,10 +273,10 @@ function renderSet(pid) {
       <div><small>4 weeks · 12 weeks</small><b><span class="${cls(s.chg4w)}">${pct(s.chg4w, 1)}</span> · <span class="${cls(s.chg12w)}">${pct(s.chg12w, 1)}</span></b></div>
       <div><small>× MSRP</small><b>${s.x_msrp ? s.x_msrp.toFixed(1) + "×" : "—"}</b></div>
       <div><small>1 year</small><b class="${cls(s.chg52w)}">${pct(s.chg52w, 0)}</b></div>
-      <div><small>Listed within 20%</small><b>${s.units ?? "—"}</b></div>
-      <div><small>Sold, 4 weeks (vs 4 before)</small><b>${s.sold4w} <small class="${cls(s.sold_prev4w ? s.sold4w / s.sold_prev4w - 1 : null)}">${s.sold_prev4w ? pct(s.sold4w / s.sold_prev4w - 1) : ""}</small></b></div>
+      <div><small>Listed within 20% (TCGplayer + eBay)</small><b>${s.units ?? "—"} <small>${s.units != null ? `${s.units_tcg ?? 0} + ${s.units_ebay ?? 0}` : ""}</small></b></div>
+      <div><small>Sold, 4 weeks (TCGplayer + eBay)</small><b>${s.sold4w + (s.ebay_sold4w || 0)} <small>${s.sold4w} + ${s.ebay_sold4w || 0}</small></b></div>
       <div><small>Days of stock</small><b>${s.days_stock ?? "—"}</b></div>
-      <div><small>eBay listed within 20%</small><b>${s.supply.at(-1)?.[4] ?? "—"}</b></div>
+      <div><small>TCGplayer sales trend (4 wks vs 4 before)</small><b class="${cls(s.sold_prev4w ? s.sold4w / s.sold_prev4w - 1 : null)}">${s.sold_prev4w ? pct(s.sold4w / s.sold_prev4w - 1) : "—"}</b></div>
       <div><small>eBay sold, last 14 days</small><b>${s.ebay_sold14 || "—"}</b></div>
       <div><small>eBay median sale vs TCGplayer</small><b>${usd(s.ebay_median14)} <small class="${s.ebay_gap < 0 ? "up" : "down"}">${s.ebay_gap != null ? pct(s.ebay_gap) : ""}</small></b></div>
       <div><small>Per pack</small><b>${usd(s.market / (PACKS[s.kind] || 9))}</b></div>
@@ -284,7 +285,7 @@ function renderSet(pid) {
     <div class="links"><a href="${tcgUrl}" target="_blank" rel="noopener">TCGplayer</a><a href="${ebayUrl}" target="_blank" rel="noopener">eBay (US)</a></div>
     <div class="panel">
       <div class="panel-head"><h2>Supply &amp; demand</h2></div>
-      <div class="sd-bar"><div class="seg-toggle" id="sd-src"><button data-s="tcg">TCGplayer</button><button data-s="ebay">eBay</button></div>
+      <div class="sd-bar">
         <div class="seg-toggle" id="sd-range"><button data-d="90">3M</button><button data-d="180">6M</button><button data-d="365">12M</button><button data-d="0">All</button></div></div>
       <div class="sd-sold" id="sd-sold" style="margin-top:6px"></div>
       <div class="chart-box tall"><canvas id="sd-chart"></canvas></div>
@@ -373,7 +374,7 @@ function renderCompare() {
   draw("cmp", $("#cmp-chart"), { type: "line", data: { labels: weeks, datasets: ds }, options: { responsive: true, maintainAspectRatio: false, animation: false,
     interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => it.length ? "Week of " + fmtDay(it[0].label) : "", label: (it) => `${it.dataset.label}: ${fmt(it.parsed.y)}` } } },
     scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
-      y: { type: cmp.mode === "price" ? "logarithmic" : "linear", grid: { color: grid }, ticks: { color: ink, font: mono, maxTicksLimit: 7, callback: fmt } } } } });
+      y: { type: "linear", grid: { color: grid }, ticks: { color: ink, font: mono, maxTicksLimit: 7, callback: fmt } } } } });
 }
 
 // ---------- Rip ----------

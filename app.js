@@ -24,7 +24,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 let D, byId = {}, charts = {};
-const state = { view: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: store.get("log2", false), unit: store.get("unit2", "usd"), proj: store.get("proj", true),
+const state = { view: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: false, unit: store.get("unit2", "usd"), proj: store.get("proj", true),
                 salesSeg: "all", cardsSeg: "all", feedShown: 80, cardsShown: 80,
                 };
 
@@ -58,7 +58,7 @@ function baseOptions({ log = false, money = false, min } = {}) {
     } } },
     scales: {
       x: { type: "linear", min, grid: { color: grid }, ticks: { color: ink, maxTicksLimit: 6, callback: (v) => fmtMonth(v) } },
-      y: { type: log ? "logarithmic" : "linear", grid: { color: grid },
+      y: { type: "linear", grid: { color: grid },
            ticks: { color: ink, maxTicksLimit: 6, callback: (v) => money ? usd(v) : (+v).toFixed(v < 1 ? 2 : 1) + "×" } },
     },
   };
@@ -417,21 +417,22 @@ async function renderSupply() {
   $("#supply-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { supplyState.k = b.dataset.k; renderSupply(); });
   $("#supply-range").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === supplyState.days);
     b.onclick = () => { supplyState.days = +b.dataset.d; renderSupply(); }; });
-  $("#supply-src").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.s === supplyState.src);
-    b.onclick = () => { supplyState.src = b.dataset.s; renderSupply(); }; });
   let win = [], w = 1, days = 0;
-  if (supplyState.src === "tcg" && p.tcg) {
-    // TCGplayer: its own sales buckets (3-day for 3M, weekly beyond), supply = the bucket's last snapshot (boxes within 20%)
+  if (p.tcg) {
+    // TCGplayer + eBay together: TCGplayer's sales buckets (3-day for 3M, weekly beyond); supply = boxes listed within 20%
+    // on both sites (each one's last snapshot in the bucket), sold = TCGplayer sales + eBay sales in the bucket
     w = supplyState.days && supplyState.days <= 90 ? 3 : 7;
     const today = isoDay(Date.now()), cut = supplyState.days ? isoDay(Date.now() - supplyState.days * 864e5) : "";
     const bk = (p.tcg["sales" + w] || []).filter((r) => isoDay(dts(r[0]) + w * 864e5) <= today && r[0] >= cut);  // whole buckets only
+    const both = (a, b) => a == null && b == null ? null : (a ?? 0) + (b ?? 0);
+    const lastIn = (rows, from, to, i) => { const xs = rows.filter((x) => x[0] >= from && x[0] < to && x[i] != null); return xs.length ? xs.at(-1)[i] : null; };
+    const soldIn = (from, to) => { const xs = p.sales.filter((x) => x[0] >= from && x[0] < to && x[1] != null); return xs.length ? xs.reduce((a, x) => a + x[1], 0) : null; };
     win = bk.map((r, i) => { const end = bk[i + 1]?.[0] ?? isoDay(dts(r[0]) + w * 864e5);
-      const snaps = p.tcg.supply.filter((x) => x[0] >= r[0] && x[0] < end);
-      return { label: r[0], supply: snaps.length ? snaps.at(-1)[1] : null, sold: r[1], price: r[2] }; });
+      return { label: r[0], supply: both(lastIn(p.tcg.supply, r[0], end, 1), lastIn(p.supply, r[0], end, 1)), sold: both(r[1], soldIn(r[0], end)), price: r[2] }; });
     // snapshots newer than the last whole bucket go in one more bar (supply only) so today's count shows
     const lastEnd = bk.length ? isoDay(dts(bk.at(-1)[0]) + w * 864e5) : "";
     const tail = p.tcg.supply.filter((x) => x[0] >= lastEnd);
-    if (tail.length) win.push({ label: tail.at(-1)[0], supply: tail.at(-1)[1], sold: null, price: tail.at(-1)[4] });
+    if (tail.length) win.push({ label: tail.at(-1)[0], supply: both(tail.at(-1)[1], lastIn(p.supply, lastEnd, "9", 1)), sold: null, price: tail.at(-1)[4] });
     days = win.length * w;
   } else {
     // eBay: one label per day, first log to last, so gaps show as gaps
@@ -449,7 +450,7 @@ async function renderSupply() {
   }
   const sig = sdSignals(win, w);
   const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0);
-  $("#supply-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold · ${win.length} ${w === 7 ? "weeks" : w === 3 ? "3-day windows" : "days"}`;
+  $("#supply-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold (TCGplayer + eBay) · ${win.length} ${w === 7 ? "weeks" : w === 3 ? "3-day windows" : "days"}`;
   const sh = supplyState.show, legend = [["price", "Price", "--up"], ["supply", "Supply", "--swsh"], ["sales", "Sales volume", "--accent"], ["signals", "Signals", "--up"]];
   $("#supply-legend").innerHTML = legend.map(([key, n, col]) => `<label style="--c:${css(col)}"><input type="checkbox" data-k="${key}" ${sh[key] ? "checked" : ""}>${n}</label>`).join("");
   $("#supply-legend").querySelectorAll("input").forEach((x) => x.onchange = () => { sh[x.dataset.k] = x.checked ? 1 : 0; renderSupply(); });
@@ -625,8 +626,6 @@ async function init() {
   document.querySelectorAll("#unit-cycle button").forEach((b) => { b.classList.toggle("on", b.dataset.u === state.unit); b.onclick = () => {
     state.unit = b.dataset.u; store.set("unit2", state.unit);
     document.querySelectorAll("#unit-cycle button").forEach((x) => x.classList.toggle("on", x === b)); renderCycle(); }; });
-  $("#log-cycle").checked = state.log;
-  $("#log-cycle").onchange = (e) => { state.log = e.target.checked; store.set("log2", state.log); renderCycle(); };
   $("#q-sales").oninput = () => { state.feedShown = 80; renderSales(); };
   $("#q-cards").oninput = () => { state.cardsShown = 80; renderCards(); };
   $("#sort-cards").onchange = renderCards;
