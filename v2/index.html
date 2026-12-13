@@ -49,6 +49,15 @@
 
   <section id="view-movers" class="view" hidden>
     <div class="panel">
+      <div class="panel-head"><h2>This week vs last week</h2></div>
+      <div class="movers2">
+        <div><h3 class="mini">Price <small>1 week</small></h3><ul class="mini-list" id="wk-price"></ul></div>
+        <div><h3 class="mini">Stock <small>TCGplayer + eBay within 20%, 7 days</small></h3><ul class="mini-list" id="wk-supply"></ul></div>
+        <div><h3 class="mini">Sales <small>last week vs the week before</small></h3><ul class="mini-list" id="wk-sales"></ul></div>
+        <div><h3 class="mini">Signal changes</h3><ul class="mini-list" id="wk-signal"></ul></div>
+      </div>
+    </div>
+    <div class="panel">
       <div class="panel-head"><h2>What's moving</h2><div class="seg-toggle" id="mv-window"><button data-w="chg1w">1W</button><button data-w="chg4w" class="on">4W</button><button data-w="chg12w">12W</button><button data-w="chg52w">1Y</button></div></div>
       <div class="chips" id="mv-era"></div>
       <div class="movers2">
@@ -56,13 +65,6 @@
         <div><h3 class="mini">Price down</h3><ul class="mini-list" id="mv-down"></ul></div>
         <div><h3 class="mini">Demand rising <small>boxes sold, last 4 weeks vs 4 before</small></h3><ul class="mini-list" id="mv-demand"></ul></div>
         <div><h3 class="mini">Supply drying up <small>least days of stock</small></h3><ul class="mini-list" id="mv-stock"></ul></div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2>Since yesterday</h2><span class="hint" id="dd-hint"></span></div>
-      <div class="movers2">
-        <div><h3 class="mini">Supply change <small>boxes listed within 20%, day over day</small></h3><ul class="mini-list" id="dd-supply"></ul></div>
-        <div><h3 class="mini">Price change <small>TCGplayer market, day over day</small></h3><ul class="mini-list" id="dd-price"></ul></div>
       </div>
     </div>
     <div class="panel">
@@ -171,7 +173,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="v2.js?v=d611161b"></script>
+<script src="v2.js?v=17623f05"></script>
 <script src="../timer.js"></script>
 </body>
 </html>

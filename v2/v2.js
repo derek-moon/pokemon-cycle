@@ -77,16 +77,17 @@ function renderMovers() {
     .map((s) => li(s, `<span class="${cls(s.sold4w / s.sold_prev4w - 1)}">${pct(s.sold4w / s.sold_prev4w - 1)}</span>`, `${s.sold_prev4w} → ${s.sold4w} sold`)).join("");
   $("#mv-stock").innerHTML = pool.filter((s) => s.days_stock != null).sort((a, b) => a.days_stock - b.days_stock).slice(0, 6)
     .map((s) => li(s, `${s.days_stock} days`, `${s.units} listed · ${s.per_day >= 10 ? Math.round(s.per_day) : s.per_day.toFixed(1)}/day`)).join("");
-  // day over day, from the daily logs (supply row: [date, boxes within 20%, listings within 20%, all listings, eBay within 20%, market])
-  const dd = pool.map((s) => { const r = s.supply.filter((x) => x[1] != null), a = r.at(-2), b = r.at(-1);
-    return a && b ? { s, du: b[1] - a[1], dp: a[5] && b[5] ? b[5] / a[5] - 1 : null, from: a[0], to: b[0] } : null; }).filter(Boolean);
-  $("#dd-hint").textContent = dd.length ? `${fmtDay(dd[0].from)} → ${fmtDay(dd[0].to)}` : "";
-  const ddEmpty = `<li class="noimg" style="cursor:default"><div class="t"><small>Starts after the second daily log (tomorrow evening).</small></div><div></div></li>`;
-  $("#dd-supply").innerHTML = dd.length ? dd.filter((x) => x.du).sort((a, b) => Math.abs(b.du) - Math.abs(a.du)).slice(0, 8)
-    .map((x) => li(x.s, `<span class="${x.du < 0 ? "up" : "down"}">${x.du > 0 ? "+" : ""}${x.du}</span>`, `now ${x.s.units} listed`)).join("") || ddEmpty : ddEmpty;
-  $("#dd-price").innerHTML = dd.length ? dd.filter((x) => x.dp).sort((a, b) => Math.abs(b.dp) - Math.abs(a.dp)).slice(0, 8)
-    .map((x) => li(x.s, `<span class="${cls(x.dp)}">${pct(x.dp, 1)}</span>`)).join("") || ddEmpty : ddEmpty;
-  [$("#mv-up"), $("#mv-down"), $("#mv-demand"), $("#mv-stock"), $("#dd-supply"), $("#dd-price")].forEach(bindRows);
+  // week over week: price (TCGplayer weekly), stock (TCGplayer + eBay within 20%, 7 days), sales (last full week vs the one
+  // before), and signal changes (daily signal log, newest entry at least a week old); an empty list hides itself
+  const top = (xs, f) => xs.filter((x) => f(x) != null && f(x) !== 0).sort((a, b) => Math.abs(f(b)) - Math.abs(f(a))).slice(0, 6);
+  const fill = (id, html) => { $(id).innerHTML = html; $(id).closest("div").hidden = !html; };
+  fill("#wk-price", top(pool, (s) => s.chg1w).map((s) => li(s, `<span class="${cls(s.chg1w)}">${pct(s.chg1w, 1)}</span>`)).join(""));
+  fill("#wk-supply", top(pool, (s) => s.supply_chg7).map((s) => li(s, `<span class="${s.supply_chg7 < 0 ? "up" : "down"}">${pct(s.supply_chg7, 0)}</span>`, `${s.units} listed`)).join(""));
+  const sales = (s) => s.sold_prev1w >= 5 ? s.sold_1w / s.sold_prev1w - 1 : null;
+  fill("#wk-sales", top(pool, sales).map((s) => li(s, `<span class="${cls(sales(s))}">${pct(sales(s), 0)}</span>`, `${s.sold_prev1w} → ${s.sold_1w} sold`)).join(""));
+  const moved = pool.filter((s) => s.week_ago && s.week_ago.signal_tier !== s.signal_tier);
+  fill("#wk-signal", moved.map((s) => li(s, `<span class="${s.signal > s.week_ago.signal ? "up" : "down"}">${s.week_ago.signal_tier} → ${s.signal_tier}</span>`, `${s.week_ago.signal} → ${s.signal}`)).join(""));
+  [$("#mv-up"), $("#mv-down"), $("#mv-demand"), $("#mv-stock"), $("#wk-price"), $("#wk-supply"), $("#wk-sales"), $("#wk-signal")].forEach(bindRows);
   renderIndex();
   renderSeason();
 }
@@ -132,10 +133,8 @@ function renderIndex() {
 function renderSignals() {
   eraChips($("#sig-era"), state.sigEra, (k) => { state.sigEra = k; renderSignals(); });
   const rows = S.sets.filter(inEra(state.sigEra)).sort((a, b) => b.signal - a.signal || (a.days_stock ?? 1e9) - (b.days_stock ?? 1e9));
-  const building = S.sets.every((s) => s.signal_parts.supply == null);
   $("#sig-count").textContent = `${rows.filter((s) => s.signal_tier === "BUY").length} BUY · ${rows.filter((s) => s.signal_tier === "WATCH").length} WATCH`;
-  $("#sig-list").innerHTML = (building ? `<li class="noimg" style="cursor:default;grid-template-columns:1fr"><div class="s">Supply-change part starts once there's a week of daily logs, so scores run up to 7 for now.</div></li>` : "") +
-    rows.map((s) => { const p = s.signal_parts;
+  $("#sig-list").innerHTML = rows.map((s) => { const p = s.signal_parts;
       return setRow(s, `<div class="p"><b>${s.signal}/10</b><small>D${p.demand} S${p.supply ?? "–"} K${p.stock} P${p.price}</small></div>`); }).join("");
   bindRows($("#sig-list"));
 }
