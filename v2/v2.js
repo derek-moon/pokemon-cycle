@@ -31,8 +31,7 @@ function setRow(s, right) {
     <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w + (s.ebay_sold4w || 0)} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
 }
 const thinTcg = (s) => s.sold4w < 4 && s.ebay30?.n >= 3;  // TCGplayer market barely trades: eBay sales tell the price
-const priceCell = (s) => thinTcg(s) ? `<div class="p"><b>${usd(s.ebay30.median)}</b><small>eBay 30d · TCG ${usd(s.market)}</small></div>`
-  : `<div class="p"><b>${usd(s.market)}</b><small class="${cls(s.chg4w)}">${pct(s.chg4w, 1)} 4w</small></div>`;
+const priceCell = (s) => `<div class="p"><b>${usd(s.market)}</b><small class="${cls(s.chg4w)}">${pct(s.chg4w, 1)} 4w</small></div>`;
 function bindRows(el) { el.querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => { location.hash = "set=" + li.dataset.id; }); }
 
 // ---------- Sets ----------
@@ -249,12 +248,14 @@ function sdWindows(s) {
   // median sale when TCGplayer barely trades
   const w = sdState.days && sdState.days <= 90 ? 3 : 7, today = isoDay(Date.now()), cut = sdState.days ? isoDay(Date.now() - sdState.days * 864e5) : "";
   const pcm = Object.fromEntries(s.pc_months || []), pcAt = (d) => pcm[d.slice(0, 7)] ?? null;  // PriceCharting month, where eBay has no sales logged
+  const ebayFrom = s.sales_ebay?.[0]?.[0] ?? "9";
   const thin = thinTcg(s), both = (a, b) => a == null && b == null ? null : (a ?? 0) + (b ?? 0);
   const lastIn = (from, to, i) => { const xs = s.supply.filter((x) => x[0] >= from && x[0] < to && x[i] != null); return xs.length ? xs.at(-1)[i] : null; };
   const bk = (s["sales" + w] || []).filter((r) => isoDay(dts(r[0]) + w * 864e5) <= today && r[0] >= cut);
   const win = bk.map((r, i) => { const end = bk[i + 1]?.[0] ?? isoDay(dts(r[0]) + w * 864e5);
     const es = (s.sales_ebay || []).filter((x) => x[0] >= r[0] && x[0] < end), meds = es.map((x) => x[2]).sort((a, b) => a - b);
-    return { label: r[0], supply: both(lastIn(r[0], end, 1), lastIn(r[0], end, 4)), sold: both(r[1], es.length ? es.reduce((a, x) => a + x[1], 0) : null),
+    // sold = TCGplayer (a full year of it); eBay sold only from the first day our eBay log has, shown as its own stacked bar
+    return { label: r[0], supply: both(lastIn(r[0], end, 1), lastIn(r[0], end, 4)), sold: r[1], esold: end > ebayFrom ? es.reduce((a, x) => a + x[1], 0) : null,
              price: thin ? (meds.length ? meds[Math.floor(meds.length / 2)] : pcAt(r[0])) : r[2] }; });
   const lastEnd = bk.length ? isoDay(dts(bk.at(-1)[0]) + w * 864e5) : "", tail = s.supply.filter((x) => x[0] >= lastEnd && (x[1] != null || x[4] != null));
   if (tail.length) win.push({ label: tail.at(-1)[0], supply: both(tail.at(-1)[1], tail.at(-1)[4]), sold: null, price: thin ? null : tail.at(-1)[5] });
@@ -286,22 +287,24 @@ function drawPH(s) {
 function drawSD(s) {
   $("#sd-range").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === sdState.days); b.onclick = () => { sdState.days = +b.dataset.d; drawSD(s); }; });
   const { win, w } = sdWindows(s), sig = sdSignals(win, w), sh = sdState.show;
-  const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0);
-  $("#sd-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold (TCGplayer + eBay) · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
+  const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0), esold = win.reduce((a, x) => a + (x.esold ?? 0), 0);
+  const from = s.sales_ebay?.[0]?.[0];
+  $("#sd-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> sold on TCGplayer${from ? ` + <b>${esold.toLocaleString()}</b> on eBay (logged from ${mdY(from)})` : ""} · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
   $("#sd-legend").innerHTML = [["price", "Price", "--up"], ["supply", "Supply", "--swsh"], ["sales", "Sales volume", "--accent"], ["signals", "Signals", "--up"]]
     .map(([k, n, c]) => `<label style="--c:${css(c)}"><input type="checkbox" data-k="${k}" ${sh[k] ? "checked" : ""}>${n}</label>`).join("");
   $("#sd-legend").querySelectorAll("input").forEach((x) => x.onchange = () => { sh[x.dataset.k] = x.checked ? 1 : 0; drawSD(s); });
   const grid = css("--line"), ink = css("--muted"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
   draw("sd", $("#sd-chart"), { type: "bar", data: { labels: win.map((x) => x.label), datasets: [
       { type: "line", label: "Price", data: win.map((x) => x.price), hidden: !sh.price, borderColor: css("--up"), borderWidth: 2.4, pointRadius: 0, tension: 0.3, spanGaps: true, yAxisID: "y" },
-      { label: "Supply", data: win.map((x) => x.supply), hidden: !sh.supply, backgroundColor: "rgba(91,155,255,.55)", borderColor: "rgba(91,155,255,.9)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 },
-      { label: "Sold", data: win.map((x) => x.sold), hidden: !sh.sales, backgroundColor: "rgba(232,185,49,.6)", borderColor: "rgba(232,185,49,.95)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 }] },
+      { label: "Supply", data: win.map((x) => x.supply), hidden: !sh.supply, stack: "supply", backgroundColor: "rgba(91,155,255,.55)", borderColor: "rgba(91,155,255,.9)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 },
+      { label: "Sold (TCGplayer)", data: win.map((x) => x.sold), hidden: !sh.sales, stack: "sold", backgroundColor: "rgba(232,185,49,.6)", borderColor: "rgba(232,185,49,.95)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 },
+      { label: "Sold (eBay)", data: win.map((x) => x.esold), hidden: !sh.sales, stack: "sold", backgroundColor: "rgba(255,92,147,.55)", borderColor: "rgba(255,92,147,.9)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 }] },
     plugins: [sdBands], options: { sdSig: sig, responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
       plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => it.length ? fmtDay(it[0].label) + (sig[it[0].dataIndex] ? " · " + SD_SIG[sig[it[0].dataIndex]][2] : "") : "",
-        label: (it) => `${it.dataset.label}${w > 1 && it.dataset.label === "Sold" ? (w === 7 ? " (week)" : " (3 days)") : ""}: ${it.dataset.yAxisID === "y" ? usd(it.parsed.y) : it.parsed.y}` } } },
-      scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
+        label: (it) => `${it.dataset.label}${w > 1 && it.dataset.label.startsWith("Sold") ? (w === 7 ? " (week)" : " (3 days)") : ""}: ${it.dataset.yAxisID === "y" ? usd(it.parsed.y) : it.parsed.y}` } } },
+      scales: { x: { stacked: true, grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
         y: { position: "left", beginAtZero: true, grid: { color: grid }, ticks: { color: css("--up"), font: mono, maxTicksLimit: 6, callback: (v) => "$" + v } },
-        y1: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { color: ink, font: mono, maxTicksLimit: 6, precision: 0 } } } } });
+        y1: { position: "right", stacked: true, beginAtZero: true, grid: { display: false }, ticks: { color: ink, font: mono, maxTicksLimit: 6, precision: 0 } } } } });
 }
 function meter(parts, max, color) {
   return `<div class="meter">${parts.map(([n, v, m]) => `<div class="row"><span>${n}</span><div class="bar"><i style="width:${v == null ? 0 : Math.round(v / m * 100)}%;--c:${color}"></i></div><b>${v == null ? "–" : (+v).toFixed(m < 5 ? (Number.isInteger(v) ? 0 : 1) : 1)}/${m}</b></div>`).join("")}</div>`;

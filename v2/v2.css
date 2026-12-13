@@ -21,7 +21,8 @@
 .setlist .s { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .setlist .p { text-align: right; font-variant-numeric: tabular-nums; }
 .setlist .p b { display: block; font-size: 15px; }
-.setlist .p small { font-size: 12px; }
+.setlist .p small { font-size: 12px; white-space: nowrap; }
+.setlist .badges { flex-wrap: nowrap; overflow: hidden; }
 .badges { display: flex; gap: 5px; margin-top: 3px; flex-wrap: wrap; }
 .badge { font: 700 10.5px/1.6 var(--mono); border-radius: 5px; padding: 0 6px; letter-spacing: .02em; white-space: nowrap; }
 .badge.score { background: #c9b6f222; color: var(--gen); }
@@ -78,7 +79,10 @@
 .sd-legend label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
 .sd-legend input { accent-color: var(--c); width: 16px; height: 16px; margin: 0; }
 .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.row-ctl.row3 { grid-template-columns: minmax(0, 1fr) auto auto; }
+.row-ctl.row3 { grid-template-columns: minmax(0, 1fr) auto; }
+.row-ctl.row3 .seg-toggle { grid-column: 1 / -1; justify-self: start; }
+@media (min-width: 560px) { .row-ctl.row3 { grid-template-columns: minmax(0, 1fr) auto auto; } .row-ctl.row3 .seg-toggle { grid-column: auto; } }
+.filters { grid-template-columns: minmax(0, 1fr); }
 .cmp-link { text-decoration: none; color: var(--ink); background: var(--chip); padding: 7px 11px; border-radius: 9px; font-size: 13px; font-weight: 600; white-space: nowrap; }
 
 .today-read b { display: block; font-size: 15px; line-height: 1.45; }

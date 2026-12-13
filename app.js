@@ -427,11 +427,11 @@ async function renderSupply() {
     w = supplyState.days && supplyState.days <= 90 ? 3 : 7;
     const today = isoDay(Date.now()), cut = supplyState.days ? isoDay(Date.now() - supplyState.days * 864e5) : "";
     const bk = (p.tcg["sales" + w] || []).filter((r) => isoDay(dts(r[0]) + w * 864e5) <= today && r[0] >= cut);  // whole buckets only
-    const both = (a, b) => a == null && b == null ? null : (a ?? 0) + (b ?? 0);
+    const both = (a, b) => a == null && b == null ? null : (a ?? 0) + (b ?? 0), ebayFrom = p.sales[0]?.[0] ?? "9";  // eBay sold: only from our first log
     const lastIn = (rows, from, to, i) => { const xs = rows.filter((x) => x[0] >= from && x[0] < to && x[i] != null); return xs.length ? xs.at(-1)[i] : null; };
     const soldIn = (from, to) => { const xs = p.sales.filter((x) => x[0] >= from && x[0] < to && x[1] != null); return xs.length ? xs.reduce((a, x) => a + x[1], 0) : null; };
     win = bk.map((r, i) => { const end = bk[i + 1]?.[0] ?? isoDay(dts(r[0]) + w * 864e5);
-      return { label: r[0], supply: both(lastIn(p.tcg.supply, r[0], end, 1), lastIn(p.supply, r[0], end, 1)), sold: both(r[1], soldIn(r[0], end)), price: r[2] }; });
+      return { label: r[0], supply: both(lastIn(p.tcg.supply, r[0], end, 1), lastIn(p.supply, r[0], end, 1)), sold: r[1], esold: end > ebayFrom ? soldIn(r[0], end) : null, price: r[2] }; });
     // snapshots newer than the last whole bucket go in one more bar (supply only) so today's count shows
     const lastEnd = bk.length ? isoDay(dts(bk.at(-1)[0]) + w * 864e5) : "";
     const tail = p.tcg.supply.filter((x) => x[0] >= lastEnd);
@@ -452,25 +452,26 @@ async function renderSupply() {
     }
   }
   const sig = sdSignals(win, w);
-  const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0);
-  $("#supply-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> boxes sold (TCGplayer + eBay) · ${win.length} ${w === 7 ? "weeks" : w === 3 ? "3-day windows" : "days"}`;
+  const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0), esold = win.reduce((a, x) => a + (x.esold ?? 0), 0);
+  $("#supply-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> sold${p.tcg ? ` on TCGplayer + <b>${esold.toLocaleString()}</b> on eBay${p.sales[0] ? ` (logged from ${fmtDay(p.sales[0][0])})` : ""}` : ""} · ${win.length} ${w === 7 ? "weeks" : w === 3 ? "3-day windows" : "days"}`;
   const sh = supplyState.show, legend = [["price", "Price", "--up"], ["supply", "Supply", "--swsh"], ["sales", "Sales volume", "--accent"], ["signals", "Signals", "--up"]];
   $("#supply-legend").innerHTML = legend.map(([key, n, col]) => `<label style="--c:${css(col)}"><input type="checkbox" data-k="${key}" ${sh[key] ? "checked" : ""}>${n}</label>`).join("");
   $("#supply-legend").querySelectorAll("input").forEach((x) => x.onchange = () => { sh[x.dataset.k] = x.checked ? 1 : 0; renderSupply(); });
   const grid = css("--line"), ink = css("--muted"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
   const ds = [
     { type: "line", label: "Price", data: win.map((x) => x.price), hidden: !sh.price, borderColor: css("--up"), borderWidth: 2.4, pointRadius: 0, tension: 0.3, spanGaps: true, yAxisID: "y", order: 0 },
-    { type: "bar", label: "Supply", data: win.map((x) => x.supply), hidden: !sh.supply, backgroundColor: "rgba(91,155,255,.55)", borderColor: "rgba(91,155,255,.9)", borderWidth: 1, yAxisID: "y1", order: 1, barPercentage: 0.9, categoryPercentage: 0.75 },
-    { type: "bar", label: "Sold", data: win.map((x) => x.sold), hidden: !sh.sales, backgroundColor: "rgba(232,185,49,.6)", borderColor: "rgba(232,185,49,.95)", borderWidth: 1, yAxisID: "y1", order: 1, barPercentage: 0.9, categoryPercentage: 0.75 },
+    { type: "bar", label: "Supply", stack: "supply", data: win.map((x) => x.supply), hidden: !sh.supply, backgroundColor: "rgba(91,155,255,.55)", borderColor: "rgba(91,155,255,.9)", borderWidth: 1, yAxisID: "y1", order: 1, barPercentage: 0.9, categoryPercentage: 0.75 },
+    { type: "bar", label: "Sold (TCGplayer)", stack: "sold", data: win.map((x) => x.sold), hidden: !sh.sales, backgroundColor: "rgba(232,185,49,.6)", borderColor: "rgba(232,185,49,.95)", borderWidth: 1, yAxisID: "y1", order: 1, barPercentage: 0.9, categoryPercentage: 0.75 },
+    { type: "bar", label: "Sold (eBay)", stack: "sold", data: win.map((x) => x.esold), hidden: !sh.sales, backgroundColor: "rgba(255,92,147,.55)", borderColor: "rgba(255,92,147,.9)", borderWidth: 1, yAxisID: "y1", order: 1, barPercentage: 0.9, categoryPercentage: 0.75 },
   ];
   draw("supply", $("#supply-chart"), { type: "bar", data: { labels: win.map((x) => x.label), datasets: ds }, plugins: [sdBands], options: {
     sdSig: sig, responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
     plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => it.length ? fmtDay(it[0].label) + (sig[it[0].dataIndex] ? " · " + SD_SIG[sig[it[0].dataIndex]][2] : "") : "",
-      label: (it) => `${it.dataset.label}${w > 1 && it.dataset.label === "Sold" ? (w === 7 ? " (week)" : " (3 days)") : ""}: ${it.dataset.yAxisID === "y" ? usd(it.parsed.y) : it.parsed.y}` } } },
-    scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6,
+      label: (it) => `${it.dataset.label}${w > 1 && it.dataset.label.startsWith("Sold") ? (w === 7 ? " (week)" : " (3 days)") : ""}: ${it.dataset.yAxisID === "y" ? usd(it.parsed.y) : it.parsed.y}` } } },
+    scales: { x: { stacked: true, grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6,
                    callback: function (v) { const d = this.getLabelForValue(v); return `${+d.slice(5, 7)}/${+d.slice(8)}/${d.slice(2, 4)}`; } } },
       y: { position: "left", beginAtZero: true, grid: { color: grid }, ticks: { color: css("--up"), font: mono, maxTicksLimit: 6, callback: (v) => "$" + v } },
-      y1: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { color: ink, font: mono, maxTicksLimit: 6, precision: 0 } } } } });
+      y1: { position: "right", stacked: true, beginAtZero: true, grid: { display: false }, ticks: { color: ink, font: mono, maxTicksLimit: 6, precision: 0 } } } } });
 }
 
 // Live eBay listings (site/live_jp.json, refreshed every 30 minutes; the 3-minute alert pass adds new ones): auctions by end time, Buy It Nows by % of market
