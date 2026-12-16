@@ -25,8 +25,8 @@ function eraChips(el, cur, on) {
   el.querySelectorAll("button").forEach((b) => b.onclick = () => on(b.dataset.k));
 }
 const inEra = (era) => (s) => era === "all" || s.era === era;
-const stars = (v) => `<span class="st" title="${(+v).toFixed(1)} of 5"><span>☆☆☆☆☆</span><span class="on" style="width:${Math.max(0, Math.min(5, v)) / 5 * 100}%">★★★★★</span></span>`;  // 0-5, partial fill
-const badges = (s) => `<div class="badges"><span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge ${s.tier}">${(s.score / 2).toFixed(1)}★ ${s.tier}</span><span class="badge era">${s.era} · ${kindShort(s)}</span></div>`;
+const stars = (v) => `<span class="st" title="${(+v).toFixed(1)} of 10"><span>☆☆☆☆☆</span><span class="on" style="width:${Math.max(0, Math.min(10, v)) / 10 * 100}%">★★★★★</span></span>`;  // 0-10 (a star is 2), partial fill
+const badges = (s) => `<div class="badges"><span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge ${s.tier}">${s.score.toFixed(1)}/10 ${s.tier}</span><span class="badge era">${s.era} · ${kindShort(s)}</span></div>`;
 function setRow(s, right) {
   return `<li data-id="${s.pid}"><img loading="lazy" src="${esc(s.img)}" alt=""><div><div class="t">${esc(short(s))}</div>
     <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w + (s.ebay_sold4w || 0)} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
@@ -335,9 +335,9 @@ function renderSet(pid) {
       <div class="chart-box short"><canvas id="set-gt-chart"></canvas></div></div>
     <div class="two">
       <div class="panel"><div class="panel-head"><h2>Set quality</h2><span class="badge ${s.tier}">${s.tier}</span></div>
-        <div class="big-score"><b class="stars">${stars(s.score / 2)}</b><span>${(s.score / 2).toFixed(1)} of 5 · hold value</span></div>
+        <div class="big-score"><b class="stars">${stars(s.score)}</b><span>${s.score.toFixed(1)} of 10 · hold value</span></div>
         <div class="meter">${[["Chase", sp.chase], ["Depth", sp.depth], ["Growth", sp.growth], ["Scarcity", sp.scarcity]].map(([n, v]) =>
-          `<div class="row"><span>${n}</span><span class="stars">${stars(v * 2)}</span><b>${(v * 2).toFixed(1)}/5</b></div>`).join("")}</div></div>
+          `<div class="row"><span>${n}</span><span class="stars">${stars(v * 4)}</span><b>${(v * 4).toFixed(1)}/10</b></div>`).join("")}</div></div>
       <div class="panel"><div class="panel-head"><h2>Buy signal</h2><span class="badge ${s.signal_tier}">${s.signal_tier}</span></div>
         <div class="big-score"><b>${s.signal}</b><span>of 10 · timing</span></div>
         ${meter([["Demand", gp.demand, 3], ["Supply", gp.supply, 3], ["Stock", gp.stock, 2], ["Price", gp.price, 2]], 3, css("--buy"))}
