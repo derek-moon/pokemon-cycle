@@ -214,7 +214,7 @@ function renderYT() {
       scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
         y: { beginAtZero: true, grid: { color: grid }, ticks: { color: ink, font: mono, callback: (v) => v >= 1000 ? (v / 1000).toFixed(0) + "k" : v } } } } });
   const rows = g === "live" ? chans.flatMap((c) => c.live.map((v) => ({ ...v, ch: c.name }))).sort((a, b) => b.published.localeCompare(a.published)).slice(0, 15)
-    : chans.map((c) => ({ ch: c.name, title: c.recent[0]?.title, video: c.recent[0]?.video, views: c.median_views, published: c.recent[0]?.published, median: 1 }));
+    : chans.map((c) => ({ ch: c.name, title: (c.recent[0]?.short ? "Short · " : "") + (c.recent[0]?.title ?? ""), video: c.recent[0]?.video, views: c.median_views, published: c.recent[0]?.published, median: 1 }));
   $("#yt-list").innerHTML = (days.length < 2 ? `<li class="noimg" style="cursor:default"><div class="t"><small>Daily views start showing after a second day of logs.</small></div><div></div></li>` : "") +
     rows.map((v) => `<li class="noimg"><a href="https://www.youtube.com/watch?v=${esc(v.video)}" target="_blank" rel="noopener"><div class="t">${esc(v.ch)}<small>${esc(v.title || "")}</small></div>
       <div class="v">${(v.views ?? 0).toLocaleString()}<small>${v.median ? "median views" : fmtDay(v.published)}</small></div></a></li>`).join("");
