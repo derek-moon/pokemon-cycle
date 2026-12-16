@@ -6,6 +6,7 @@ const TAGS = { mtg: "Magic comic cards", watch: "Crash buy list", prime: "Primes
 const BANDS = [{ from: "2020-03", to: "2021-03", fill: "--bull", label: "COVID boom" },
                { from: "2021-03", to: "2024-03", fill: "--shade", label: "last bear market" },
                { from: "2024-03", to: null, fill: "--bull", label: "bull run" }];
+const PEAK = "2026-10-26";  // the user's call on this cycle's top: the dotted vertical line marks it
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const segColor = (k) => css("--" + k);
 const $ = (s) => document.querySelector(s);
@@ -41,9 +42,9 @@ const bearBand = {
       c.fillStyle = css(b.fill); c.fillRect(x0, a.top, x1 - x0, a.bottom - a.top);
       if (x1 - x0 > 60) { c.fillStyle = css("--muted"); c.fillText(b.label, x0 + 4, a.top + 12); }
     }
-    const t = x.getPixelForValue(dts(D.today));
+    const t = x.getPixelForValue(dts(PEAK));
     if (t > a.left && t < a.right) { c.strokeStyle = css("--muted"); c.setLineDash([2, 3]); c.beginPath(); c.moveTo(t, a.top); c.lineTo(t, a.bottom); c.stroke();
-      c.fillStyle = css("--muted"); c.fillText("today", t + 3, a.bottom - 4); }
+      c.fillStyle = css("--muted"); c.fillText("peak", t + 3, a.bottom - 4); }
     c.restore();
   },
 };
