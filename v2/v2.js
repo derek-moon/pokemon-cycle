@@ -337,7 +337,8 @@ function renderSet(pid) {
       <div class="panel"><div class="panel-head"><h2>Set quality</h2><span class="badge ${s.tier}">${s.tier}</span></div>
         <div class="big-score"><b class="stars">${stars(s.score)}</b><span>${s.score.toFixed(1)} of 10 · hold value</span></div>
         <div class="meter">${[["Chase", sp.chase], ["Depth", sp.depth], ["Growth", sp.growth], ["Scarcity", sp.scarcity]].map(([n, v]) =>
-          `<div class="row"><span>${n}</span><span class="stars">${stars(v * 4)}</span><b>${(v * 4).toFixed(1)}/10</b></div>`).join("")}</div></div>
+          v == null ? `<div class="row"><span>${n}</span><span class="note">too new to judge, not counted</span><b>—</b></div>`
+            : `<div class="row"><span>${n}</span><span class="stars">${stars(v * 4)}</span><b>${(v * 4).toFixed(1)}/10</b></div>`).join("")}</div></div>
       <div class="panel"><div class="panel-head"><h2>Buy signal</h2><span class="badge ${s.signal_tier}">${s.signal_tier}</span></div>
         <div class="big-score"><b>${s.signal}</b><span>of 10 · timing</span></div>
         ${meter([["Demand", gp.demand, 3], ["Supply", gp.supply, 3], ["Stock", gp.stock, 2], ["Price", gp.price, 2]], 3, css("--buy"))}
