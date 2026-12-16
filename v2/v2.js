@@ -32,7 +32,8 @@ function setRow(s, right) {
     <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w + (s.ebay_sold4w || 0)} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
 }
 const thinTcg = (s) => s.sold4w < 4 && s.ebay30?.n >= 3;  // TCGplayer market barely trades: eBay sales tell the price
-const priceCell = (s) => `<div class="p"><b>${usd(s.market)}</b><small class="${cls(s.chg4w)}">${pct(s.chg4w, 1)} 4w</small></div>`;
+const srcNote = (s) => s.price_src === "tcg" ? "TCGplayer list price, few recent sales" : `median of ${s.price_n} eBay sales, ${s.price_src === "ebay14" ? 14 : 30} days`;
+const priceCell = (s) => `<div class="p"><b title="${srcNote(s)}">${usd(s.market)}${s.price_src === "tcg" ? "*" : ""}</b><small class="${cls(s.chg4w)}">${pct(s.chg4w, 1)} 4w</small></div>`;
 function bindRows(el) { el.querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => { location.hash = "set=" + li.dataset.id; }); }
 
 // ---------- Sets ----------
@@ -272,7 +273,7 @@ function drawSD(s) {
   const { win, w } = sdWindows(s), sig = sdSignals(win, w), sh = sdState.show;
   const sold = win.reduce((a, x) => a + (x.sold ?? 0), 0), esold = win.reduce((a, x) => a + (x.esold ?? 0), 0);
   const from = s.sales_ebay?.[0]?.[0];
-  $("#sd-sold").innerHTML = `≈ <b>${sold.toLocaleString()}</b> sold on TCGplayer${from ? ` + <b>${esold.toLocaleString()}</b> on eBay (logged from ${mdY(from)})` : ""} · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
+  $("#sd-sold").innerHTML = `≈ <b>${(sold + esold).toLocaleString()}</b> sold (TCGplayer + eBay${from ? `, eBay logged from ${mdY(from)}` : ""}) · ${win.length} ${w === 7 ? "weeks" : "3-day windows"}`;
   $("#sd-legend").innerHTML = [["price", "Price", "--up"], ["supply", "Supply", "--swsh"], ["sales", "Sales volume", "--accent"], ["signals", "Signals", "--up"]]
     .map(([k, n, c]) => `<label style="--c:${css(c)}"><input type="checkbox" data-k="${k}" ${sh[k] ? "checked" : ""}>${n}</label>`).join("");
   $("#sd-legend").querySelectorAll("input").forEach((x) => x.onchange = () => { sh[x.dataset.k] = x.checked ? 1 : 0; drawSD(s); });
@@ -281,8 +282,7 @@ function drawSD(s) {
       { type: "line", label: "Price", data: win.map((x) => x.price), hidden: !sh.price, borderColor: css("--up"), borderWidth: 2.4, pointRadius: 0, tension: 0.3, spanGaps: true, yAxisID: "y" },
       { type: "line", label: "PriceCharting (eBay, monthly)", data: win.map((x) => x.pc), hidden: !sh.price, borderColor: css("--accent"), borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, tension: 0.25, spanGaps: true, yAxisID: "y" },
       { label: "Supply", data: win.map((x) => x.supply), hidden: !sh.supply, stack: "supply", backgroundColor: "rgba(91,155,255,.55)", borderColor: "rgba(91,155,255,.9)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 },
-      { label: "Sold (TCGplayer)", data: win.map((x) => x.sold), hidden: !sh.sales, stack: "sold", backgroundColor: "rgba(232,185,49,.6)", borderColor: "rgba(232,185,49,.95)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 },
-      { label: "Sold (eBay)", data: win.map((x) => x.esold), hidden: !sh.sales, stack: "sold", backgroundColor: "rgba(255,92,147,.55)", borderColor: "rgba(255,92,147,.9)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 }] },
+      { label: "Sold", data: win.map((x) => x.sold == null && x.esold == null ? null : (x.sold ?? 0) + (x.esold ?? 0)), hidden: !sh.sales, stack: "sold", backgroundColor: "rgba(232,185,49,.6)", borderColor: "rgba(232,185,49,.95)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 }] },
     plugins: [sdBands], options: { sdSig: sig, responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
       plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => it.length ? fmtDay(it[0].label) + (sig[it[0].dataIndex] ? " · " + SD_SIG[sig[it[0].dataIndex]][2] : "") : "",
         label: (it) => `${it.dataset.label}${w > 1 && it.dataset.label.startsWith("Sold") ? (w === 7 ? " (week)" : " (3 days)") : ""}: ${it.dataset.yAxisID === "y" ? usd(it.parsed.y) : it.parsed.y}` } } },
@@ -302,7 +302,8 @@ function renderSet(pid) {
     <button class="back" onclick="history.length > 1 ? history.back() : (location.hash = '')">‹ Back</button>
     <div class="set-head"><img src="${esc(s.img)}" alt=""><div><h1>${esc(short(s))}</h1><div class="s">${esc(s.set)} · ${s.kind} · released ${s.published.slice(0, 7)}</div>${badges(s)}</div></div>
     <div class="stats">
-      <div><small>Market (TCGplayer)</small><b>${usd(s.market)}</b></div>
+      <div><small>Price (${s.price_src === "tcg" ? "TCGplayer, few recent sales" : `eBay sales, ${s.price_src === "ebay14" ? 14 : 30} days`})</small><b>${usd(s.market)} <small>${s.price_src === "tcg" ? "" : `${s.price_n} sales`}${s.last_sale ? ` · last ${usd(s.last_sale[1])} on ${s.last_sale[0].slice(5)}` : ""}</small></b></div>
+      <div><small>TCGplayer market (listed)</small><b>${usd(s.tcg_market ?? s.market)}</b></div>
       <div><small>eBay sold, 30 days</small><b>${s.ebay30 ? `${usd(s.ebay30.median)} <small>${s.ebay30.n} sales · ${usd(s.ebay30.lo)}–${usd(s.ebay30.hi)}</small>` : "—"}</b></div>
       <div><small>4 weeks · 12 weeks</small><b><span class="${cls(s.chg4w)}">${pct(s.chg4w, 1)}</span> · <span class="${cls(s.chg12w)}">${pct(s.chg12w, 1)}</span></b></div>
       <div><small>× MSRP</small><b>${s.x_msrp ? s.x_msrp.toFixed(1) + "×" : "—"}</b></div>
