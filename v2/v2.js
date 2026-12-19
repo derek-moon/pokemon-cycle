@@ -221,7 +221,7 @@ function renderYT() {
 }
 
 // ---------- Set detail ----------
-const sdState = { src: "tcg", days: 365, show: { price: 1, supply: 1, sales: 1, signals: 1 } };
+const sdState = { src: "tcg", days: 30, show: { price: 1, supply: 1, sales: 1, signals: 1 } };
 const SD_SIG = { buy: ["rgba(61,214,140,.13)", "#3dd68c", "BUY"], watch: ["rgba(232,185,49,.12)", "#e8b931", "WATCH"], neutral: ["rgba(165,150,191,.06)", "#a596bf", "NEUTRAL"] };
 function sdSignals(win, w) {
   const L = Math.ceil(7 / w), sold7 = (i) => win.slice(Math.max(0, i - L + 1), i + 1).reduce((a, x) => a + (x.sold ?? 0), 0);
@@ -321,7 +321,7 @@ function renderSet(pid) {
     <div class="panel">
       <div class="panel-head"><h2>Price, supply &amp; demand</h2></div>
       <div class="sd-bar">
-        <div class="seg-toggle" id="sd-range"><button data-d="90">3M</button><button data-d="180">6M</button><button data-d="365">1Y</button><button data-d="1096">3Y</button><button data-d="0">All</button></div></div>
+        <div class="seg-toggle" id="sd-range"><button data-d="30">1M</button><button data-d="90">3M</button><button data-d="180">6M</button><button data-d="365">1Y</button><button data-d="1096">3Y</button><button data-d="0">All</button></div></div>
       <div class="sd-sold" id="sd-sold" style="margin-top:6px"></div>
       <div class="chart-box tall"><canvas id="sd-chart"></canvas></div>
       <div class="sd-legend" id="sd-legend"></div>
