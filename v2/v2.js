@@ -474,14 +474,54 @@ async function renderToday() {
   ["#today-focus", "#today-up", "#today-down"].forEach((id) => bindRows($(id)));
 }
 
+// ---------- Magic (Universes Beyond vs Lord of the Rings, pmt.ub_index) ----------
+let UB = null;
+async function renderMagic() {
+  if (UB === null) { try { UB = await (await fetch("../ub.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { UB = false; } }
+  if (!UB || !UB.sets.length) { $("#ub-sets").innerHTML = `<li class="noimg"><div class="t"><small>No Magic data yet.</small></div><div></div></li>`; return; }
+  state.ub ||= "box"; state.ubPick ||= UB.guide;
+  $("#ub-at").textContent = "months since release · " + new Date(UB.at + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  $("#ub-mode").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.k === state.ub); b.onclick = () => { state.ub = b.dataset.k; renderMagic(); }; });
+  const key = state.ub, guide = UB.sets.find((s) => s.slug === UB.guide), sets = UB.sets.filter((s) => s[key].length);
+  const maxAge = Math.max(...sets.map((s) => s[key].at(-1)[0])), ages = [...Array(maxAge + 1).keys()];
+  const pal = ["--sv", "--swsh", "--up", "--mega", "--jp", "--hgss", "--xysm"], ink = css("--muted"), grid = css("--line"), mono = { family: "ui-monospace, Menlo, monospace", size: 11 };
+  const fmt = (v) => key === "box" ? usd(v) : Math.round(v);
+  let i = 0;
+  draw("ub", $("#ub-chart"), { type: "line", data: { labels: ages, datasets: sets.map((s) => {
+    const m = Object.fromEntries(s[key]), g = s.slug === UB.guide;
+    return { label: s.name, data: ages.map((a) => m[a] ?? null), borderColor: g ? css("--accent") : css(pal[i++ % pal.length]), borderWidth: g ? 3.5 : 1.5,
+      pointRadius: 0, tension: 0.25, spanGaps: true, order: g ? 0 : 1 }; }) },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+      plugins: { legend: { labels: { color: ink, boxWidth: 10, font: { size: 11 } } }, tooltip: { callbacks: { title: (it) => it.length ? `Month ${it[0].label}` : "", label: (c) => `${c.dataset.label}: ${fmt(c.parsed.y)}` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return this.getLabelForValue(v) + "m"; } } },
+        y: { type: "logarithmic", grid: { color: grid }, ticks: { color: ink, font: mono, maxTicksLimit: 7, callback: (v) => fmt(v) } } } } });
+  $("#ub-note").textContent = key === "box"
+    ? "Collector booster box or display, PriceCharting monthly, log scale so a $400 box and a $1,200 box climb at comparable slopes. LOTR's early months are left out: PriceCharting tracked a different product there."
+    : "Average monthly change of each set's top chase PSA 10s (sold at least a few times a month), chained; 100 = first month 3+ cards traded. Thin sales, so read the direction, not the exact level.";
+  const at = (pts, age) => { let v = null; for (const [a, x] of pts) if (a <= age) v = x; return v; };
+  const chg = (pts, age, back) => { const a = at(pts, age), b = at(pts, age - back); return a && b && age - back >= pts[0][0] ? a / b - 1 : null; };
+  $("#ub-sets").innerHTML = UB.sets.map((s) => {
+    const nowBox = s.box.at(-1)?.[1], low = s.box.length ? Math.min(...s.box.map((p) => p[1])) : null;
+    const g6 = chg(guide.box, s.age, 6), s6 = chg(s.box, s.age, 6), p = s.psa.at(-1)?.[1];
+    return `<li class="noimg"><div class="t">${esc(s.name)}${s.slug === UB.guide ? " · guide" : ""}<small>${s.age} months old · ${s.box_name ? esc(s.box_name) + " " + usd(nowBox) + (low ? ` · ${pct(nowBox / low - 1)} above its low` : "") : "no collector box tracked"}${p ? ` · PSA 10 index ${Math.round(p)}` : ""}</small></div>
+      <div class="v"><span class="${cls(s6)}">${pct(s6)}</span><small>box, 6 mo</small>${s.slug !== UB.guide ? `<small>LOTR then ${g6 == null ? "—" : pct(g6)}</small>` : ""}</div></li>`; }).join("");
+  const withCards = UB.sets.filter((s) => s.top.length);
+  $("#ub-pick").innerHTML = withCards.map((s) => `<button data-k="${esc(s.slug)}" class="${s.slug === state.ubPick ? "on" : ""}">${esc(s.name)}</button>`).join("");
+  $("#ub-pick").querySelectorAll("button").forEach((b) => b.onclick = () => { state.ubPick = b.dataset.k; renderMagic(); });
+  const pick = withCards.find((s) => s.slug === state.ubPick) || withCards[0];
+  $("#ub-cards").innerHTML = pick.top.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener"><img loading="lazy" src="../${esc(c.img)}" alt="">
+    <div class="t">${esc(c.name.replace(/ #\d+.*$/, ""))}</div><div class="s">PSA 10 ${usd(c.psa10)}${c.pop != null ? " · pop " + c.pop : ""}</div>
+    <div class="s">${c.chg12 != null ? `<span class="${cls(c.chg12)}">${pct(c.chg12)}</span> 12 mo · ` : ""}${esc(c.volume)}</div></a>`).join("");
+}
+
 // ---------- routing ----------
-const VIEWS = ["sets", "movers", "signals", "hype", "rip", "compare", "today"];
+const VIEWS = ["sets", "movers", "signals", "hype", "rip", "compare", "today", "magic"];
 function route() {
   const h = location.hash.slice(1), isSet = h.startsWith("set="), view = isSet ? "set" : VIEWS.includes(h) ? h : "sets";
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
   if (view === "sets") renderSets(); else if (view === "movers") renderMovers(); else if (view === "signals") renderSignals();
-  else if (view === "hype") renderHype(); else if (view === "set") renderSet(h.slice(4)); else if (view === "compare") renderCompare(); else if (view === "rip") renderRip(); else if (view === "today") renderToday();
+  else if (view === "hype") renderHype(); else if (view === "set") renderSet(h.slice(4)); else if (view === "compare") renderCompare(); else if (view === "rip") renderRip(); else if (view === "today") renderToday(); else if (view === "magic") renderMagic();
   if (isSet) window.scrollTo(0, 0);
 }
 document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => { location.hash = b.dataset.view === "sets" ? "" : b.dataset.view; if (b.dataset.view === "sets") route(); });
