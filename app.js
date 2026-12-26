@@ -525,10 +525,8 @@ function cardProj(c) {
   Object.entries(byMonth).forEach(([m, ps]) => { const v = med(ps); if (bull(m) && v > high) [high, highM] = [v, m]; });
   c.months.forEach(([m, v]) => { if (bull(m) && v > high) [high, highM] = [v, m]; });
   if (!high) return null;
-  // start at the latest sales: the lower of the last 3 sales' median and the last 30 days' median (3+ sales), so
-  // one older high sale can't hold the start above where the card is selling now
-  const cut30 = addDays(D.today, -30), last30 = clean.filter((s) => s[0] >= cut30).map((s) => s[1]);
-  const start = Math.min(med(clean.slice(0, 3).map((s) => s[1])), last30.length >= 3 ? med(last30) : Infinity);
+  // start at the last clean sale (the user, 2026-12-25: the line should go through the last sale)
+  const start = clean[0][1], startT = dts(clean[0][0]);
   const nowM = D.today.slice(0, 7);
   // half this card's own last-cycle drop, half its era's typical card, then today's momentum
   const own = c.cycle?.drawdown;
@@ -539,11 +537,11 @@ function cardProj(c) {
   let botM = addM(highM, sp.months_down);
   if (botM < addM(nowM, 4)) botM = addM(nowM, 4);
   const n = (+botM.slice(0, 4) * 12 + +botM.slice(5)) - (+nowM.slice(0, 4) * 12 + +nowM.slice(5));
-  const path = (to) => { const out = [{ x: mts(nowM), y: start }];
+  const path = (to) => { const out = [{ x: Math.max(startT, mts(nowM)), y: start }];
     for (let k = 1; k <= n; k++) { const t = k / n; out.push({ x: mts(addM(nowM, k)), y: start + (to - start) * (highM < nowM ? 1 - (1 - t) ** 2 : (1 - Math.cos(Math.PI * t)) / 2) }); }
     for (let k = 1; k <= 12; k++) out.push({ x: mts(addM(botM, k)), y: to });
     return out; };
-  return { high, highM, start, base, bad, botM, note, basePath: path(base), badPath: path(bad) };
+  return { high, highM, start, startT, base, bad, botM, note, basePath: path(base), badPath: path(bad) };
 }
 
 // ---------- card detail ----------
@@ -574,7 +572,7 @@ function renderCard(id, range = "all") {
         </div></div></div>
     <div class="panel"><div class="panel-head"><h2>Price</h2>
       <div class="seg-toggle" id="range-card"><button data-r="all">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button><button data-r="3">3M</button></div></div>
-      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel). Dashed: projected path from this card's latest sales (rebuilt nightly) down to its base-case bottom (its bull-run high cut by the average of its own last-cycle drop and a typical card in its era, adjusted for today's momentum). Red dotted: bad case (how far the worst 10% fell).${cp?.note ? " " + cp.note : ""}</p>
+      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel). Dashed: projected path from this card's last sale (rebuilt nightly) down to its base-case bottom (its bull-run high cut by the average of its own last-cycle drop and a typical card in its era, adjusted for today's momentum). Red dotted: bad case (how far the worst 10% fell).${cp?.note ? " " + cp.note : ""}</p>
       <div class="chart-box tall"><canvas id="chart-card"></canvas></div>
       ${c.ask ? `<p class="hint">Asks are live US eBay listings as of ${D.asks_at ? new Date(D.asks_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "the last update"}. Check the seller and photos: listings far under recent sales are often mislabeled or scams.</p>` : ""}
       <div class="links"><a href="${esc(c.ebay)}" target="_blank" rel="noopener">eBay sold</a><a href="${esc(c.url)}" target="_blank" rel="noopener">PriceCharting</a></div></div>
@@ -589,7 +587,9 @@ function renderCard(id, range = "all") {
   const min = range === "all" ? undefined : lastT - range * 30.4 * 864e5;
   const color = segColor(c.segment);
   const ds = [
-    { type: "line", label: "Guide", data: c.months.map(([m, p]) => ({ x: mts(m), y: p })), borderColor: color, borderWidth: 2, pointRadius: 0, tension: 0.2 },
+    // the line ends at the last clean sale when it's newer than the last guide month (the guide lags)
+    { type: "line", label: "Guide", data: [...c.months.map(([m, p]) => ({ x: mts(m), y: p })),
+      ...(cp && cp.startT > mts(c.months.at(-1)?.[0] || "1970-01") ? [{ x: cp.startT, y: cp.start }] : [])], borderColor: color, borderWidth: 2, pointRadius: 0, tension: 0.2 },
     { type: "scatter", label: "Sale", data: c.sales.filter((s) => !s[3]).map(([d, p]) => ({ x: dts(d), y: p, d })), backgroundColor: css("--ink"), pointRadius: 3 },
     { type: "scatter", label: "Sale", data: c.sales.filter((s) => s[3]).map(([d, p]) => ({ x: dts(d), y: p, d, flag: 1 })), borderColor: css("--down"), backgroundColor: "transparent", pointRadius: 3.5 },
   ];
