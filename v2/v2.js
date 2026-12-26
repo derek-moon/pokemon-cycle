@@ -28,14 +28,18 @@ const inEra = (era) => (s) => era === "all" || s.era === era;
 const stars = (v) => `<span class="st" title="${(+v).toFixed(1)} of 10"><span>☆☆☆☆☆</span><span class="on" style="width:${Math.max(0, Math.min(10, v)) / 10 * 100}%">★★★★★</span></span>`;  // 0-10 (a star is 2), partial fill
 // 🍞 cooking: price sideways 12+ months in a band of 25% or less (pmt.set_supply.cooking)
 const cook = (s) => s.cooking ? `<span class="badge cooking" title="Sideways ${s.cooking.months} months: $${Math.round(s.cooking.lo)}-$${Math.round(s.cooking.hi)} (${Math.round(s.cooking.band * 100)}% band). Cooking.">🍞 ${s.cooking.months} mo</span>` : "";
-const badges = (s) => `<div class="badges">${cook(s)}<span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge ${s.tier}">${s.score.toFixed(1)}/10 ${s.tier}</span><span class="badge era">${s.era} · ${kindShort(s)}</span></div>`;
+const squeeze = (s) => s.squeeze ? `<span class="badge squeeze" title="Since ${s.squeeze.since}: TCGplayer market $${Math.round(s.squeeze.market_from)} → $${Math.round(s.squeeze.market_to)}, listings ${s.squeeze.listings_from} → ${s.squeeze.listings_to}">🔥 squeeze ${Math.round(s.squeeze.market_chg * 100)}% / ${Math.round(s.squeeze.listings_chg * 100)}% listings</span>` : "";
+const badges = (s) => `<div class="badges">${squeeze(s)}${cook(s)}<span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge ${s.tier}">${s.score.toFixed(1)}/10 ${s.tier}</span><span class="badge era">${s.era} · ${kindShort(s)}</span></div>`;
 function setRow(s, right) {
   return `<li data-id="${s.pid}"><img loading="lazy" src="${esc(s.img)}" alt=""><div><div class="t">${esc(short(s))}</div>
     <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w + (s.ebay_sold4w || 0)} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
 }
 const thinTcg = (s) => s.sold4w < 4 && s.ebay30?.n >= 3;  // TCGplayer market barely trades: eBay sales tell the price
 const srcNote = (s) => s.price_src === "tcg" ? "TCGplayer list price, few recent sales" : `median of ${s.price_n} eBay sales, ${s.price_src === "ebay14" ? 14 : 30} days`;
-const priceCell = (s) => `<div class="p"><b title="${srcNote(s)}">${usd(s.market)}${s.price_src === "tcg" ? "*" : ""}</b><small class="${cls(s.chg4w)}">${pct(s.chg4w, 1)} 4w</small></div>`;
+// eBay sale price, plus TCGplayer's when they've split 10%+ (Prismatic ETB, 2026-12-26: $118 eBay vs $149 TCGplayer);
+// the 4-week change says which market it measures
+const tcgGap = (s) => s.tcg_market && s.price_src !== "tcg" && Math.abs(s.tcg_market / s.market - 1) >= 0.1 ? `<small class="muted" style="display:block">TCG ${usd(s.tcg_market)}</small>` : "";
+const priceCell = (s) => `<div class="p"><b title="${srcNote(s)}">${usd(s.market)}${s.price_src === "tcg" ? "*" : ""}</b>${tcgGap(s)}<small class="${cls(s.chg4w)}">${pct(s.chg4w, 1)} 4w${s.chg_src?.chg4w === "tcg" && s.price_src !== "tcg" ? " TCG" : ""}</small></div>`;
 function bindRows(el) { el.querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => { location.hash = "set=" + li.dataset.id; }); }
 
 // ---------- Sets ----------
@@ -259,15 +263,15 @@ function sdWindows(s) {
   const win = bk.map((r, i) => { const end = bk[i + 1]?.[0] ?? isoDay(dts(r[0]) + w * 864e5);
     const es = (s.sales_ebay || []).filter((x) => x[0] >= r[0] && x[0] < end), meds = es.map((x) => x[2]).sort((a, b) => a - b);
     // sold = TCGplayer (a full year of it); eBay sold only from the first day our eBay log has, shown as its own stacked bar
-    return { label: r[0], supply: both(lastIn(r[0], end, 1), lastIn(r[0], end, 4)), sold: r[1], esold: end > ebayFrom ? es.reduce((a, x) => a + x[1], 0) : null,
+    return { label: r[0], supply: both(lastIn(r[0], end, 1), lastIn(r[0], end, 4)), all: lastIn(r[0], end, 3), sold: r[1], esold: end > ebayFrom ? es.reduce((a, x) => a + x[1], 0) : null,
              price: thin ? (meds.length ? meds[Math.floor(meds.length / 2)] : pcAt(r[0])) : r[2] }; });
   // past TCGplayer's year: one entry per week back to the range start (or PriceCharting's first month), price only
   const first = bk[0]?.[0] ?? today, start = cut || (s.pc_months?.[0]?.[0] ? s.pc_months[0][0] + "-01" : first);
-  const pre = []; for (let t = dts(first) - 7 * 864e5; isoDay(t) >= start; t -= 7 * 864e5) pre.unshift({ label: isoDay(t), supply: null, sold: null, esold: null, price: null });
+  const pre = []; for (let t = dts(first) - 7 * 864e5; isoDay(t) >= start; t -= 7 * 864e5) pre.unshift({ label: isoDay(t), supply: null, all: null, sold: null, esold: null, price: null });
   win.unshift(...pre);
   win.forEach((x) => { x.pc = pcAt(x.label); });
   const lastEnd = bk.length ? isoDay(dts(bk.at(-1)[0]) + w * 864e5) : "", tail = s.supply.filter((x) => x[0] >= lastEnd && (x[1] != null || x[4] != null));
-  if (tail.length) win.push({ label: tail.at(-1)[0], supply: both(tail.at(-1)[1], tail.at(-1)[4]), sold: null, price: thin ? null : tail.at(-1)[5], pc: pcAt(tail.at(-1)[0]) });
+  if (tail.length) win.push({ label: tail.at(-1)[0], supply: both(tail.at(-1)[1], tail.at(-1)[4]), all: tail.at(-1)[3], sold: null, price: thin ? null : tail.at(-1)[5], pc: pcAt(tail.at(-1)[0]) });
   return { win, w };
 }
 function drawSD(s) {
@@ -283,6 +287,8 @@ function drawSD(s) {
   draw("sd", $("#sd-chart"), { type: "bar", data: { labels: win.map((x) => x.label), datasets: [
       { type: "line", label: "Price", data: win.map((x) => x.price), hidden: !sh.price, borderColor: css("--up"), borderWidth: 2.4, pointRadius: 0, tension: 0.3, spanGaps: true, yAxisID: "y" },
       { type: "line", label: "PriceCharting (eBay, monthly)", data: win.map((x) => x.pc), hidden: !sh.price, borderColor: css("--accent"), borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, tension: 0.25, spanGaps: true, yAxisID: "y" },
+      // all TCGplayer listings at any price, own axis: the 20% band rides up with a rising price and hides a squeeze (2026-12-26)
+      { type: "line", label: "All TCGplayer listings", data: win.map((x) => x.all), hidden: !sh.supply, borderColor: "rgba(255,120,90,.95)", borderWidth: 2, borderDash: [2, 2], pointRadius: 2, spanGaps: true, yAxisID: "y2" },
       { label: "Supply", data: win.map((x) => x.supply), hidden: !sh.supply, stack: "supply", backgroundColor: "rgba(91,155,255,.55)", borderColor: "rgba(91,155,255,.9)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 },
       { label: "Sold", data: win.map((x) => x.sold == null && x.esold == null ? null : (x.sold ?? 0) + (x.esold ?? 0)), hidden: !sh.sales, stack: "sold", backgroundColor: "rgba(232,185,49,.6)", borderColor: "rgba(232,185,49,.95)", borderWidth: 1, yAxisID: "y1", barPercentage: 0.9, categoryPercentage: 0.75 }] },
     plugins: [sdBands], options: { sdSig: sig, responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
@@ -290,6 +296,7 @@ function drawSD(s) {
         label: (it) => `${it.dataset.label}${w > 1 && it.dataset.label.startsWith("Sold") ? (w === 7 ? " (week)" : " (3 days)") : ""}: ${it.dataset.yAxisID === "y" ? usd(it.parsed.y) : it.parsed.y}` } } },
       scales: { x: { stacked: true, grid: { display: false }, ticks: { color: ink, font: mono, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return mdY(this.getLabelForValue(v)); } } },
         y: { position: "left", beginAtZero: true, grid: { color: grid }, ticks: { color: css("--up"), font: mono, maxTicksLimit: 6, callback: (v) => "$" + v } },
+        y2: { display: false, beginAtZero: false, grace: "30%" },
         y1: { position: "right", stacked: true, beginAtZero: true, grid: { display: false }, ticks: { color: ink, font: mono, maxTicksLimit: 6, precision: 0 } } } } });
 }
 function meter(parts, max, color) {
@@ -327,7 +334,7 @@ function renderSet(pid) {
       <div class="sd-sold" id="sd-sold" style="margin-top:6px"></div>
       <div class="chart-box tall"><canvas id="sd-chart"></canvas></div>
       <div class="sd-legend" id="sd-legend"></div>
-      <p class="note">Price = TCGplayer weekly (last year); dashed = PriceCharting monthly from eBay sales (years back). Supply = boxes listed within 20% of market on TCGplayer + eBay, logged daily since Dec 2026. Sold = TCGplayer, plus eBay from when our eBay log starts.</p>
+      <p class="note">Price = TCGplayer weekly (last year); dashed = PriceCharting monthly from eBay sales (years back). Supply = boxes listed within 20% of market on TCGplayer + eBay, logged daily since Dec 2026; the dotted orange line is every TCGplayer listing at any price (its own scale), which shows a squeeze the 20% band can hide. Sold = TCGplayer, plus eBay from when our eBay log starts.</p>
     </div>
     <div class="panel" id="set-ladder" hidden><div class="panel-head"><h2>Supply wall</h2><span class="hint" id="lad-hint"></span></div>
       <div class="stats" id="lad-stats"></div>

@@ -96,3 +96,6 @@
 .big-score b.stars { font: 400 30px/1 system-ui, -apple-system, sans-serif; margin-right: 6px; }
 .meter .row .stars { font-size: 15px; }
 .big-score b.stars span { font-size: inherit; color: inherit; }
+
+.badge.squeeze { background: #fde8e4; color: #b42318; border-color: #f4b8ad; font-weight: 700; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge.squeeze { background: #3a1611; color: #ff9b8a; border-color: #6b2a20; } }
