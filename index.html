@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=f20820e1">
+<link rel="stylesheet" href="style.css?v=037f454a">
 </head>
 <body>
 <header class="top">
@@ -148,7 +148,7 @@
   <section id="view-watch" class="view" hidden>
     <div class="panel">
       <div class="panel-head"><h2>Watch list</h2><span class="hint" id="watch-count"></span></div>
-      <p class="hint">Your own picks outside the e-Card tabs, PSA 10: Vaporeon V, Special Delivery Pikachu and Charizard, Shining Legends Mewtwo GX, Gengar &amp; Mimikyu GX alt art, Eevee &amp; Snorlax GX promo, Celebrations Mimikyu, plus the Munch promos and every Majestic Dawn holo and LV.X in PSA 10, 9 and 8.</p>
+      <p class="hint">Your own picks outside the e-Card tabs, PSA 10: Vaporeon V, Special Delivery Pikachu and Charizard, Shining Legends Mewtwo GX, Gengar &amp; Mimikyu GX alt art, Eevee &amp; Snorlax GX promo, Celebrations Mimikyu, plus the Munch promos and every Majestic Dawn holo and LV.X in PSA 10, 9 and 8. <a href="picks/" style="color:var(--accent)">Pick more mid-era cards →</a></p>
       <div class="stats" id="watch-stats"></div>
     </div>
     <div class="filters">
@@ -162,10 +162,19 @@
   <section id="view-signals" class="view" hidden>
     <div class="panel">
       <div class="panel-head"><h2>Buy signals</h2><span class="hint" id="signals-count"></span></div>
-      <p class="hint">Cards whose PSA 10 is up 25%+ over 3 months while the raw or PSA 9 has moved less than half as much. On Gengar Prime the PSA 9 caught up 1–3 months after each PSA 10 jump, and raw drifted up slower. "Then" = PriceCharting's guide value 3 months ago; "now" = median of real sales in the last 30 days. Raw flips only list cards over $20 with 8+ raw sales in 90 days. Gap = PSA 10 move minus the lagging grade's move. A signal, not a promise: check the sales yourself.</p>
+      <div class="seg-toggle" id="signals-mode"><button data-m="price" class="on">Price signals</button><button data-m="gaps">Grade gaps</button><button data-m="record">Track record</button></div>
+      <p class="hint" id="signals-help"></p>
     </div>
     <div class="filters"><div class="chips" id="signals-chips"></div></div>
-    <ul class="feed" id="signals-list"></ul>
+    <ul class="feed sig" id="signals-list"></ul>
+  </section>
+
+  <section id="view-activity" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>TCGplayer activity</h2><span class="hint" id="activity-count"></span></div>
+      <p class="hint">Raw singles at $40+ on TCGplayer. <b>Buyout</b>: the cheapest listing jumped 35%+ in a week while the market price barely moved, so the cheap copies were bought. <b>Run</b>: market price up 30%+ in a week. <b>Volume spike</b>: units sold in the last 6 days at 3× the card's usual pace. Prices come from TCGCSV's daily copy of TCGplayer; volume and listings are checked on TCGplayer for the flagged cards plus 40 cards a day in the $75–$1,500 range.</p>
+    </div>
+    <ul class="feed sig" id="activity-list"></ul>
   </section>
 
   <section id="view-card" class="view" hidden></section>
@@ -177,11 +186,12 @@
   <button data-view="jecard" class="main"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><circle cx="12" cy="10" r="3"/></svg>JP e-Card</button>
   <button data-view="ecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><path d="M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg>e-Card</button>
   <button data-view="signals"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Signals</button>
+  <button data-view="activity"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity</button>
   <button data-view="watch"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=36677765"></script>
+<script src="app.js?v=b994d4e4"></script>
 <script src="timer.js"></script>
 </body>
 </html>

@@ -504,31 +504,114 @@ function renderCard(id, range = "all") {
   draw("card", $("#chart-card"), { data: { datasets: ds }, options: baseOptions({ money: true, min }), plugins: [bearBand] });
 }
 
-// ---------- buy signals (site/signals.json, pmt.signals): PSA 10 jumped, raw or PSA 9 hasn't followed ----------
-let sigData = null; const sigState = { k: "all" };
+// ---------- buy signals: price signals (signals.json, pmt.signals), grade gaps (deep_scan.json, pmt.deep_scan),
+// track record (signals.json record); TCGplayer activity has its own tab (tcg_activity.json, pmt.tcg_activity) ----------
+const SIG_TYPES = { raw: ["raw", "Raw flip"], psa9: ["psa9", "PSA 9 lag"], psa8: ["psa8", "PSA 8 lag"] };
+const badge = (k, label) => `<span class="badge ${k}">${esc(label)}</span>`;
+const pcUrl = (path) => "https://www.pricecharting.com/game/" + path;
+const ebaySold = (q) => "https://www.ebay.com/sch/i.html?_nkw=" + encodeURIComponent(q) + "&LH_Sold=1&LH_Complete=1&_sop=13";
+const sigJson = {}; const sigState = { mode: "price", k: "all", open: null };
+async function loadJson(f) {
+  if (!sigJson[f]) { try { const r = await fetch(f + "?v=" + Date.now(), { cache: "no-store" }); sigJson[f] = await r.json(); } catch { sigJson[f] = null; } }
+  return sigJson[f];
+}
+const HELP = {
+  price: `Cards whose PSA 10 is up 25%+ over 3 months while the raw or PSA 9 moved less than half as much. "Then" is the median of real sales 2–4 months ago (PriceCharting's guide value when there weren't 3), "now" the median of the last 30 days' real sales; at least 4 clean PSA 10 sales required. Tap a signal for its prices, sales and past cases. Past cases: about 5,000 times since 2021 when a PSA 10 jumped and a grade lagged, the lagging grade rose a median of +20% over the next 6 months (all cards: +4% to +10%). In 2021–23, a falling market, it lost money; it's a pattern, not a promise.`,
+  gaps: `One grade cheap against the others, compared with the other cards in the same set (same print, same age), from real sales in the last 120 days. Raw gap: raw is cheap next to its PSA 9. PSA 8 gap: a PSA 8 costs a fraction of a PSA 9. PSA 9 gap: a PSA 9 costs a fraction of a PSA 10. A big gap on a card few copies grade well (low gem rate) mostly means clean copies are rare, not that raw is mispriced.`,
+  record: `Every price signal the day it first fired, and how the lagging grade has done since in real sales. A hit is the lagging grade up 10%+ from the day it fired, checked at 30, 90 and 180 days.`,
+};
+function sigCountLine(g, n) { return `${n} sold` + (g.auctions30 ? `, ${g.auctions30} auctions` : ""); }
+function priceDetail(r) {
+  const lagK = r.signal, lag = r[lagK], a = r.analogs || {}, b = a.base || {};
+  const row = (label, g, k) => `<tr><td>${label}</td><td>${usd(g.then)}${g.then_src === "guide" ? " <span class='ex'>(guide)</span>" : ""}</td><td><b>${usd(g.now)}</b></td><td class="${cls(g.move)}">${pct(g.move)}</td><td class="ex">${g.n30} in 30d · ${g.n90} in 90d</td></tr>`;
+  const ex = (a.examples || []).map((e) => `<li>${esc(e.name)} (${e.month}): PSA 10 ${pct(e.ten_move)}, ${SIG_TYPES[lagK][1].split(" ")[0]} ${pct(e.lag_move)} → next 3 months ${pct(e.next3)}${e.next6 != null ? `, 6 months ${pct(e.next6)}` : ""}</li>`).join("");
+  const q = r.name + " " + r.set + (lagK === "raw" ? "" : lagK === "psa9" ? " PSA 9" : " PSA 8");
+  return `<div class="sig-detail">
+    <table><tr><th></th><th>3 months ago</th><th>Now</th><th>Move</th><th>Sales</th></tr>
+      ${row("Raw", r.raw)}${row("PSA 9", r.psa9)}${row("PSA 10", r.psa10)}</table>
+    <div>${lagK === "raw" ? `Buy raw around <b>${usd(r.raw.now)}</b> (median of ${r.raw.n30} raw sales in 30 days; Near Mint copies run higher).` : `PSA 9 around <b>${usd(r.psa9.now)}</b>.`}
+      ${r.ask ? ` Cheapest live PSA 10 on eBay: ${usd(r.ask)}.` : ""}${r.gem != null ? ` Gem rate ${(r.gem * 100).toFixed(1)}% (${(r.pop10 || 0).toLocaleString()} PSA 10s).` : ""}</div>
+    ${ex ? `<div><b>Closest past cases</b><ul class="ex" style="margin:4px 0 0;padding-left:18px">${ex}</ul>
+      <div class="ex">Across ${b.n || 0} past cases with a similar PSA 10 jump, the lagging grade moved a median ${pct(b.next3_median)} in 3 months and ${pct(b.next6_median)} in 6, and rose in ${b.up6 != null ? Math.round(b.up6 * 100) : "—"}% of them. Guide-value history; 2021–23 cases mostly fell.</div></div>` : ""}
+    <div class="links"><a href="${ebaySold(q)}" target="_blank" rel="noopener">eBay sold (${lagK === "raw" ? "raw" : "PSA " + lagK.slice(3)})</a><a href="${pcUrl(r.id)}" target="_blank" rel="noopener">PriceCharting</a><a href="#" data-open="${esc(r.id)}">PSA 10 chart</a></div></div>`;
+}
+const GAP = { raw: (c) => c.r9 && c.real.raw.n >= 8 && c.r9 >= 15, psa8: (c) => c.r98 && c.real.psa8.n >= 3 && c.r98 >= 4, psa9: (c) => c.r109 && c.real.psa9.n >= 3 && c.r109 >= 5 };
+function gapDetail(c) {
+  const g = (k, l) => `<tr><td>${l}</td><td><b>${usd(c.real[k].now)}</b></td><td class="ex">${c.real[k].n} sold in 120 days</td></tr>`;
+  return `<div class="sig-detail"><table><tr><th></th><th>Median sale</th><th>Sales</th></tr>${g("raw", "Raw")}${g("psa8", "PSA 8")}${g("psa9", "PSA 9")}${g("psa10", "PSA 10")}</table>
+    <div>One PSA 9 = ${c.r9 ?? "—"} raw copies · PSA 9 ÷ PSA 8 = ${c.r98 ?? "—"} · PSA 10 ÷ PSA 9 = ${c.r109 ?? "—"}. Set peers' raw gap: this card's raw is ${c.raw_gap}× cheaper than its set's usual raw-to-graded ratio (guide values, ${c.peers} cards).${c.gem != null ? ` Gem rate ${(c.gem * 100).toFixed(1)}%.` : ""}</div>
+    <div class="links"><a href="${ebaySold(c.title + " " + c.set.replace(/^pokemon_/, "").replace(/_/g, " "))}" target="_blank" rel="noopener">eBay sold</a><a href="${pcUrl(c.path)}" target="_blank" rel="noopener">PriceCharting</a></div></div>`;
+}
 async function renderSignals() {
-  if (!sigData) { try { const r = await fetch("signals.json?v=" + Date.now(), { cache: "no-store" }); sigData = await r.json(); }
-    catch { $("#signals-list").innerHTML = `<li class="empty">Couldn't load signals.</li>`; return; } }
-  const rows = sigData.signals.filter((r) => sigState.k === "all" || r.signal === sigState.k);
-  $("#signals-count").textContent = `${rows.length} signals · ${fmtDay(sigData.today)}`;
-  $("#signals-chips").innerHTML = [["all", "All"], ["raw", "Raw flips"], ["psa9", "PSA 9 lag"]]
-    .map(([k, n]) => `<button data-k="${k}" class="${k === sigState.k ? "on" : ""}">${n}</button>`).join("");
-  $("#signals-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { sigState.k = b.dataset.k; renderSignals(); });
-  const line = (n, g) => `${n} ${usd(g.then)} → <b>${usd(g.now)}</b> <span class="${cls(g.move)}">${pct(g.move)}</span>`;
-  $("#signals-list").innerHTML = rows.map((r) => { const lag = r.signal === "raw" ? r.raw : r.psa9;
-    return `<li data-id="${esc(r.id)}"><img loading="lazy" src="${esc(thumb(r.img))}" alt="">
-      <div><div class="t">${esc(r.name)}</div><div class="s">${esc(r.set)} · ${r.signal === "raw" ? "Raw flip" : "PSA 9 lag"}${r.mine ? " · Watch" : ""}</div>
-        <div class="s">${line("PSA 10", r.psa10)} · ${r.psa10.n30} sold in 30d${r.psa10.n30 < 5 ? " (thin)" : ""}</div><div class="s">${line(r.signal === "raw" ? "Raw" : "PSA 9", lag)} · ${lag.n90} sold in 90d</div>
-        ${r.gem != null ? `<div class="s">Gem rate ${(r.gem * 100).toFixed(1)}% · ${r.pop10.toLocaleString()} PSA 10s</div>` : ""}</div>
-      <div class="p"><b>${pct(r.score)}</b><small>gap</small></div></li>`; }).join("") || `<li class="empty">No signals today.</li>`;
-  $("#signals-list").querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
+  $("#signals-mode").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.m === sigState.mode);
+    b.onclick = () => { sigState.mode = b.dataset.m; sigState.k = "all"; sigState.open = null; renderSignals(); }; });
+  $("#signals-help").textContent = HELP[sigState.mode];
+  const list = $("#signals-list"), chipsEl = $("#signals-chips");
+  let html = "", chipsList = [], n = 0, when = "";
+  if (sigState.mode === "price" || sigState.mode === "record") {
+    const d = await loadJson("signals.json");
+    if (!d) { list.innerHTML = `<li class="empty">Couldn't load signals.</li>`; return; }
+    when = d.today;
+    if (sigState.mode === "price") {
+      chipsList = [["all", "All"], ["raw", "Raw flips"], ["psa9", "PSA 9 lag"]];
+      const rows = d.signals.filter((r) => sigState.k === "all" || r.signal === sigState.k); n = rows.length;
+      html = rows.map((r) => { const lag = r[r.signal], key = r.id + "|" + r.signal, open = sigState.open === key;
+        return `<li data-key="${esc(key)}"><img loading="lazy" src="${esc(thumb(r.img))}" alt="">
+          <div><div class="t">${badge(...SIG_TYPES[r.signal])}${esc(r.name)}</div><div class="s">${esc(r.set)}${r.mine ? " · Watch" : ""}</div>
+            <div class="s">PSA 10 <span class="${cls(r.psa10.move)}">${pct(r.psa10.move)}</span> · ${r.signal === "raw" ? "raw" : "PSA 9"} ${usd(lag.now)} <span class="${cls(lag.move)}">${pct(lag.move)}</span></div></div>
+          <div class="p"><b>${r.signal === "raw" ? usd(r.raw.now) : usd(r.psa9.now)}</b><small>${r.signal === "raw" ? "raw now" : "PSA 9 now"}</small></div>${open ? priceDetail(r) : ""}</li>`; }).join("") || `<li class="empty">No price signals today. They need 4+ clean PSA 10 sales in 30 days, so thin cards stay off.</li>`;
+    } else {
+      const R = d.record || { signals: [] }, rows = R.signals; n = rows.length;
+      const sum = [30, 90, 180].map((x) => { const s = R["d" + x] || {}; return `${x} days: ${s.n ? `${s.hits}/${s.n} hit, median ${pct(s.median)}` : "none yet"}`; }).join(" · ");
+      html = `<li class="day">${esc(sum)}</li>` + rows.map((e) => { const mv = e.lag_now && e.lag_at ? e.lag_now / e.lag_at - 1 : null;
+        const done = [30, 90, 180].filter((x) => e["d" + x] !== undefined && e["d" + x] !== "");
+        const st = done.length ? (+e["d" + done.at(-1)] >= R.hit ? ["hit", "Hit"] : ["miss", "Miss"]) : ["wait", "Open"];
+        return `<li data-id="${esc(e.id)}"><div></div><div><div class="t">${badge(...st)}${badge(...SIG_TYPES[e.signal])}${esc(e.name)}</div>
+          <div class="s">Fired ${fmtDay(e.fired)} at ${usd(+e.lag_at)} · now ${usd(+e.lag_now)}${done.map((x) => ` · ${x}d ${pct(+e["d" + x])}`).join("")}</div></div>
+          <div class="p"><b class="${cls(mv)}">${pct(mv)}</b><small>since fired</small></div></li>`; }).join("");
+    }
+  } else {
+    const d = await loadJson("deep_scan.json");
+    if (!d) { list.innerHTML = `<li class="empty">Couldn't load the grade gaps.</li>`; return; }
+    when = d.today;
+    chipsList = [["all", "All"], ["raw", "Raw gap"], ["psa8", "PSA 8 gap"], ["psa9", "PSA 9 gap"]];
+    const rows = d.cards.map((c) => ({ c, kinds: Object.keys(GAP).filter((k) => GAP[k](c)) })).filter((x) => x.kinds.length && (sigState.k === "all" || x.kinds.includes(sigState.k)))
+      .sort((a, b) => (b.c.real.psa9.now || 0) - (a.c.real.psa9.now || 0)); n = rows.length;
+    html = rows.map(({ c, kinds }) => { const open = sigState.open === c.path;
+      return `<li data-key="${esc(c.path)}"><img loading="lazy" src="${esc(thumb(c.img))}" alt="">
+        <div><div class="t">${kinds.map((k) => badge(k, { raw: "Raw gap", psa8: "PSA 8 gap", psa9: "PSA 9 gap" }[k])).join("")}${esc(c.title)}</div>
+          <div class="s">${esc(c.set.replace(/^pokemon_/, "").replace(/_/g, " "))}${c.gem != null ? ` · gem ${(c.gem * 100).toFixed(1)}%` : ""}</div>
+          <div class="s">Raw ${usd(c.real.raw.now)} · PSA 8 ${usd(c.real.psa8.now)} · PSA 9 ${usd(c.real.psa9.now)} · PSA 10 ${usd(c.real.psa10.now)}</div></div>
+        <div class="p"><b>${usd(c.real.raw.now)}</b><small>raw</small></div>${open ? gapDetail(c) : ""}</li>`; }).join("") || `<li class="empty">No grade gaps match.</li>`;
+  }
+  $("#signals-count").textContent = `${n} ${sigState.mode === "record" ? "logged" : "signals"}${when ? " · " + fmtDay(when) : ""}`;
+  chipsEl.innerHTML = chipsList.map(([k, nm]) => `<button data-k="${k}" class="${k === sigState.k ? "on" : ""}">${nm}</button>`).join("");
+  chipsEl.querySelectorAll("button").forEach((b) => b.onclick = () => { sigState.k = b.dataset.k; renderSignals(); });
+  list.innerHTML = html;
+  list.querySelectorAll("li[data-key]").forEach((li) => li.onclick = (e) => {
+    const o = e.target.closest("[data-open]"); if (o) { e.preventDefault(); openCard(o.dataset.open); return; }
+    if (e.target.closest(".sig-detail")) return;
+    sigState.open = sigState.open === li.dataset.key ? null : li.dataset.key; renderSignals(); });
+  list.querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
+}
+async function renderActivity() {
+  const d = await loadJson("tcg_activity.json");
+  if (!d) { $("#activity-list").innerHTML = `<li class="empty">Couldn't load TCGplayer activity.</li>`; return; }
+  $("#activity-count").textContent = `${d.cards.length} flagged · ${d.checked} checked on TCGplayer · ${fmtDay(d.today)}`;
+  const label = { buyout: "Buyout", run: "Run", volume: "Volume spike" };
+  $("#activity-list").innerHTML = d.cards.map((c) => `<li><img loading="lazy" src="${esc(c.img)}" alt="">
+    <div><div class="t">${c.kinds.map((k) => badge(k, label[k])).join("")}${esc(c.name)}</div><div class="s">${esc(c.set)}${c.sub ? " · " + esc(c.sub) : ""}</div>
+      <div class="s">Market ${usd(c.market)}${c.market_then ? ` (${pct(c.mkt_move)} since ${fmtDay(c.since)})` : ""} · lowest listing ${usd(c.low)}${c.low_then ? ` (${pct(c.low_move)})` : ""}
+      ${c.volume ? ` · sold ${c.volume.recent.join(" + ")} in the last 6 days vs ${c.volume.base} usual per 3 days` : ""}${c.supply ? ` · ${c.supply.listings} listings` : ""}</div></div>
+    <div class="p"><b>${usd(c.market)}</b><small><a href="${esc(c.url)}" target="_blank" rel="noopener">TCGplayer</a></small></div></li>`).join("")
+    || `<li class="empty">No unusual TCGplayer activity today. ${d.history_days < d.lookback ? `Buyout and run flags need ${d.lookback} days of daily prices; they start once ${d.lookback - d.history_days} more days are logged.` : ""} Volume spikes were checked on ${d.checked} cards.</li>`;
 }
 
 // ---------- routing ----------
 function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "cycle") route(); }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "signals"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
+  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "signals", "activity"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
   state.view = view;
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view || (view === "card" && b.dataset.view === "sales")));
@@ -537,6 +620,7 @@ function route() {
   if (view === "cards") renderCards();
   if (view === "ecard" || view === "jecard" || view === "watch") renderEcard(view);
   if (view === "signals") renderSignals();
+  if (view === "activity") renderActivity();
   if (view === "card") renderCard(h.slice(5));
   window.scrollTo(0, 0);
 }
