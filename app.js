@@ -307,12 +307,14 @@ const HOLO_TABS = {
   ecard: { tag: "eholo", seg: "ecard",
     sets: [["all", "All"], ["Expedition", "Expedition"], ["Aquapolis", "Aquapolis"], ["Skyridge", "Skyridge"], ["crystal", "Crystals"]],
     crystal: (c) => /#1[45]\d$/.test(c.name) && c.set !== "Expedition" },
-  jecard: { tag: "jholo", also: "mine", seg: "jp", live: "live_jp.json",  // plus the user's own picks (tag mine)  // every Japanese e-Card holo plus the 12 Pokemon VS holos
+  jecard: { tag: "jholo", seg: "jp", live: "live_jp.json",  // every Japanese e-Card holo plus the 12 Pokemon VS holos
     sets: [["all", "All"], ["JP VS", "VS"], ["JP Base Expansion Pack", "Base Exp."], ["JP Town on No Map", "Town on No Map"], ["JP Wind from the Sea", "Wind from the Sea"],
            ["JP Split Earth", "Split Earth"], ["JP Mysterious Mountains", "Mysterious Mtns"], ["JP e-Card Promo", "e-Promos"],
-           ["JP Munch", "Munch"], ["first", "1st Edition"], ["crystal", "Crystals"], ["mine", "My picks"]],
+           ["JP Munch", "Munch"], ["first", "1st Edition"], ["crystal", "Crystals"]],
     crystal: (c) => /#(8[89]|9[01])$/.test(c.name) && c.set !== "JP Base Expansion Pack" && c.set !== "JP Town on No Map" },
 };
+HOLO_TABS.watch = { tag: "mine", noun: "cards",  // the user's own picks (data/site_custom.csv), any era
+  sets: [["all", "All"]] };
 HOLO_TABS.sealed = { seg: "sealed", noun: "boxes",  // the expensive sealed boxes, factory sealed
   sets: [["all", "All"], ["tagteam", "Tag Team era"], ["box", "Booster boxes"], ["etb", "Elite Trainer Boxes"]],
   match: (c, k) => k === "tagteam" ? c.tags.includes("tagteam") : k === "etb" ? /Elite Trainer/.test(c.name) : k === "box" ? /Booster Box/.test(c.name) : true };
@@ -604,14 +606,14 @@ function renderCard(id, range = "all") {
 function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "cycle") route(); }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "sealed"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
+  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "sealed"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
   state.view = view;
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view || (view === "card" && b.dataset.view === "sales")));
   if (view === "cycle") renderCycle();
   if (view === "sales") renderSales();
   if (view === "cards") renderCards();
-  if (view === "ecard" || view === "jecard" || view === "sealed") renderEcard(view);
+  if (view === "ecard" || view === "jecard" || view === "watch" || view === "sealed") renderEcard(view);
   if (view === "sealed") renderSupply();
   if (view === "card") renderCard(h.slice(5));
   window.scrollTo(0, 0);

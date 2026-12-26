@@ -145,6 +145,20 @@
     </div>
   </section>
 
+  <section id="view-watch" class="view" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Watch list</h2><span class="hint" id="watch-count"></span></div>
+      <p class="hint">Your own picks outside the e-Card tabs, PSA 10: Vaporeon V, Special Delivery Pikachu and Charizard, Shining Legends Mewtwo GX, Gengar &amp; Mimikyu GX alt art, Eevee &amp; Snorlax GX promo, Celebrations Mimikyu.</p>
+      <div class="stats" id="watch-stats"></div>
+    </div>
+    <div class="filters">
+      <div class="chips" id="watch-chips"></div>
+      <div class="seg-toggle" id="watch-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All cards</button></div>
+    </div>
+    <ul class="feed" id="watch-feed"></ul>
+    <div class="holo-grid" id="watch-grid" hidden></div>
+  </section>
+
   <section id="view-sealed" class="view" hidden>
     <div class="buy-timer"></div>
     <div class="panel" id="supply-panel" hidden>
@@ -177,11 +191,12 @@
   <button data-view="sales"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sales</button>
   <button data-view="jecard" class="main"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><circle cx="12" cy="10" r="3"/></svg>JP e-Card</button>
   <button data-view="ecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><path d="M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg>e-Card</button>
+  <button data-view="watch"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch</button>
   <button data-view="sealed"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Sealed</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=312d7157"></script>
+<script src="app.js?v=ad03ff9e"></script>
 <script src="timer.js"></script>
 </body>
 </html>
