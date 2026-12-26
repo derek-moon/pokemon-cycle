@@ -1,6 +1,6 @@
 "use strict";
 const SEG_ORDER = ["vintage", "ecard", "jp", "ex", "dp", "hgss", "xysm", "swsh", "sv", "mega", "sealed", "mtg"];
-const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", dp: "DP / Platinum", hgss: "HGSS", xysm: "XY / Sun & Moon", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card", sealed: "Sealed", mtg: "Magic" };
+const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", dp: "DP / Platinum", hgss: "HGSS", xysm: "XY / Sun & Moon", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card", sealed: "Sealed", mtg: "Magic", watch: "Watch list" };
 const TAGS = { mtg: "Magic comic cards", watch: "Crash buy list", prime: "Primes", rainbow: "Rainbow crystal", basket: "Check-in basket", mine: "My list" };
 // cycle phases shaded on charts (PriceCharting history starts Dec 2020, near the last top)
 const BANDS = [{ from: "2020-03", to: "2021-03", fill: "--bull", label: "COVID boom" },
@@ -449,7 +449,7 @@ function renderCard(id, range = "all") {
   const cy = c.cycle || {}; const cp = cardProj(c);
   v.innerHTML = `<button class="back" id="back">‹ Back</button>
     <div class="card-head"><img src="${esc(c.img)}" alt="">
-      <div><h1>${esc(c.name)}</h1><div class="s">${esc(c.set)} · ${SEG_SHORT[c.segment]} · ${c.segment === "sealed" ? "factory sealed" : "PSA 10"}</div>
+      <div><h1>${esc(c.name)}</h1><div class="s">${esc(c.set)} · ${SEG_SHORT[c.segment]} · ${c.segment === "sealed" ? "factory sealed" : c.grade === "psa9" ? "PSA 9" : c.grade === "psa8" ? "PSA 8" : "PSA 10"}</div>
         <div class="stats">
           <div><small>Now (median of recent sales)</small><b>${usd(c.now)}</b></div>
           <div><small>Last sale</small><b>${c.sales[0] ? usd(c.sales[0][1]) : "—"}</b> <small>${c.last_sale ? fmtDay(c.last_sale) : ""}</small></div>
