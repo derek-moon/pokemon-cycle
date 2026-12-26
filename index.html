@@ -172,7 +172,8 @@
   <section id="view-activity" class="view" hidden>
     <div class="panel">
       <div class="panel-head"><h2>TCGplayer activity</h2><span class="hint" id="activity-count"></span></div>
-      <p class="hint">Raw singles at $40+ on TCGplayer. <b>Buyout</b>: the cheapest listing jumped 35%+ in a week while the market price barely moved, so the cheap copies were bought. <b>Run</b>: market price up 30%+ in a week. <b>Volume spike</b>: units sold in the last 6 days at 3× the card's usual pace. Prices come from TCGCSV's daily copy of TCGplayer; volume and listings are checked on TCGplayer for the flagged cards plus 40 cards a day in the $75–$1,500 range.</p>
+      <div class="seg-toggle" id="activity-mode"><button data-m="tcg" class="on">Buyouts &amp; volume</button><button data-m="arb">TCG vs eBay</button></div>
+      <p class="hint" id="activity-help">Raw singles at $40+ on TCGplayer. <b>Buyout</b>: the cheapest listing jumped 35%+ in a week while the market price barely moved, so the cheap copies were bought. <b>Run</b>: market price up 30%+ in a week. <b>Volume spike</b>: units sold in the last 6 days at 3× the card's usual pace. Prices come from TCGCSV's daily copy of TCGplayer; volume and listings are checked on TCGplayer for the flagged cards plus 40 cards a day in the $75–$1,500 range.</p>
     </div>
     <ul class="feed sig" id="activity-list"></ul>
   </section>
@@ -191,7 +192,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=b994d4e4"></script>
+<script src="app.js?v=0c7619c5"></script>
 <script src="timer.js"></script>
 </body>
 </html>

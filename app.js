@@ -594,7 +594,37 @@ async function renderSignals() {
     sigState.open = sigState.open === li.dataset.key ? null : li.dataset.key; renderSignals(); });
   list.querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
 }
+const actState = { mode: "tcg", open: null, help: null };
+function arbDetail(c) {
+  const sale = (x) => `<li>${fmtDay(x.sold_on)} · <b>${usd(x.price)}</b> ${x.how && x.how !== "sale" ? `<span class="ex">(${esc(x.how)})</span>` : ""} <span class="ex">${esc(x.title)}</span></li>`;
+  const nm = (x) => `<li><b>${usd(x.price)}</b> + ${usd(x.ship)} shipping = ${usd(x.total)} · ${esc(x.seller)}${x.qty > 1 ? ` (${x.qty} in stock)` : ""}</li>`;
+  return `<div class="sig-detail">
+    <div><b>Cheapest Near Mint on TCGplayer</b> (${esc(c.printing)})<ul class="ex" style="margin:4px 0 0;padding-left:18px">${c.nm.map(nm).join("")}</ul></div>
+    <div><b>Latest eBay raw sales</b> (any condition; median of the newest 7 = ${usd(c.ebay)}, lowest ${usd(c.ebay_floor)})<ul class="ex" style="margin:4px 0 0;padding-left:18px">${c.sales.map(sale).join("")}</ul></div>
+    <div>Resold on eBay at ${usd(c.ebay)}: about ${usd(c.net)} after fees and shipping, so <b class="${cls(c.profit)}">${usd(c.profit)}</b> on a ${usd(c.buy)} buy. At a con you keep the full price. TCGplayer's own market price: ${usd(c.tcg_market)}.${c.lone ? " Only one copy is this cheap; the next costs " + usd(c.nm[1].total) + ". It may be mispriced, mislabeled, or gone soon." : ""}</div>
+    <div class="links"><a href="${esc(c.tcg_url)}" target="_blank" rel="noopener">TCGplayer</a><a href="${ebaySold(c.name.replace(/[\[\]#]/g, "") + " " + c.set)}" target="_blank" rel="noopener">eBay sold</a><a href="${pcUrl(c.path)}" target="_blank" rel="noopener">PriceCharting</a></div></div>`;
+}
+async function renderArb() {
+  const d = await loadJson("raw_arb.json"), list = $("#activity-list");
+  if (!d) { list.innerHTML = `<li class="empty">Couldn't load the TCG vs eBay scan.</li>`; return; }
+  $("#activity-help").textContent = `Raw cards where the cheapest Near Mint English copy on TCGplayer, shipping included, is ${Math.round(d.gap * 100)}%+ under the median of the newest 7 eBay raw sales (${d.min_sales}+ clean eBay sales in ${d.days} days; no graded, lots, sealed promos, foreign or reverse copies). eBay raw sales mix conditions, so check the photos in the sold listings. Profit assumes a resale on eBay (${(d.ebay_fee * 100).toFixed(2)}% fee + $0.40 + $${d.ship_out} shipping); at a con you keep the full price. Checked on TCGplayer: the ${d.checked} widest gaps of ${d.candidates}.`;
+  $("#activity-count").textContent = `${d.cards.length} buys · ${fmtDay(d.today)}`;
+  list.innerHTML = d.cards.map((c) => { const open = actState.open === c.path;
+    return `<li data-key="${esc(c.path)}"><img loading="lazy" src="${esc(c.img)}" alt="">
+      <div><div class="t">${badge("raw", Math.round(c.gap * 100) + "% under eBay")}${c.lone ? badge("wait", "1 cheap copy") : ""}${esc(c.name)}</div><div class="s">${esc(c.set)} · ${esc(c.printing)}</div>
+        <div class="s">TCGplayer NM ${usd(c.buy)} shipped · eBay raw ${usd(c.ebay)} (${c.ebay_n} sales in ${d.days} days) · eBay resale <span class="${cls(c.profit)}">${usd(c.profit)}</span></div></div>
+      <div class="p"><b>${usd(c.buy)}</b><small>NM shipped</small></div>${open ? arbDetail(c) : ""}</li>`; }).join("")
+    || `<li class="empty">No Near Mint copies ${Math.round(d.gap * 100)}%+ under eBay today.</li>`;
+  list.querySelectorAll("li[data-key]").forEach((li) => li.onclick = (e) => {
+    if (e.target.closest(".sig-detail")) return;
+    actState.open = actState.open === li.dataset.key ? null : li.dataset.key; renderArb(); });
+}
 async function renderActivity() {
+  $("#activity-mode").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.m === actState.mode);
+    b.onclick = () => { actState.mode = b.dataset.m; actState.open = null; renderActivity(); }; });
+  if (actState.help === null) actState.help = $("#activity-help").innerHTML;
+  if (actState.mode === "arb") return renderArb();
+  $("#activity-help").innerHTML = actState.help;
   const d = await loadJson("tcg_activity.json");
   if (!d) { $("#activity-list").innerHTML = `<li class="empty">Couldn't load TCGplayer activity.</li>`; return; }
   $("#activity-count").textContent = `${d.cards.length} flagged · ${d.checked} checked on TCGplayer · ${fmtDay(d.today)}`;
