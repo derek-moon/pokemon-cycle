@@ -25,6 +25,7 @@
 .setlist .badges { flex-wrap: nowrap; overflow: hidden; }
 .badges { display: flex; gap: 5px; margin-top: 3px; flex-wrap: wrap; }
 .badge { font: 700 10.5px/1.6 var(--mono); border-radius: 5px; padding: 0 6px; letter-spacing: .02em; white-space: nowrap; }
+.badge.cooking { background: #f59e0b26; color: #d97706; }
 .badge.score { background: #c9b6f222; color: var(--gen); }
 .badge.GENERATIONAL { background: #c9b6f2; color: #130b1f; }
 .badge.STRONG { background: #3dd68c26; color: var(--buy); }

@@ -26,7 +26,9 @@ function eraChips(el, cur, on) {
 }
 const inEra = (era) => (s) => era === "all" || s.era === era;
 const stars = (v) => `<span class="st" title="${(+v).toFixed(1)} of 10"><span>☆☆☆☆☆</span><span class="on" style="width:${Math.max(0, Math.min(10, v)) / 10 * 100}%">★★★★★</span></span>`;  // 0-10 (a star is 2), partial fill
-const badges = (s) => `<div class="badges"><span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge ${s.tier}">${s.score.toFixed(1)}/10 ${s.tier}</span><span class="badge era">${s.era} · ${kindShort(s)}</span></div>`;
+// 🍞 cooking: price sideways 12+ months in a band of 25% or less (pmt.set_supply.cooking)
+const cook = (s) => s.cooking ? `<span class="badge cooking" title="Sideways ${s.cooking.months} months: $${Math.round(s.cooking.lo)}-$${Math.round(s.cooking.hi)} (${Math.round(s.cooking.band * 100)}% band). Cooking.">🍞 ${s.cooking.months} mo</span>` : "";
+const badges = (s) => `<div class="badges">${cook(s)}<span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge ${s.tier}">${s.score.toFixed(1)}/10 ${s.tier}</span><span class="badge era">${s.era} · ${kindShort(s)}</span></div>`;
 function setRow(s, right) {
   return `<li data-id="${s.pid}"><img loading="lazy" src="${esc(s.img)}" alt=""><div><div class="t">${esc(short(s))}</div>
     <div class="s">${s.days_stock != null ? s.days_stock + " days of stock · " : ""}${s.sold4w + (s.ebay_sold4w || 0)} sold / 4 wks</div>${badges(s)}</div>${right}</li>`;
