@@ -512,6 +512,7 @@ async function renderLive(key, cfg, st, pick) {
 // One card's own projection from its bull-run high and latest 3 sales: base case = the average of this card's
 // own last-cycle drop and its era's typical card's, times today's momentum; bad case = the era's worst 10%.
 const med = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+const addDays = (d, k) => new Date(Date.parse(d) + k * 864e5).toISOString().slice(0, 10);
 const addM = (m, k) => { const [y, mo] = m.split("-").map(Number), n = y * 12 + mo - 1 + k; return `${Math.floor(n / 12)}-${String(n % 12 + 1).padStart(2, "0")}`; };
 function cardProj(c) {
   const sp = D.segments[c.segment]?.projection;
@@ -524,7 +525,10 @@ function cardProj(c) {
   Object.entries(byMonth).forEach(([m, ps]) => { const v = med(ps); if (bull(m) && v > high) [high, highM] = [v, m]; });
   c.months.forEach(([m, v]) => { if (bull(m) && v > high) [high, highM] = [v, m]; });
   if (!high) return null;
-  const start = med(clean.slice(0, 3).map((s) => s[1]));
+  // start at the latest sales: the lower of the last 3 sales' median and the last 30 days' median (3+ sales), so
+  // one older high sale can't hold the start above where the card is selling now
+  const cut30 = addDays(D.today, -30), last30 = clean.filter((s) => s[0] >= cut30).map((s) => s[1]);
+  const start = Math.min(med(clean.slice(0, 3).map((s) => s[1])), last30.length >= 3 ? med(last30) : Infinity);
   const nowM = D.today.slice(0, 7);
   // half this card's own last-cycle drop, half its era's typical card, then today's momentum
   const own = c.cycle?.drawdown;
@@ -536,7 +540,7 @@ function cardProj(c) {
   if (botM < addM(nowM, 4)) botM = addM(nowM, 4);
   const n = (+botM.slice(0, 4) * 12 + +botM.slice(5)) - (+nowM.slice(0, 4) * 12 + +nowM.slice(5));
   const path = (to) => { const out = [{ x: mts(nowM), y: start }];
-    for (let k = 1; k <= n; k++) out.push({ x: mts(addM(nowM, k)), y: start + (to - start) * (1 - Math.cos(Math.PI * k / n)) / 2 });
+    for (let k = 1; k <= n; k++) { const t = k / n; out.push({ x: mts(addM(nowM, k)), y: start + (to - start) * (highM < nowM ? 1 - (1 - t) ** 2 : (1 - Math.cos(Math.PI * t)) / 2) }); }
     for (let k = 1; k <= 12; k++) out.push({ x: mts(addM(botM, k)), y: to });
     return out; };
   return { high, highM, start, base, bad, botM, note, basePath: path(base), badPath: path(bad) };
@@ -570,7 +574,7 @@ function renderCard(id, range = "all") {
         </div></div></div>
     <div class="panel"><div class="panel-head"><h2>Price</h2>
       <div class="seg-toggle" id="range-card"><button data-r="all">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button><button data-r="3">3M</button></div></div>
-      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel). Dashed: projected path from this card's latest sales down to its base-case bottom (its bull-run high cut by the average of its own last-cycle drop and a typical card in its era, adjusted for today's momentum). Red dotted: bad case (how far the worst 10% fell).${cp?.note ? " " + cp.note : ""}</p>
+      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel). Dashed: projected path from this card's latest sales (rebuilt nightly) down to its base-case bottom (its bull-run high cut by the average of its own last-cycle drop and a typical card in its era, adjusted for today's momentum). Red dotted: bad case (how far the worst 10% fell).${cp?.note ? " " + cp.note : ""}</p>
       <div class="chart-box tall"><canvas id="chart-card"></canvas></div>
       ${c.ask ? `<p class="hint">Asks are live US eBay listings as of ${D.asks_at ? new Date(D.asks_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "the last update"}. Check the seller and photos: listings far under recent sales are often mislabeled or scams.</p>` : ""}
       <div class="links"><a href="${esc(c.ebay)}" target="_blank" rel="noopener">eBay sold</a><a href="${esc(c.url)}" target="_blank" rel="noopener">PriceCharting</a></div></div>
