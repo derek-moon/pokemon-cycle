@@ -263,14 +263,20 @@ const matches = (c, k) => k === "all" || c.segment === k || c.tags.includes(k);
 function renderSales() {
   chips($("#chips-sales"), state.salesSeg, (k) => { state.salesSeg = k; state.feedShown = 80; renderSales(); });
   const q = $("#q-sales").value.trim().toLowerCase();
-  const rows = D.feed.filter(([d, id]) => { const c = byId[id]; return c && matches(c, state.salesSeg) && (!q || (c.name + " " + c.set).toLowerCase().includes(q)); });
+  // sealed boxes only under their own chip; the same card's sales on the same day fold into one row (averaged)
+  const raw = D.feed.filter(([d, id]) => { const c = byId[id]; return c && (state.salesSeg !== "all" || c.segment !== "sealed") && matches(c, state.salesSeg) && (!q || (c.name + " " + c.set).toLowerCase().includes(q)); });
+  const groups = new Map();
+  for (const r of raw) { const k = r[0] + "|" + r[1]; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+  const avg = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+  const rows = [...groups.values()].map((g) => { const ok = g.filter((r) => !r[6]), use = ok.length ? ok : g, vs = use.map((r) => r[3]).filter((v) => v != null);
+    return [g[0][0], g[0][1], avg(use.map((r) => r[2])), vs.length ? avg(vs) : null, g[0][4], g.map((r) => r[5]).join("\n"), ok.length ? 0 : 1, g[0][7], g.length]; });
   let html = "", day = "";
-  for (const [d, id, price, vs, src, title, flag, sid] of rows.slice(0, state.feedShown)) {
+  for (const [d, id, price, vs, src, title, flag, sid, n] of rows.slice(0, state.feedShown)) {
     const c = byId[id];
     if (d !== day) { day = d; html += `<li class="day">${fmtDay(d)}${d === D.today ? " · today" : ""}</li>`; }
     html += `<li class="${flag ? "flag" : ""}" data-id="${esc(id)}" title="${esc(title)}">
       <img loading="lazy" src="${esc(thumb(c.img))}" alt="">
-      <div><div class="t">${esc(c.name)}</div><div class="s">${esc(c.set)} · ${src === "t" ? "TCGplayer" : "eBay"}${flag ? " · flagged" : ""}</div></div>
+      <div><div class="t">${esc(c.name)}${n > 1 ? ` <span class="tag">×${n}</span>` : ""}</div><div class="s">${esc(c.set)} · ${src === "t" ? "TCGplayer" : "eBay"}${n > 1 ? " · average" : ""}${flag ? " · flagged" : ""}</div></div>
       <div class="p"><b>${usd(price)}</b><small class="${cls(vs)}">${vs == null ? "" : pct(vs) + " vs usual"}</small></div></li>`;
   }
   $("#feed").innerHTML = html || `<li class="empty">No sales match.</li>`;
@@ -314,7 +320,8 @@ const HOLO_TABS = {
     crystal: (c) => /#(8[89]|9[01])$/.test(c.name) && c.set !== "JP Base Expansion Pack" && c.set !== "JP Town on No Map" },
 };
 HOLO_TABS.watch = { tag: "mine", noun: "cards",  // the user's own picks (data/site_custom.csv), any era
-  sets: [["all", "All"]] };
+  sets: [["all", "All"], ["psa10", "PSA 10"], ["psa9", "PSA 9"], ["psa8", "PSA 8"], ["Majestic Dawn", "Majestic Dawn"], ["JP Munch", "Munch"], ["other", "Other picks"]],
+  match: (c, k) => k.startsWith("psa") ? (c.grade || "psa10") === k : k === "other" ? !["Majestic Dawn", "JP Munch"].includes(c.set) : c.set === k };
 const holoNum = (c) => { const m = c.name.match(/#(H?)(\d+)$/); return m ? (m[1] ? 0 : 1000) + +m[2] : 9999; };
 const holoState = {};
 function renderEcard(key = "ecard") {
