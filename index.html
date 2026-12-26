@@ -159,28 +159,13 @@
     <div class="holo-grid" id="watch-grid" hidden></div>
   </section>
 
-  <section id="view-sealed" class="view" hidden>
-    <div class="buy-timer"></div>
-    <div class="panel" id="supply-panel" hidden>
-      <div class="panel-head"><h2>Supply &amp; demand</h2><span class="hint" id="supply-at"></span></div>
-      <div class="chips" id="supply-chips"></div>
-      <div class="sd-bar"><div class="seg-toggle" id="supply-range"><button data-d="90">3M</button><button data-d="180">6M</button><button data-d="365">12M</button><button data-d="0" class="on">All</button></div><span class="sd-sold" id="supply-sold"></span></div>
-      <p class="hint">Supply = boxes listed within 20% of market, the inventory that has to clear before prices climb.</p>
-      <div class="chart-box tall"><canvas id="supply-chart"></canvas></div>
-      <div class="sd-legend" id="supply-legend"></div>
-    </div>
+  <section id="view-signals" class="view" hidden>
     <div class="panel">
-      <div class="panel-head"><h2>Sealed</h2><span class="hint" id="sealed-count"></span></div>
-      <p class="hint">Factory-sealed boxes you follow: Tag Team era (Team Up, Unbroken Bonds, Unified Minds, Cosmic Eclipse, Hidden Fates ETB, Japanese Tag All Stars), Evolving Skies, Chilling Reign, Furious Fists, Shining Legends ETB, Hidden Legends, Legendary Treasures, Legendary Collection. Line = typical box's price; dotted = projected bottom. eBay prices are only from sellers with 500+ feedback at 99%+, and never far under recent sales: sealed boxes get resealed, so check photos and seller.</p>
-      <div class="stats" id="sealed-stats"></div>
-      <div class="chart-box"><canvas id="sealed-chart"></canvas></div>
+      <div class="panel-head"><h2>Buy signals</h2><span class="hint" id="signals-count"></span></div>
+      <p class="hint">Cards whose PSA 10 is up 25%+ over 3 months while the raw or PSA 9 has moved less than half as much. On Gengar Prime the PSA 9 caught up 1–3 months after each PSA 10 jump, and raw drifted up slower. "Then" = PriceCharting's guide value 3 months ago; "now" = median of real sales in the last 30 days. Raw flips only list cards over $20 with 8+ raw sales in 90 days. Gap = PSA 10 move minus the lagging grade's move. A signal, not a promise: check the sales yourself.</p>
     </div>
-    <div class="filters">
-      <div class="chips" id="sealed-chips"></div>
-      <div class="seg-toggle" id="sealed-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All boxes</button></div>
-    </div>
-    <ul class="feed" id="sealed-feed"></ul>
-    <div class="holo-grid" id="sealed-grid" hidden></div>
+    <div class="filters"><div class="chips" id="signals-chips"></div></div>
+    <ul class="feed" id="signals-list"></ul>
   </section>
 
   <section id="view-card" class="view" hidden></section>
@@ -191,12 +176,12 @@
   <button data-view="sales"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sales</button>
   <button data-view="jecard" class="main"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><circle cx="12" cy="10" r="3"/></svg>JP e-Card</button>
   <button data-view="ecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><path d="M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg>e-Card</button>
+  <button data-view="signals"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Signals</button>
   <button data-view="watch"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch</button>
-  <button data-view="sealed"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Sealed</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=2c43b8b7"></script>
+<script src="app.js?v=24167822"></script>
 <script src="timer.js"></script>
 </body>
 </html>
