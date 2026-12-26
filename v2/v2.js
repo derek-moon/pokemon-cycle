@@ -12,9 +12,9 @@ const fmtDay = (d) => new Date(dts(d)).toLocaleDateString("en-US", { month: "sho
 const mdY = (d) => `${+d.slice(5, 7)}/${+d.slice(8)}/${d.slice(2, 4)}`;
 const ERA_NAME = { all: "All", ME: "Mega", SV: "Scarlet & Violet", SWSH: "Sword & Shield", SM: "Sun & Moon" };
 const ERA_COLOR = { ME: "--mega", SV: "--sv", SWSH: "--swsh", SM: "--accent" };
-const short = (s) => s.name.replace(/ (Booster Box|Elite Trainer Box)$/, "").replace(/ Ultra-Premium Collection \[(\w+)\]$/, " UPC $1");
-const kindShort = (s) => ({ "Booster Box": "Box", "Ultra-Premium Collection": "UPC" })[s.kind] || "ETB";
-const PACKS = { "Booster Box": 36, "Elite Trainer Box": 9, "Ultra-Premium Collection": 29 };
+const short = (s) => s.name.replace(/ Pokemon Center Elite Trainer Box( Plus)?( \(Exclusive\))?/, " PC ETB$1").replace(/ (Booster Box|Elite Trainer Box)$/, "").replace(/ Ultra-Premium Collection \[(\w+)\]$/, " UPC $1");
+const kindShort = (s) => ({ "Booster Box": "Box", "Ultra-Premium Collection": "UPC", "Pokemon Center Elite Trainer Box": "PC ETB" })[s.kind] || "ETB";
+const PACKS = { "Booster Box": 36, "Elite Trainer Box": 9, "Ultra-Premium Collection": 29, "Pokemon Center Elite Trainer Box": 11 };
 let S = null, YT = null, GT = null, LAD = null, RIP = null;
 const charts = {};
 function draw(key, canvas, config) { charts[key]?.destroy(); charts[key] = new Chart(canvas, config); }
