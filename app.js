@@ -491,14 +491,16 @@ async function renderLive(key, cfg, st, pick) {
   const L = liveCache[key].d; st.live ||= "auction";
   const ids = new Set(pick.map((c) => c.id));
   const all = L.listings.filter((x) => ids.has(x.card));
+  // "Buy list PSA 10": the user's My list cards (pmt.watch_cards, hourly), whatever the tab's set picks
+  const mine = L.listings.filter((x) => x.mine).sort((a, b) => (a.share ?? 9) - (b.share ?? 9));
   const deal = (x) => x.kind === "bin" && x.share != null && x.share <= L.deal_share;
-  const rows = st.live === "auction" ? all.filter((x) => x.kind === "auction").sort((a, b) => (a.ends || "~").localeCompare(b.ends || "~"))
+  const rows = st.live === "mine" ? mine : st.live === "auction" ? all.filter((x) => x.kind === "auction").sort((a, b) => (a.ends || "~").localeCompare(b.ends || "~"))
     : all.filter((x) => x.kind === "bin" && (st.live === "bin" || deal(x))).sort((a, b) => (a.share ?? 9) - (b.share ?? 9));
   const mins = Math.round((Date.now() - new Date(L.at)) / 60e3);
   $k("live-head").innerHTML = `US eBay, checked ${mins < 1 ? "just now" : mins < 90 ? mins + " min ago" : Math.round(mins / 60) + " h ago"} · ` +
     `${all.filter((x) => x.kind === "auction").length} auctions · ${all.filter((x) => x.kind === "bin").length} Buy It Now · ` +
     `<b>${all.filter(deal).length} under ${Math.round(L.deal_share * 100)}% of market</b>. Prices and bid counts as of ${new Date(L.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} (refreshed every 3 hours). Market = median of the card's recent PSA 10 sales. Check the photos before buying.`;
-  $k("live-chips").innerHTML = LIVE_FILTERS.map(([k, n]) => `<button data-k="${k}" class="${k === st.live ? "on" : ""}">${n}</button>`).join("");
+  $k("live-chips").innerHTML = [...LIVE_FILTERS, ...(mine.length || key === "jecard" ? [["mine", "Buy list PSA 10"]] : [])].map(([k, n]) => `<button data-k="${k}" class="${k === st.live ? "on" : ""}">${n}</button>`).join("");
   $k("live-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { st.live = b.dataset.k; renderLive(key, cfg, st, pick); });
   const left = (iso) => { if (!iso) return "auction"; const m = (new Date(iso) - Date.now()) / 60e3; return m < 0 ? "ended" : m < 60 ? Math.round(m) + "m left" : m < 2880 ? Math.round(m / 60) + "h left" : Math.round(m / 1440) + "d left"; };
   $k("live-list").innerHTML = rows.map((x) => {
