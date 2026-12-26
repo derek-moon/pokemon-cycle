@@ -22,7 +22,7 @@
 .setlist .p { text-align: right; font-variant-numeric: tabular-nums; }
 .setlist .p b { display: block; font-size: 15px; }
 .setlist .p small { font-size: 12px; white-space: nowrap; }
-.setlist .badges { flex-wrap: nowrap; overflow: hidden; }
+.setlist .badges { flex-wrap: wrap; row-gap: 4px; }  /* stacked, not cut off (the user, 2026-12-26) */
 .badges { display: flex; gap: 5px; margin-top: 3px; flex-wrap: wrap; }
 .badge { font: 700 10.5px/1.6 var(--mono); border-radius: 5px; padding: 0 6px; letter-spacing: .02em; white-space: nowrap; }
 .badge.cooking { background: #f59e0b26; color: #d97706; }

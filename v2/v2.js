@@ -28,7 +28,7 @@ const inEra = (era) => (s) => era === "all" || s.era === era;
 const stars = (v) => `<span class="st" title="${(+v).toFixed(1)} of 10"><span>☆☆☆☆☆</span><span class="on" style="width:${Math.max(0, Math.min(10, v)) / 10 * 100}%">★★★★★</span></span>`;  // 0-10 (a star is 2), partial fill
 // 🍞 cooking: price sideways 12+ months in a band of 25% or less (pmt.set_supply.cooking)
 const cook = (s) => s.cooking ? `<span class="badge cooking" title="Sideways ${s.cooking.months} months: $${Math.round(s.cooking.lo)}-$${Math.round(s.cooking.hi)} (${Math.round(s.cooking.band * 100)}% band). Cooking.">🍞 ${s.cooking.months} mo</span>` : "";
-const squeeze = (s) => s.squeeze ? `<span class="badge squeeze" title="Since ${s.squeeze.since}: TCGplayer market $${Math.round(s.squeeze.market_from)} → $${Math.round(s.squeeze.market_to)}, listings ${s.squeeze.listings_from} → ${s.squeeze.listings_to}">🔥 squeeze ${Math.round(s.squeeze.market_chg * 100)}% / ${Math.round(s.squeeze.listings_chg * 100)}% listings</span>` : "";
+const squeeze = (s) => s.squeeze ? `<span class="badge squeeze" title="Since ${s.squeeze.since}: TCGplayer market $${Math.round(s.squeeze.market_from)} → $${Math.round(s.squeeze.market_to)}, listings ${s.squeeze.listings_from} → ${s.squeeze.listings_to}">🔥 squeeze</span>` : "";
 const badges = (s) => `<div class="badges">${squeeze(s)}${cook(s)}<span class="badge ${s.signal_tier}">${s.signal_tier} ${s.signal}</span><span class="badge ${s.tier}">${s.score.toFixed(1)}/10 ${s.tier}</span><span class="badge era">${s.era} · ${kindShort(s)}</span></div>`;
 function setRow(s, right) {
   return `<li data-id="${s.pid}"><img loading="lazy" src="${esc(s.img)}" alt=""><div><div class="t">${esc(short(s))}</div>
