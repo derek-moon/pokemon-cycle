@@ -1,6 +1,6 @@
 // No-buy countdown shown at the top of the sealed views (V1 Sealed tab, Sealed Lab).
 (() => {
-  const START = new Date("2026-12-11T00:00:00-06:00"), END = new Date("2026-12-25T00:00:00-06:00")  // the user ended the pause early, 2026-12-25;
+  const START = new Date("2026-12-11T00:00:00-06:00"), END = new Date("2026-12-25T00:00:00-06:00");  // the user ended the pause early, 2026-12-25
   const draw = () => {
     const now = new Date(), left = END - now, total = END - START;
     const d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.floor(left % 36e5 / 6e4);
