@@ -1,0 +1,21 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#000}iframe{border:0;display:block}</style></head><body>
+<script>
+const q=new URLSearchParams(location.search);
+const f=document.createElement('iframe');
+f.width=390; f.height=q.get('h')||844;
+f.src=q.get('p')||'/';
+document.body.appendChild(f);
+f.onload=()=>{
+  const steps=(q.get('c')||'').split('||').filter(Boolean);
+  let t=1500;
+  steps.forEach(s=>{setTimeout(()=>{
+    const d=f.contentDocument;
+    if(s.startsWith('scroll:')){f.contentWindow.scrollTo(0,+s.slice(7));return;}
+    if(s.startsWith('hash:')){f.contentWindow.location.hash=s.slice(5);return;}
+    let m=s.match(/^(.*)#(\d+)$/); let el;
+    if(m && !s.startsWith('#')){el=d.querySelectorAll(m[1])[+m[2]];} else el=d.querySelector(s);
+    if(!el){const all=d.querySelectorAll(s.replace(/#\d+$/,''));el=all[0];}
+    if(el) el.click(); else document.title='MISSING '+s;
+  },t); t+=1200;});
+};
+</script></body></html>
