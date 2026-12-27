@@ -1,9 +1,9 @@
 {
- "at": "2026-12-27T11:39",
- "targets": 71,
- "scanned": 71,
- "calls": 71,
- "seconds": 239,
+ "at": "2026-12-27T12:06",
+ "targets": 72,
+ "scanned": 72,
+ "calls": 72,
+ "seconds": 238,
  "stopped": "",
  "products": [
   {
@@ -482,7 +482,7 @@
    "contents": null,
    "name": "Fusion Strike Elite Trainer Box",
    "url": "https://www.tcgplayer.com/product/247671?Language=English&Condition=Unopened",
-   "listings": 18,
+   "listings": 17,
    "listing": {
     "price": 374.99,
     "ship": 19.99,
@@ -524,7 +524,10 @@
     "key": "547703:411657273.0:3023.99"
    },
    "deal": true,
-   "notes": []
+   "notes": [
+    "under every TCG sale in 90d (low $3,495)",
+    "thin: 3 TCG sales in 90d"
+   ]
   },
   {
    "set": "Brilliant Stars",
@@ -863,7 +866,8 @@
    },
    "deal": true,
    "notes": [
-    "custom listing: read the seller's photos and text"
+    "custom listing: read the seller's photos and text",
+    "under every TCG sale in 30d (low $466.01)"
    ]
   },
   {
@@ -940,6 +944,32 @@
     "qty": 1,
     "custom": false,
     "key": "285777:250387186.0:1642.00"
+   },
+   "deal": false,
+   "notes": []
+  },
+  {
+   "set": "Silver Tempest",
+   "kind": "Booster Bundle",
+   "pid": 283396,
+   "market": 122.45,
+   "contents": null,
+   "name": "Silver Tempest Booster Bundle",
+   "url": "https://www.tcgplayer.com/product/283396?Language=English&Condition=Unopened",
+   "listings": 9,
+   "listing": {
+    "price": 121.98,
+    "ship": 0.0,
+    "total": 121.98,
+    "ref": 117.43,
+    "basis": "30d TCG sales, 40 sold",
+    "off": 0.03874648726901131,
+    "seller": "Wyatt's Collectibles",
+    "rating": 100.0,
+    "sales": 10000,
+    "qty": 22,
+    "custom": false,
+    "key": "283396:966857288.0:121.98"
    },
    "deal": false,
    "notes": []
@@ -1039,7 +1069,7 @@
     "basis": "90d TCG sales, 3 sold",
     "off": -0.010351862940904288,
     "seller": "LimitBreakCardsBoca",
-    "rating": 99.6,
+    "rating": 99.8,
     "sales": 876,
     "qty": 1,
     "custom": false,
@@ -1552,18 +1582,18 @@
    "url": "https://www.tcgplayer.com/product/228821?Language=English&Condition=Unopened",
    "listings": 25,
    "listing": {
-    "price": 169.95,
-    "ship": 2.0,
-    "total": 171.95,
+    "price": 162.0,
+    "ship": 0.0,
+    "total": 162.0,
     "ref": 131.8,
     "basis": "30d eBay sold, 81 sales",
-    "off": 0.3046282245827008,
-    "seller": "Poke Emporium OCS",
-    "rating": 99.2,
-    "sales": 123,
+    "off": 0.22913505311077387,
+    "seller": "Blade Style Cards",
+    "rating": 100.0,
+    "sales": 367,
     "qty": 1,
     "custom": false,
-    "key": "228821:776241127.0:171.95"
+    "key": "228821:775778274.0:162.00"
    },
    "deal": false,
    "notes": []
@@ -1578,18 +1608,18 @@
    "url": "https://www.tcgplayer.com/product/266962?Language=English&Condition=Unopened",
    "listings": 2,
    "listing": {
-    "price": 1999.0,
+    "price": 2100.0,
     "ship": 0.0,
-    "total": 1999.0,
+    "total": 2100.0,
     "ref": 1499.48,
     "basis": "TCG market",
-    "off": 0.3331288179902365,
+    "off": 0.4004855016405686,
     "seller": "Blade Style Cards",
     "rating": 100.0,
     "sales": 367,
     "qty": 1,
     "custom": false,
-    "key": "266962:953298311.0:1999.00"
+    "key": "266962:953298311.0:2100.00"
    },
    "deal": false,
    "notes": []
