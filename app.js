@@ -12,22 +12,59 @@ const segColor = (k) => css("--" + k);
 const $ = (s) => document.querySelector(s);
 // PriceCharting serves each image at 60, 240 and 1600 px; lists and grids use 240 (about 13 KB instead of 100 KB)
 const thumb = (u) => (u || "").replace(/\/1600\.(jpg|png)$/, "/240.$1");
-const usd = (v) => v == null ? "—" : "$" + (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(2));
-const pct = (v, d = 0) => v == null ? "—" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
-const cls = (v) => v == null ? "" : v >= 0 ? "up" : "down";
+const usd = (v) => v == null || isNaN(v) ? "—" : "$" + (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(2));
+// zero (after rounding) is neutral: "0%", never "+0%" / "-0%"; negatives use a real minus sign
+const pct = (v, d = 0) => { if (v == null || isNaN(v)) return "—"; const s = (v * 100).toFixed(d); return +s === 0 ? (0).toFixed(d) + "%" : (v > 0 ? "+" : "−") + s.replace("-", "") + "%"; };
+const cls = (v, d = 0) => v == null || isNaN(v) ? "" : +(v * 100).toFixed(d) === 0 ? "zero" : v > 0 ? "up" : "down";
 const mts = (m) => { const [y, mo] = m.split("-").map(Number); return Date.UTC(y, mo - 1, 15); };
-const dts = (d) => Date.parse(d + "T12:00:00Z");
+// "2026-12-27" is a day (read at noon UTC); a full timestamp ("2026-12-29T21:52:48Z") is read as is
+const dts = (d) => Date.parse(String(d).length > 10 ? d : d + "T12:00:00Z");
 const monthsBetween = (a, b) => { const [y1, m1] = a.split("-").map(Number), [y2, m2] = b.split("-").map(Number); return (y2 - y1) * 12 + m2 - m1; };
-const fmtMonth = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" });
+const fmtMonth = (t) => { const d = new Date(t); return d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }) + " '" + String(d.getUTCFullYear()).slice(2); };
 const fmtDay = (d) => new Date(dts(d)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 let D, byId = {}, charts = {};
-const state = { view: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: false, unit: store.get("unit2", "usd"), proj: store.get("proj", true),
+const state = { view: "cycle", tab: "cycle", hidden: new Set(store.get("hiddenSegs", [])), range: "all", log: false, unit: store.get("unit2", "usd"), proj: store.get("proj", true),
                 salesSeg: "all", cardsSeg: "all", feedShown: 80, cardsShown: 80,
                 };
+
+// ---------- shared row pattern: summary (photo · title · one meta line · number + change · chevron), tap to expand ----------
+const CHEV = `<span class="chev">›</span>`;
+const PH = `<div class="thumb ph"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9h6M9 13h4"/></svg></div>`;
+function row({ key = "", img, title, tags = "", meta = "", val = "", valCls = "", sub = "", subCls = "", det = "", rc = "", hide = false }) {
+  const im = img === null ? "" : img ? `<img class="thumb" loading="lazy" src="${esc(img)}" alt="">` : PH;
+  return `<li class="row ${rc}${img === null ? " noimg" : ""}${hide ? " xtra" : ""}"${key ? ` data-key="${esc(key)}"` : ""}${hide ? " hidden" : ""}>
+    <div class="sum">${im}<div><div class="t">${title}</div>${tags ? `<div class="tags">${tags}</div>` : ""}${meta ? `<div class="m">${meta}</div>` : ""}</div>
+      <div class="r">${val ? `<b class="${valCls}">${val}</b>` : ""}${sub ? `<small class="${subCls}">${sub}</small>` : ""}</div>${det ? CHEV : "<span></span>"}</div>
+    ${det ? `<div class="det"><div class="det-in"><div class="det-box">${det}</div></div></div>` : ""}</li>`;
+}
+const ICONS = { ok: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>`,
+                none: `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`,
+                err: `<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/></svg>` };
+const empty = (line, meta = "", icon = "none") => `<li class="empty"><div class="ic">${ICONS[icon]}</div><div><b>${line}</b>${meta ? `<small>${meta}</small>` : ""}</div></li>`;
+const skel = (n = 6) => Array.from({ length: n }, () => `<li class="row skel"><div class="sum"><i class="sk thumb"></i><div><i class="sk l1"></i><i class="sk l2"></i></div><i class="sk r"></i><span></span></div></li>`).join("");
+const moreLi = (n, label = "Show all") => `<li class="more-li"><button class="more" data-more>${label} (${n}) ›</button></li>`;
+const btn = (href, label, pri) => `<a${pri ? ` class="pri"` : ""} href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
+const cardBtn = (id, label = "Full card page ›") => byId[id] ? `<a class="pri" href="#card=${encodeURIComponent(id)}" data-open="${esc(id)}">${label}</a>` : "";
+const srcName = (s) => s === "t" ? "TCGplayer" : "eBay";
+// a sale's own eBay listing (eBay keeps sold listings up about 90 days)
+const saleUrl = (sid) => sid ? "https://www.ebay.com/itm/" + sid : "";
+function miniSales(c, n = 5) {
+  return `<ul class="mini-sales">${c.sales.slice(0, n).map(([d, p, src, flag, sid]) => `<li>${sid ? `<a href="${esc(saleUrl(sid))}" target="_blank" rel="noopener">` : ""}
+    <span>${fmtDay(d)}, ${d.slice(0, 4)} · ${srcName(src)}${flag ? " · flagged" : ""}${sid ? " · listing ›" : ""}</span><b>${usd(p)}</b>${sid ? "</a>" : ""}</li>`).join("") || `<li><span>No sales recorded yet.</span></li>`}</ul>`;
+}
+// the expand for any card row: price stats, last 5 sales, links
+function cardDet(c, first = "") {
+  return `<div class="kv">${first}
+      <div><small>Now (median)</small><b>${usd(c.now)}</b></div>
+      <div><small>30d vs 60 before</small><b class="${cls(c.chg30)}">${pct(c.chg30)}</b></div>
+      ${first ? "" : `<div><small>Sales, 30 days</small><b>${c.n30}</b></div><div><small>Last sale</small><b>${c.last_sale ? fmtDay(c.last_sale) : "—"}</b></div>`}</div>
+    <div><div class="caps">Last 5 sales</div>${miniSales(c)}</div>
+    <div class="btns">${btn(c.ebay, "eBay sold")}${cardBtn(c.id)}</div>`;
+}
 
 // ---------- shared chart bits ----------
 const bearBand = {
@@ -40,16 +77,16 @@ const bearBand = {
       const x1 = Math.min(b.to ? x.getPixelForValue(mts(b.to)) : x.getPixelForValue(dts(D.today)), a.right);
       if (x1 <= x0) continue;
       c.fillStyle = css(b.fill); c.fillRect(x0, a.top, x1 - x0, a.bottom - a.top);
-      if (x1 - x0 > 60) { c.fillStyle = css("--muted"); c.fillText(b.label, x0 + 4, a.top + 12); }
+      if (x1 - x0 > 80) { c.fillStyle = css("--ink-3"); c.fillText(b.label, x0 + 4, a.top + 12); }
     }
     const t = x.getPixelForValue(dts(PEAK));
-    if (t > a.left && t < a.right) { c.strokeStyle = css("--muted"); c.setLineDash([2, 3]); c.beginPath(); c.moveTo(t, a.top); c.lineTo(t, a.bottom); c.stroke();
-      c.fillStyle = css("--muted"); c.fillText("peak", t + 3, a.bottom - 4); }
+    if (t > a.left && t < a.right) { c.strokeStyle = css("--ink-3"); c.setLineDash([2, 3]); c.beginPath(); c.moveTo(t, a.top); c.lineTo(t, a.bottom); c.stroke();
+      c.fillStyle = css("--ink-3"); c.fillText("peak", t + 3, a.bottom - 4); }
     c.restore();
   },
 };
 function baseOptions({ log = false, money = false, min } = {}) {
-  const grid = css("--line"), ink = css("--muted");
+  const grid = css("--line"), ink = css("--ink-3");
   return {
     responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "nearest", intersect: false },
     plugins: { legend: { display: false }, tooltip: { callbacks: {
@@ -58,9 +95,9 @@ function baseOptions({ log = false, money = false, min } = {}) {
       filter: (it) => !(it.dataset.proj && it.dataIndex === 0),
     } } },
     scales: {
-      x: { type: "linear", min, grid: { color: grid }, ticks: { color: ink, maxTicksLimit: 6, callback: (v) => fmtMonth(v) } },
-      y: { type: "linear", grid: { color: grid },
-           ticks: { color: ink, maxTicksLimit: 6, callback: (v) => money ? usd(v) : (+v).toFixed(v < 1 ? 2 : 1) + "×" } },
+      x: { type: "linear", min, grid: { color: grid }, border: { display: false }, ticks: { color: ink, maxTicksLimit: 5, maxRotation: 0, font: { size: 11 }, callback: (v) => fmtMonth(v) } },
+      y: { type: "linear", grid: { color: grid }, border: { display: false },
+           ticks: { color: ink, maxTicksLimit: 6, font: { size: 11 }, callback: (v) => money ? usd(v) : (+v).toFixed(v < 1 ? 2 : 1) + "×" } },
     },
   };
 }
@@ -68,6 +105,8 @@ function draw(key, canvas, config) {
   charts[key]?.destroy();
   charts[key] = new Chart(canvas, config);
 }
+const setHead = (id, html) => { const el = $("#" + id); if (el) el.innerHTML = html; };
+const kvTile = (label, v, sub, d = 0) => `<div><small>${label}</small><b class="${cls(v, d)}">${pct(v, d)}</b>${sub ? `<em>${sub}</em>` : ""}</div>`;
 
 // ---------- short term: daily Google searches and daily sales, last 2 weeks to 3 months ----------
 const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
@@ -92,20 +131,21 @@ function renderShort(segs) {
   const [g1, g0] = wk(g, (r) => r[1]);
   const pRoll = (i) => { const w = rows.slice(Math.max(0, rows.length - i - 30), rows.length - i).filter((x) => x[2] != null); const n = w.reduce((s, x) => s + x[1], 0); return n ? w.reduce((s, x) => s + x[2] * x[1], 0) / n : null; };
   const p1 = pRoll(0), p0 = pRoll(30);
-  const tile = (label, v, sub) => `<div><small>${label}</small><b class="${cls(v)}">${pct(v, 1)}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
-  $("#short-stats").innerHTML = tile("Google searches, 30d vs 30 before", g1 && g0 ? g1 / g0 - 1 : null) +
-    tile("Sale prices, last 30d", p1, p0 != null ? `30 before ${pct(p0, 1)}` : "");
+  const gs = g1 && g0 ? g1 / g0 - 1 : null;
+  $("#short-stats").innerHTML = kvTile("Searches, 30d vs 30 before", gs, "", 1) +
+    kvTile("Sale prices, last 30d", p1, p0 != null ? `30 before ${pct(p0, 1)}` : "", 1);
+  setHead("short-head", `searches <span class="${cls(gs, 1)}">${pct(gs, 1)}</span>`);
   const end = Math.max(dts(g.length ? g[g.length - 1][0] : D.today), rows.length ? dts(rows[rows.length - 1][0]) : 0);
   const min = days ? end - days * 864e5 : dts("2026-08-01");
   const dayAxis = (o) => { o.scales.x.min = min; o.scales.x.max = end; o.scales.x.ticks.callback = (v) => fmtDay(isoDay(v));
-    o.scales.x.ticks.stepSize = Math.ceil((end - min) / 864e5 / 5) * 864e5; o.scales.x.ticks.maxRotation = 0; return o; };
+    o.scales.x.ticks.stepSize = Math.ceil((end - min) / 864e5 / 4) * 864e5; o.scales.x.ticks.maxRotation = 0; return o; };
   const go = dayAxis(baseOptions()); go.scales.y.ticks.callback = (v) => v; go.plugins.tooltip.callbacks.label = (it) => `${it.dataset.label}: ${Math.round(it.parsed.y)}`;
   const inWin = (d) => dts(d) >= min - 864e5;
   draw("gday", $("#chart-gday"), { type: "line", options: go, data: { datasets: [
     { label: "7-day avg", data: g.map((r, i) => ({ x: dts(r[0]), y: gRoll[i], d: r[0] })).filter((p) => inWin(p.d)), borderColor: css("--accent"), borderWidth: 2.6, pointRadius: 0, tension: 0.3 },
-    { label: "searches", data: g.map((r) => ({ x: dts(r[0]), y: r[1], d: r[0] })).filter((p) => inWin(p.d)), borderColor: css("--muted"), borderWidth: 1, pointRadius: days && days <= 30 ? 2 : 0, tension: 0.2 }] } });
+    { label: "searches", data: g.map((r) => ({ x: dts(r[0]), y: r[1], d: r[0] })).filter((p) => inWin(p.d)), borderColor: css("--ink-3"), borderWidth: 1, pointRadius: days && days <= 30 ? 2 : 0, tension: 0.2 }] } });
   const so = dayAxis(baseOptions());
-  so.scales.y.ticks.callback = (v) => pct(v); so.scales.y.grid = { color: (c) => c.tick.value === 0 ? css("--muted") : css("--line") };
+  so.scales.y.ticks.callback = (v) => pct(v); so.scales.y.grid = { color: (c) => c.tick.value === 0 ? css("--ink-3") : css("--line") };
   so.plugins.tooltip.callbacks.label = (it) => `prices ${pct(it.parsed.y, 1)} vs previous sales`;
   const col = segColor(seg === "all" ? "accent" : seg);
   draw("sday", $("#chart-sday"), { data: { datasets: [
@@ -123,13 +163,14 @@ function renderVolume() {
   const s = V.series[seg], c = s.counts, full = c.slice(0, -1), part = c[c.length - 1], pace = Math.round(part / V.days_in_last * 7);
   const sum = (a) => a.reduce((x, y) => x + y, 0);
   const last4 = sum(full.slice(-4)), prev4 = sum(full.slice(-8, -4)), peak = Math.max(...full), peakAt = V.weeks[full.indexOf(peak)];
-  const tile = (label, v, sub) => `<div><small>${label}</small><b class="${cls(v)}">${pct(v)}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
-  $("#vol-stats").innerHTML = tile("Last 4 weeks vs 4 before", prev4 ? last4 / prev4 - 1 : null, `${last4} vs ${prev4} sales`) +
-    tile("Last full week vs peak week", peak ? full[full.length - 1] / peak - 1 : null, `${full[full.length - 1]} vs ${peak} (wk of ${fmtDay(peakAt)})`);
+  const v4 = prev4 ? last4 / prev4 - 1 : null;
+  $("#vol-stats").innerHTML = kvTile("Last 4 weeks vs 4 before", v4, `${last4} vs ${prev4} sales`) +
+    kvTile("Last full week vs peak", peak ? full[full.length - 1] / peak - 1 : null, `${full[full.length - 1]} vs ${peak} (wk of ${fmtDay(peakAt)})`);
+  setHead("vol-head", `<span class="${cls(v4)}">${pct(v4)}</span> vs 4 wks`);
   $("#vol-hint").textContent = `${s.cards} cards`;
   $("#vol-note").textContent = `PSA 10 sales per week (eBay, via PriceCharting), counting only the ${s.cards} cards with full sale history back to ${fmtDay(V.weeks[0])}, so every week compares the same cards. Faded bar = this week so far (${V.days_in_last} of 7 days; pace ≈ ${pace}). Newest days fill in over a day or two.`;
   const col = segColor(seg === "all" ? "accent" : seg);
-  const o = baseOptions(); o.scales.x = { type: "category", grid: { display: false }, ticks: { color: css("--muted"), maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: function (v) { return fmtDay(V.weeks[v]); } } };
+  const o = baseOptions(); o.scales.x = { type: "category", grid: { display: false }, border: { display: false }, ticks: { color: css("--ink-3"), font: { size: 11 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 5, callback: function (v) { return fmtDay(V.weeks[v]); } } };
   o.scales.y.ticks.callback = (v) => v; o.scales.y.beginAtZero = true;
   o.plugins.tooltip.callbacks = { title: (it) => "week of " + fmtDay(V.weeks[it[0].dataIndex]), label: (it) => `${it.parsed.y} sales` + (it.dataIndex === c.length - 1 ? ` so far (pace ${pace})` : "") };
   draw("vol", $("#chart-vol"), { type: "bar", data: { labels: V.weeks, datasets: [{ label: "sales", data: c,
@@ -148,20 +189,20 @@ function renderVsBase() {
   const pts = vals.map((v, i) => v == null ? null : i).filter((i) => i != null);
   const nowI = pts[pts.length - 1], now = vals[nowI];
   const peak = Math.max(...vals.filter((v) => v != null)), peakI = vals.indexOf(peak);
-  const tile = (label, v, sub) => `<div><small>${label}</small><b class="${cls(v)}">${pct(v)}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
-  $("#vb-stats").innerHTML = tile("Now vs summer", now / 100 - 1, `wk of ${fmtDay(V.weeks[nowI])}`) +
-    tile("Now vs peak", now / peak - 1, `peak ${pct(peak / 100 - 1)} wk of ${fmtDay(V.weeks[peakI])}`);
+  $("#vb-stats").innerHTML = kvTile("Now vs summer", now / 100 - 1, `wk of ${fmtDay(V.weeks[nowI])}`) +
+    kvTile("Now vs peak", now / peak - 1, `peak ${pct(peak / 100 - 1)} wk of ${fmtDay(V.weeks[peakI])}`);
+  setHead("vb-head", `<span class="${cls(now / 100 - 1)}">${pct(now / 100 - 1)}</span> vs summer`);
   $("#vb-hint").textContent = `${s.cards} cards`;
   $("#vb-note").textContent = `Each PSA 10 sale divided by that card's own median sale in Jun–Aug 2026, weekly median (100 = summer price). Doesn't reset after a drop, so it shows how much of the run is left. Cards with 2+ summer sales; newest week is partial.`;
-  const col = segColor(seg === "all" ? "accent" : seg), ink = css("--muted"), grid = css("--line");
+  const col = segColor(seg === "all" ? "accent" : seg), ink = css("--ink-3"), grid = css("--line");
   draw("vb", $("#chart-vb"), { type: "line", data: { labels: V.weeks, datasets: [
     { label: "vs summer", data: vals, borderColor: col, backgroundColor: col + "22", fill: true, borderWidth: 2.4, pointRadius: 2, tension: 0.3, spanGaps: true },
     { label: "summer", data: V.weeks.map(() => 100), borderColor: ink, borderDash: [4, 4], borderWidth: 1, pointRadius: 0 }] },
     options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
       plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => "week of " + fmtDay(V.weeks[it[0].dataIndex]),
         label: (it) => it.datasetIndex ? "" : `${Math.round(it.parsed.y)} (${pct(it.parsed.y / 100 - 1)} vs summer) · ${s.n[it.dataIndex]} sales` } } },
-      scales: { x: { grid: { display: false }, ticks: { color: ink, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: (v) => fmtDay(V.weeks[v]) } },
-        y: { beginAtZero: true, grid: { color: grid }, ticks: { color: ink, callback: (v) => v } } } } });
+      scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: ink, font: { size: 11 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 5, callback: (v) => fmtDay(V.weeks[v]) } },
+        y: { beginAtZero: true, grid: { color: grid }, border: { display: false }, ticks: { color: ink, font: { size: 11 }, callback: (v) => v } } } } });
 }
 
 // ---------- cycle view ----------
@@ -174,44 +215,59 @@ function normalized(seg) {
 }
 function renderCycle() {
   const segs = SEG_ORDER.filter((k) => D.segments[k] && D.segments[k].guide?.length && k !== "sealed");  // a new segment with no price history yet (dp) waits  // PSA 10s only; sealed has its own tab
-  // verdict
-  const lines = segs.filter((k) => D.segments[k].cycle.peak).map((k) => {
-    const c = D.segments[k].cycle; return { k, x: c.now / c.peak, fromAth: c.now / c.ath - 1, s: D.segments[k] };
-  });
+  // verdict: the median era's 30-day change
   const recent = segs.map((k) => D.segments[k].chg30).filter((v) => v != null);
-  const med = recent.length ? recent.sort((a, b) => a - b)[Math.floor(recent.length / 2)] : null;
-  const mood = med == null ? "Not enough sales" : med > 0.08 ? "🔥 Running hot" : med > 0.02 ? "📈 Rising" : med > -0.02 ? "➖ Flat" : med > -0.08 ? "📉 Cooling" : "🧊 Falling";
-  $("#verdict").innerHTML = `<div class="hint">Right now (real PSA 10 sales, last 30 days vs the 60 before)</div>
-    <div class="big">${mood} <span class="${cls(med)}">${pct(med, 1)}</span></div>
-    <p>${lines.map((l) => `${SEG_SHORT[l.k]} is <b>${l.x.toFixed(1)}×</b> its 2021 peak${l.fromAth < -0.02 ? `, <span class="down">${pct(l.fromAth)}</span> from its high` : ", at its high"}`).join(" · ")}.</p>`;
-  // segment tiles
+  const mid = recent.length ? [...recent].sort((a, b) => a - b)[Math.floor(recent.length / 2)] : null;
+  const mood = mid == null ? "Not enough sales" : mid > 0.08 ? "Running hot" : mid > 0.02 ? "Rising" : mid > -0.02 ? "Flat" : mid > -0.08 ? "Cooling" : "Falling";
+  const mults = segs.filter((k) => D.segments[k].cycle.peak).map((k) => D.segments[k].cycle.now / D.segments[k].cycle.peak);
+  const falling = recent.filter((v) => v < -0.005).length;
+  $("#verdict").innerHTML = `<div class="caps">Market now</div>
+    <div class="big">${mood}<span class="chg ${cls(mid, 1)}">${pct(mid, 1)}</span></div>
+    <div class="meta">The median era's real PSA 10 sales, last 30 days vs the 60 before · updated ${new Date(D.updated).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</div>
+    <div class="kv"><div><small>Eras falling</small><b>${falling} of ${recent.length}</b></div>
+      <div><small>Median vs 2021 peak</small><b>${mults.length ? med(mults).toFixed(1) + "×" : "—"}</b></div>
+      <div><small>Cards tracked</small><b>${D.cards.length.toLocaleString()}</b></div>
+      <div><small>Sales, 30 days</small><b>${D.cards.reduce((n, c) => n + (c.n30 || 0), 0).toLocaleString()}</b></div></div>`;
+  // segment cards: name, big multiple, 30d change; tap for the rest
   $("#seg-grid").innerHTML = segs.map((k) => {
     const s = D.segments[k], c = s.cycle;
     const big = c.peak ? (c.now / c.peak).toFixed(2) + "×" : pct(c.chg12m);
+    const atHigh = c.now / c.ath > 0.98;
     return `<div class="seg" style="--c:${segColor(k)}" data-seg="${k}">
-      <div class="name">${SEG_SHORT[k]}</div>
-      <div class="val">${big}</div>
-      <div class="row"><span>${c.peak ? "vs 2021 peak" : "past 12 mo"}</span><span>${s.cards} cards</span></div>
-      <div class="row"><span>30d sales</span><span class="${cls(s.chg30)}">${pct(s.chg30, 1)}</span></div>
-      <div class="row"><span>3 mo guide</span><span class="${cls(c.chg3m)}">${pct(c.chg3m)}</span></div>
-      <div class="row"><span>from high</span><span>${c.now / c.ath > 0.98 ? "at high" : pct(c.now / c.ath - 1) + " · " + monthsBetween(c.ath_month, c.now_month) + " mo"}</span></div>
+      <div class="name"><i class="era"></i><span>${SEG_SHORT[k]}</span></div>
+      <div class="val">${big}<small>${c.peak ? "vs '21" : "12 mo"}</small></div>
+      <div class="chg"><span class="${cls(s.chg30, 1)}">${pct(s.chg30, 1)}</span> <span class="zero" style="font-weight:500">30d</span></div>
+      <div class="seg-more"><div class="kv">
+        <div><small>From high</small><b class="${atHigh ? "" : cls(c.now / c.ath - 1)}">${atHigh ? "At high" : pct(c.now / c.ath - 1)}</b><em>${atHigh ? fmtMonth(mts(c.ath_month)) : monthsBetween(c.ath_month, c.now_month) + " mo since " + fmtMonth(mts(c.ath_month))}</em></div>
+        <div><small>3 mo guide</small><b class="${cls(c.chg3m)}">${pct(c.chg3m)}</b></div>
+        <div><small>Cards</small><b>${s.cards}</b></div>
+        <div><small>Typical card</small><b>${usd(s.median_now)}</b></div></div>
+        <div class="btns" style="margin-top:12px"><button data-sales="${k}">${SEG_SHORT[k]} sales ›</button></div><p class="meta" style="margin:10px 0 0">${c.peak ? `${(c.now / c.peak).toFixed(2)}× its 2021 peak` : `${pct(c.chg12m)} over 12 months (no 2021 history)`}</p></div>
     </div>`;
   }).join("");
-  document.querySelectorAll(".seg").forEach((el) => el.onclick = () => { state.salesSeg = el.dataset.seg; go("sales"); });
-  // movers
+  document.querySelectorAll(".seg").forEach((el) => el.onclick = (e) => {
+    const b = e.target.closest("[data-sales]");
+    if (b) { state.salesSeg = b.dataset.sales; go("sales"); return; }
+    if (el.classList.contains("open") && !e.target.closest(".name, .val, .chg")) return;
+    const was = el.classList.contains("open");
+    document.querySelectorAll(".seg.open").forEach((x) => x.classList.remove("open"));
+    el.classList.toggle("open", !was);
+  });
+  // movers: top 3 up and down, Show all for the rest
   const mv = D.cards.filter((c) => c.chg30 != null && c.n30 >= 3).sort((a, b) => b.chg30 - a.chg30);
-  const li = (c) => `<li data-id="${esc(c.id)}"><img loading="lazy" src="${esc(thumb(c.img))}" alt="">
-    <div><div class="t">${esc(c.name)}</div><div class="s">${esc(c.set)} · ${c.n30} sales</div></div>
-    <div class="p"><b>${usd(c.now)}</b><small class="${cls(c.chg30)}">${pct(c.chg30)}</small></div></li>`;
-  $("#movers-up").innerHTML = mv.slice(0, 6).map(li).join("") || `<li class="empty">Not enough sales.</li>`;
-  $("#movers-down").innerHTML = mv.slice(-6).reverse().map(li).join("");
-  document.querySelectorAll(".movers li[data-id]").forEach((el) => el.onclick = () => openCard(el.dataset.id));
+  const li = (c, i) => row({ key: c.id, img: thumb(c.img), title: esc(c.name), meta: `${esc(c.set)} · ${c.n30} sales`,
+    val: usd(c.now), sub: pct(c.chg30), subCls: cls(c.chg30), det: cardDet(c), hide: i >= 3 });
+  const up = mv.slice(0, 6), down = mv.length > 6 ? mv.slice(-6).reverse() : [];
+  const grp = (label, rows) => `<li class="group${label === "Down" ? " xtra-keep" : ""}"><span class="caps">${label}</span></li>` + (rows.map(li).join("") || empty("Not enough sales", "Cards need 3+ sales in 30 days."));
+  const extra = Math.max(0, up.length - 3) + Math.max(0, down.length - 3);
+  $("#movers-list").innerHTML = grp("Up", up) + grp("Down", down) + (extra ? moreLi(up.length + down.length) : "");
   // legend
-  $("#legend-cycle").innerHTML = segs.map((k) => `<button style="--c:${segColor(k)}" data-seg="${k}" class="${state.hidden.has(k) ? "off" : ""}"><i></i>${SEG_SHORT[k]}${D.segments[k].cycle.peak ? "" : " ¹"}</button>`).join("");
+  $("#legend-cycle").innerHTML = segs.map((k) => `<button style="--c:${segColor(k)}" data-seg="${k}" class="${state.hidden.has(k) ? "off" : ""}"><i class="era"></i>${SEG_SHORT[k]}${D.segments[k].cycle.peak ? "" : " ¹"}</button>`).join("");
   document.querySelectorAll("#legend-cycle button").forEach((b) => b.onclick = () => {
     const k = b.dataset.seg; state.hidden.has(k) ? state.hidden.delete(k) : state.hidden.add(k);
     store.set("hiddenSegs", [...state.hidden]); renderCycle();
   });
+  setHead("cycle-head", mults.length ? `median ${med(mults).toFixed(1)}× '21 peak` : "");
   const last = Math.max(...segs.flatMap((k) => D.segments[k].guide.map(([m]) => mts(m))));
   const min = state.range === "all" ? undefined : last - state.range * 30.4 * 864e5;
   const shown = segs.filter((k) => !state.hidden.has(k));
@@ -222,7 +278,7 @@ function renderCycle() {
               borderWidth: 2, borderDash: [5, 4], pointRadius: 0, tension: 0.3 }] : [])];
   });
   const opt = baseOptions({ log: state.log, min, money: state.unit === "usd" });
-  opt.scales.y.title = { display: true, text: state.unit === "usd" ? "typical PSA 10 in the era (median card)" : "× 2021 peak  (¹ × launch)", color: css("--muted"), font: { size: 11 } };
+  opt.scales.y.title = { display: true, text: state.unit === "usd" ? "typical PSA 10 ($)" : "× 2021 peak (¹ × launch)", color: css("--ink-3"), font: { size: 11 } };
   draw("cycle", $("#chart-cycle"), { type: "line", data: { datasets: ds }, options: opt, plugins: [bearBand] });
   renderShort(segs);
   renderVolume();
@@ -232,21 +288,23 @@ function renderCycle() {
     const to = baseOptions({ min: mts(D.trends[0][0]) }); to.scales.y.ticks.callback = (v) => v; to.plugins.tooltip.callbacks.label = (it) => `searches: ${it.parsed.y}`;
     draw("trends", $("#chart-trends"), { type: "line", data: { datasets: [{ label: "Searches", data: D.trends.map(([m, v]) => ({ x: mts(m), y: v })),
       borderColor: css("--accent"), backgroundColor: css("--accent"), borderWidth: 2, pointRadius: 0, tension: 0.25 }] }, options: to, plugins: [bearBand] });
+    setHead("trends-head", `now ${D.trends.at(-1)[1]} / 100`);
   }
   // real sales index
   const sds = segs.filter((k) => !state.hidden.has(k) && D.segments[k].sales.length > 1).map((k) => {
     const s = D.segments[k].sales; const b = s[0][1];
     return { label: SEG_SHORT[k], data: s.map(([m, v]) => ({ x: mts(m), y: v / b })), borderColor: segColor(k), backgroundColor: segColor(k), borderWidth: 2, pointRadius: 2, tension: 0.2 };
   });
-  const so = baseOptions({ log: state.log }); so.scales.y.title = { display: true, text: "× first month", color: css("--muted"), font: { size: 11 } };
+  const so = baseOptions({ log: state.log }); so.scales.y.title = { display: true, text: "× first month", color: css("--ink-3"), font: { size: 11 } };
   draw("sales", $("#chart-sales"), { type: "line", data: { datasets: sds }, options: so });
-  // table
+  setHead("sales-head", `${sds.length} eras · monthly`);
   // last cycle (2021 peak -> low -> drop), then this cycle's peak (assumed in, per the user) and how far below it each era is now
-  $("#cycle-table").innerHTML = `<tr><th>Segment</th><th>2021 peak</th><th>Low</th><th>Drop</th><th>Recent peak</th><th>From peak</th></tr>` +
-    segs.map((k) => { const c = D.segments[k].cycle, off = c.ath ? c.now / c.ath - 1 : null; return `<tr><td>${SEG_SHORT[k]}</td>
-      <td>${c.peak_month ? fmtMonth(mts(c.peak_month)) : "—"}</td><td>${c.low_month ? fmtMonth(mts(c.low_month)) : "—"}</td>
-      <td class="down">${pct(c.drawdown)}</td><td>${c.ath_month ? fmtMonth(mts(c.ath_month)) : "—"}</td>
-      <td class="${off != null && off < -0.005 ? "down" : ""}">${off == null ? "—" : off > -0.005 ? "at peak" : pct(off)}</td></tr>`; }).join("");
+  const drops = segs.map((k) => D.segments[k].cycle.drawdown).filter((v) => v != null);
+  setHead("table-head", drops.length ? `median drop <span class="${cls(med(drops))}">${pct(med(drops))}</span>` : "");
+  $("#cycle-table").innerHTML = segs.map((k) => { const c = D.segments[k].cycle, off = c.ath ? c.now / c.ath - 1 : null;
+    return row({ img: null, rc: "wrap", title: `<i class="era" style="--c:${segColor(k)}"></i> ${SEG_SHORT[k]}`,
+      meta: c.peak_month ? `2021 peak ${fmtMonth(mts(c.peak_month))} → low ${c.low_month ? fmtMonth(mts(c.low_month)) : "—"} · new peak ${c.ath_month ? fmtMonth(mts(c.ath_month)) : "—"}` : `new peak ${c.ath_month ? fmtMonth(mts(c.ath_month)) : "—"} · no 2021 history`,
+      val: c.drawdown == null ? "—" : pct(c.drawdown), valCls: cls(c.drawdown), sub: off == null ? "—" : off > -0.005 ? "at peak now" : pct(off) + " now", subCls: off != null && off < -0.005 ? "down" : "" }); }).join("");
 }
 
 // ---------- sales feed ----------
@@ -256,10 +314,10 @@ function chips(el, current, onPick, withTags = true) {
                 ...(withTags ? Object.entries(TAGS).filter(([k]) => present.has(k)) : [])];
   el.innerHTML = opts.map(([k, n]) => `<button data-k="${k}" class="${k === current ? "on" : ""}">${n}</button>`).join("");
   el.querySelectorAll("button").forEach((b) => b.onclick = () => onPick(b.dataset.k));
+  el.querySelector(".on")?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
-// a sale's own eBay listing (eBay keeps sold listings up about 90 days); linked from the card's details page
-const saleUrl = (sid) => sid ? "https://www.ebay.com/itm/" + sid : "";
 const matches = (c, k) => k === "all" || c.segment === k || c.tags.includes(k);
+const dayLi = (d, extra = "") => `<li class="day caps">${fmtDay(d)}${extra}</li>`;
 function renderSales() {
   chips($("#chips-sales"), state.salesSeg, (k) => { state.salesSeg = k; state.feedShown = 80; renderSales(); });
   const q = $("#q-sales").value.trim().toLowerCase();
@@ -269,20 +327,24 @@ function renderSales() {
   for (const r of raw) { const k = r[0] + "|" + r[1]; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
   const avg = (v) => v.reduce((a, b) => a + b, 0) / v.length;
   const rows = [...groups.values()].map((g) => { const ok = g.filter((r) => !r[6]), use = ok.length ? ok : g, vs = use.map((r) => r[3]).filter((v) => v != null);
-    return [g[0][0], g[0][1], avg(use.map((r) => r[2])), vs.length ? avg(vs) : null, g[0][4], g.map((r) => r[5]).join("\n"), ok.length ? 0 : 1, g[0][7], g.length]; });
+    return [g[0][0], g[0][1], avg(use.map((r) => r[2])), vs.length ? avg(vs) : null, g[0][4], g.map((r) => r[5]).join(" · "), ok.length ? 0 : 1, g[0][7], g.length]; });
   let html = "", day = "";
   for (const [d, id, price, vs, src, title, flag, sid, n] of rows.slice(0, state.feedShown)) {
     const c = byId[id];
-    if (d !== day) { day = d; html += `<li class="day">${fmtDay(d)}${d === D.today ? " · today" : ""}</li>`; }
-    html += `<li class="${flag ? "flag" : ""}" data-id="${esc(id)}" title="${esc(title)}">
-      <img loading="lazy" src="${esc(thumb(c.img))}" alt="">
-      <div><div class="t">${esc(c.name)}${n > 1 ? ` <span class="tag">×${n}</span>` : ""}</div><div class="s">${esc(c.set)} · ${src === "t" ? "TCGplayer" : "eBay"}${n > 1 ? " · average" : ""}${flag ? " · flagged" : ""}</div></div>
-      <div class="p"><b>${usd(price)}</b><small class="${cls(vs)}">${vs == null ? "" : pct(vs) + " vs usual"}</small></div></li>`;
+    if (d !== day) { day = d; html += dayLi(d, d === D.today ? " · today" : ""); }
+    html += row({ key: d + id, rc: flag ? "flag" : "", img: thumb(c.img), title: esc(c.name) + (n > 1 ? ` <span class="tag">×${n}</span>` : ""),
+      meta: `${esc(c.set)} · ${srcName(src)}${n > 1 ? " · average" : ""}${flag ? " · flagged" : ""}`,
+      val: usd(price), sub: vs == null ? "" : pct(vs), subCls: cls(vs),
+      det: `<div class="kv"><div><small>${n > 1 ? `Average of ${n}` : "This sale"}</small><b>${usd(price)}</b><em>${srcName(src)}${flag ? " · flagged" : ""}</em></div>
+          <div><small>vs usual</small><b class="${cls(vs)}">${pct(vs)}</b><em>vs the card's previous sales</em></div>
+          <div><small>Now (median)</small><b>${usd(c.now)}</b></div><div><small>30d vs 60 before</small><b class="${cls(c.chg30)}">${pct(c.chg30)}</b></div></div>
+        ${title ? `<details class="fold sub"><summary><span style="flex:1">Listing title${n > 1 ? "s (" + n + ")" : ""}</span>${CHEV}</summary><div class="fold-in"><p class="ex">${esc(title)}</p></div></details>` : ""}
+        <div><div class="caps">Last 5 sales</div>${miniSales(c)}</div>
+        <div class="btns">${sid ? btn(saleUrl(sid), "eBay listing") : ""}${btn(c.ebay, "eBay sold")}${cardBtn(c.id)}</div>` });
   }
-  $("#feed").innerHTML = html || `<li class="empty">No sales match.</li>`;
-  if (rows.length > state.feedShown) $("#feed").insertAdjacentHTML("beforeend", `<li style="display:block;border:0"><button class="more" id="more-feed">Show more (${rows.length - state.feedShown})</button></li>`);
+  $("#feed").innerHTML = html || empty("No sales match", q ? `Nothing for "${esc(q)}". Try a shorter search.` : "Try another era.");
+  if (rows.length > state.feedShown) $("#feed").insertAdjacentHTML("beforeend", `<li class="more-li"><button class="more" id="more-feed">Show more (${rows.length - state.feedShown}) ›</button></li>`);
   $("#more-feed")?.addEventListener("click", (e) => { e.stopPropagation(); state.feedShown += 120; renderSales(); });
-  $("#feed").querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
 }
 
 // ---------- cards list ----------
@@ -299,13 +361,11 @@ function renderCards() {
     const sub = sort === "vspeak" ? `${vsPeak(c) ? vsPeak(c).toFixed(1) + "× 2021 peak" : "no 2021 history"}`
       : sort === "drawdown" ? `last bear ${pct(c.cycle?.drawdown)}`
       : sort === "deal" ? (c.ask?.low ? `ask ${usd(c.ask.low)} (${pct(c.ask.low / c.now - 1)} vs recent sales)` : "no Buy It Now listed") : `${c.n30} sales / 30d · last ${c.last_sale ? fmtDay(c.last_sale) : "—"}`;
-    return `<li data-id="${esc(c.id)}"><img loading="lazy" src="${esc(thumb(c.img))}" alt="">
-      <div><div class="t">${esc(c.name)}${c.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div><div class="s">${esc(c.set)} · ${sub}</div></div>
-      <div class="p"><b>${usd(c.now)}</b><small class="${cls(c.chg30)}">${c.chg30 == null ? "" : pct(c.chg30) + " 30d"}</small></div></li>`;
-  }).join("") || `<li class="empty">No cards match.</li>`;
-  if (rows.length > state.cardsShown) $("#cards").insertAdjacentHTML("beforeend", `<li style="display:block;border:0"><button class="more" id="more-cards">Show more (${rows.length - state.cardsShown})</button></li>`);
+    return row({ key: c.id, img: thumb(c.img), title: esc(c.name), tags: c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join(""), meta: `${esc(c.set)} · ${sub}`,
+      val: usd(c.now), sub: c.chg30 == null ? "" : pct(c.chg30) + " 30d", subCls: cls(c.chg30), det: cardDet(c) });
+  }).join("") || empty("No cards match");
+  if (rows.length > state.cardsShown) $("#cards").insertAdjacentHTML("beforeend", `<li class="more-li"><button class="more" id="more-cards">Show more (${rows.length - state.cardsShown}) ›</button></li>`);
   $("#more-cards")?.addEventListener("click", (e) => { e.stopPropagation(); state.cardsShown += 120; renderCards(); });
-  $("#cards").querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
 }
 
 // ---------- e-Card holo tabs (English and Japanese) ----------
@@ -334,18 +394,20 @@ function renderEcard(key = "ecard") {
     return v.length >= 2 ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
   const sales = pick.flatMap((c) => c.sales.map(([d, p, src, flag, sid], i) => ({ d, p, src, flag, sid, c, mkt: mktBefore(c, i) }))).sort((a, b) => b.d.localeCompare(a.d) || b.p - a.p);
   const n30 = sales.filter((x) => (dts(D.today) - dts(x.d)) / 864e5 <= 30 && !x.flag).length;
-  $k("count").textContent = `${pick.length} ${cfg.noun || "holos"} · ${sales.length} sales on record`;
+  $k("count").textContent = `${pick.length} ${cfg.noun || "holos"} · ${sales.length.toLocaleString()} sales`;
   const seg = D.segments[cfg.seg];
+  $k("stats").hidden = !seg;
   $k("stats").innerHTML = seg ? `
     <div><small>Typical ${key === "sealed" ? "box" : "card"} now</small><b>${usd(seg.median_now)}</b></div>
     <div><small>vs 2021 peak</small><b>${seg.cycle.peak ? (seg.cycle.now / seg.cycle.peak).toFixed(1) + "×" : "—"}</b></div>
-    <div><small>30-day sales vs 60 before</small><b class="${cls(seg.chg30)}">${pct(seg.chg30, 1)}</b></div>
-    <div><small>Sales, last 30 days</small><b>${n30}</b></div>` : "";
+    <div><small>30d vs 60 before</small><b class="${cls(seg.chg30, 1)}">${pct(seg.chg30, 1)}</b></div>
+    <div><small>Sales, 30 days</small><b>${n30}</b></div>` : "";
   if (seg) {
     const n = (() => { const b = seg.cycle.now / seg.median_now; const conv = ([m, v]) => ({ x: mts(m), y: v / b }); return { pts: seg.guide.map(conv), proj: (seg.projection?.path || []).map(conv) }; })();
     const ds = [{ label: "Typical card", data: n.pts, borderColor: segColor(cfg.seg), borderWidth: 2.2, pointRadius: 0, tension: 0.25 },
                 { label: "Projected", proj: 1, data: n.proj, borderColor: segColor(cfg.seg), borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.3 }];
     draw(key, $k("chart"), { type: "line", data: { datasets: ds }, options: baseOptions({ money: true }), plugins: [bearBand] });
+    setHead(key + "-head", `${usd(seg.median_now)} typical`);
   }
   $k("chips").innerHTML = cfg.sets.map(([k, n]) => `<button data-k="${esc(k)}" class="${k === st.set ? "on" : ""}">${n}</button>`).join("");
   $k("chips").querySelectorAll("button").forEach((b) => b.onclick = () => { st.set = b.dataset.k; st.shown = 100; renderEcard(key); });
@@ -357,23 +419,26 @@ function renderEcard(key = "ecard") {
   else if (st.mode === "sales") {
     let html = "", day = "";
     for (const x of sales.slice(0, st.shown)) {
-      if (x.d !== day) { day = x.d; html += `<li class="day">${fmtDay(x.d)}, ${x.d.slice(0, 4)}</li>`; }
-      html += `<li class="${x.flag ? "flag" : ""}" data-id="${esc(x.c.id)}"><img loading="lazy" src="${esc(thumb(x.c.img))}" alt="">
-        <div><div class="t">${esc(x.c.name)}</div><div class="s">${esc(x.c.set)} · ${x.src === "t" ? "TCGplayer" : "eBay"}${x.flag ? " · flagged" : ""}</div></div>
-        <div class="p"><b>${usd(x.p)}</b>${x.mkt ? `<small class="${cls(x.p / x.mkt - 1)}">${pct(x.p / x.mkt - 1, 0)} vs ${usd(x.mkt)}</small>` : ""}</div></li>`;
+      if (x.d !== day) { day = x.d; html += dayLi(x.d, ", " + x.d.slice(0, 4)); }
+      const vs = x.mkt ? x.p / x.mkt - 1 : null;
+      html += row({ rc: x.flag ? "flag" : "", img: thumb(x.c.img), title: esc(x.c.name), meta: `${esc(x.c.set)} · ${srcName(x.src)}${x.flag ? " · flagged" : ""}`,
+        val: usd(x.p), sub: vs == null ? "" : pct(vs), subCls: cls(vs),
+        det: `<div class="kv"><div><small>This sale</small><b>${usd(x.p)}</b><em>${fmtDay(x.d)}, ${x.d.slice(0, 4)} · ${srcName(x.src)}${x.flag ? " · flagged" : ""}</em></div>
+            <div><small>vs market then</small><b class="${cls(vs)}">${pct(vs)}</b><em>${x.mkt ? "market " + usd(x.mkt) + " (median of 5 before)" : "not enough earlier sales"}</em></div>
+            <div><small>Now (median)</small><b>${usd(x.c.now)}</b></div><div><small>30d vs 60 before</small><b class="${cls(x.c.chg30)}">${pct(x.c.chg30)}</b></div></div>
+          <div><div class="caps">Last 5 sales</div>${miniSales(x.c)}</div>
+          <div class="btns">${x.sid ? btn(saleUrl(x.sid), "eBay listing") : ""}${btn(x.c.ebay, "eBay sold")}${cardBtn(x.c.id)}</div>` });
     }
-    $k("feed").innerHTML = html || `<li class="empty">No sales yet.</li>`;
-    if (sales.length > st.shown) $k("feed").insertAdjacentHTML("beforeend", `<li style="display:block;border:0"><button class="more" id="${key}-more">Show more (${sales.length - st.shown})</button></li>`);
+    $k("feed").innerHTML = html || empty("No sales yet", "Sales show up here a day or two after they happen.");
+    if (sales.length > st.shown) $k("feed").insertAdjacentHTML("beforeend", `<li class="more-li"><button class="more" id="${key}-more">Show more (${sales.length - st.shown}) ›</button></li>`);
     $k("more")?.addEventListener("click", (e) => { e.stopPropagation(); st.shown += 200; renderEcard(key); });
-    $k("feed").querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
   } else {
     const order = cfg.sets.map(([k]) => k);
     const grid = [...pick].sort((a, b) => order.indexOf(a.set) - order.indexOf(b.set) || holoNum(a) - holoNum(b) || a.name.length - b.name.length);
-    $k("grid").innerHTML = grid.map((c) => `<div class="holo ${c.sales.length ? "" : "nosale"}" data-id="${esc(c.id)}">
-      <img loading="lazy" src="${esc(thumb(c.img))}" alt="">
-      <div class="t">${esc(c.name.replace(/ \[(?!1st).*?\]/, "").replace("[1st Edition]", "1st Ed."))}</div>
-      <div class="s">${c.now ? usd(c.now) : "no sales"}${c.last_sale ? " · " + fmtDay(c.last_sale) : ""}</div>${key === "sealed" && c.ask?.low ? `<div class="s">eBay from ${usd(c.ask.low)}</div>` : ""}</div>`).join("");
-    $k("grid").querySelectorAll(".holo").forEach((el) => el.onclick = () => openCard(el.dataset.id));
+    $k("grid").innerHTML = `<ul class="list">${limitRows(grid.map((c) => row({ key: c.id, rc: c.sales.length ? "" : "flag", img: thumb(c.img),
+      title: esc(c.name.replace(/ \[(?!1st).*?\]/, "").replace("[1st Edition]", "1st Ed.")),
+      meta: `${esc(c.set)}${c.last_sale ? " · last sale " + fmtDay(c.last_sale) : " · no sales yet"}${key === "sealed" && c.ask?.low ? " · eBay from " + usd(c.ask.low) : ""}`,
+      val: c.now ? usd(c.now) : "—", sub: c.chg30 == null ? "" : pct(c.chg30), subCls: cls(c.chg30), det: cardDet(c) })), 40) || empty("No cards in this set")}</ul>`;
   }
 }
 
@@ -383,9 +448,9 @@ const liveCache = {};
 async function renderLive(key, cfg, st, pick) {
   const $k = (id) => $(`#${key}-${id}`);
   if (!liveCache[key] || Date.now() - liveCache[key].t > 5 * 60e3) {
-    $k("live-head").textContent = "Loading live listings…";
+    $k("live-head").textContent = "Loading live listings…"; $k("live-list").innerHTML = skel(6);
     try { const r = await fetch(cfg.live + "?v=" + Date.now(), { cache: "no-store" }); liveCache[key] = { t: Date.now(), d: await r.json() }; }
-    catch (e) { $k("live-head").textContent = "Couldn't load live listings. Tap Live eBay to retry."; return; }
+    catch (e) { $k("live-head").textContent = ""; $k("live-list").innerHTML = empty("Couldn't load live listings", "Tap Live eBay to retry.", "err"); return; }
     if (st.mode !== "live") return;  // switched tabs while loading
   }
   const L = liveCache[key].d; st.live ||= "auction";
@@ -397,20 +462,26 @@ async function renderLive(key, cfg, st, pick) {
   const rows = st.live === "mine" ? mine : st.live === "auction" ? all.filter((x) => x.kind === "auction").sort((a, b) => (a.ends || "~").localeCompare(b.ends || "~"))
     : all.filter((x) => x.kind === "bin" && (st.live === "bin" || deal(x))).sort((a, b) => (a.share ?? 9) - (b.share ?? 9));
   const mins = Math.round((Date.now() - new Date(L.at)) / 60e3);
-  $k("live-head").innerHTML = `US eBay, checked ${mins < 1 ? "just now" : mins < 90 ? mins + " min ago" : Math.round(mins / 60) + " h ago"} · ` +
+  $k("live-head").innerHTML = `US eBay · checked ${mins < 1 ? "just now" : mins < 90 ? mins + " min ago" : Math.round(mins / 60) + " h ago"} · ` +
     `${all.filter((x) => x.kind === "auction").length} auctions · ${all.filter((x) => x.kind === "bin").length} Buy It Now · ` +
-    `<b>${all.filter(deal).length} under ${Math.round(L.deal_share * 100)}% of market</b>. Prices and bid counts as of ${new Date(L.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} (refreshed every 3 hours). Market = median of the card's recent PSA 10 sales. Check the photos before buying.`;
+    `<b>${all.filter(deal).length} under ${Math.round(L.deal_share * 100)}% of market</b> ·`;
+  $k("live-about").textContent = `Prices and bid counts as of ${new Date(L.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} (refreshed every 3 hours). Market = median of the card's recent PSA 10 sales. Auctions are sorted by end time, Buy It Nows by % of market. Check the photos before buying.`;
   $k("live-chips").innerHTML = [...LIVE_FILTERS, ...(mine.length || key === "jecard" ? [["mine", "Buy list PSA 10"]] : [])].map(([k, n]) => `<button data-k="${k}" class="${k === st.live ? "on" : ""}">${n}</button>`).join("");
   $k("live-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { st.live = b.dataset.k; renderLive(key, cfg, st, pick); });
   const left = (iso) => { if (!iso) return "auction"; const m = (new Date(iso) - Date.now()) / 60e3; return m < 0 ? "ended" : m < 60 ? Math.round(m) + "m left" : m < 2880 ? Math.round(m / 60) + "h left" : Math.round(m / 1440) + "d left"; };
   $k("live-list").innerHTML = rows.map((x) => {
-    const sh = x.share == null ? "" : `<small class="${x.kind === "auction" ? "" : x.share <= L.deal_share ? "up" : x.share > 1.15 ? "down" : ""}">${x.kind === "auction" ? "bid " : ""}${Math.round(x.share * 100)}% of mkt</small>`;
-    const sub = x.kind === "auction" ? left(x.ends) : `Buy It Now${x.offer ? " · or offer" : ""}`;
-    const bids = x.kind === "auction" ? `<small class="bids">${x.bids} bid${x.bids === 1 ? "" : "s"}</small>` : "";
-    return `<li class="live-row"><a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.photo || thumb(x.img))}" alt="">
-      <div><div class="t">${esc(x.name)}</div><div class="s">${esc(x.set)} · ${sub}${x.market ? " · mkt " + usd(x.market) : ""}</div></div>
-      <div class="p"><b>${usd(x.total)}</b>${bids}${sh}</div></a></li>`;
-  }).join("") || `<li class="empty">${st.live === "deal" ? "No Buy It Nows under market right now." : "Nothing live right now."}</li>`;
+    const auc = x.kind === "auction", shCls = auc || x.share == null ? "" : x.share <= L.deal_share ? "up" : x.share > 1.15 ? "down" : "";
+    const share = x.share == null ? "—" : Math.round(x.share * 100) + "%";
+    return row({ img: x.photo || thumb(x.img), title: esc(x.name),
+      meta: auc ? `${x.bids} bid${x.bids === 1 ? "" : "s"} · ${esc(x.set)}` : `Buy It Now${x.offer ? " · or offer" : ""}`,
+      val: usd(x.total), sub: auc ? left(x.ends) : x.share == null ? "" : share + " of mkt", subCls: shCls,
+      det: `<div class="kv"><div><small>${auc ? "Current bid" : "Price"}</small><b>${usd(x.total)}</b><em>incl. ${usd(x.ship)} shipping</em></div>
+          <div><small>Market</small><b>${usd(x.market)}</b><em>median of recent PSA 10 sales</em></div>
+          <div><small>${auc ? "Bid" : "Price"} % of market</small><b class="${shCls}">${share}</b></div>
+          <div><small>${auc ? "Ends" : "Set"}</small><b>${auc ? left(x.ends) : esc(x.set)}</b>${auc ? `<em>${x.bids} bid${x.bids === 1 ? "" : "s"} · ${esc(x.set)}</em>` : ""}</div></div>
+        ${x.title ? `<p class="ex">${esc(x.title)}</p>` : ""}
+        <div class="btns">${btn(x.url, "Open on eBay", true)}${byId[x.card] ? `<a href="#card=${encodeURIComponent(x.card)}" data-open="${esc(x.card)}">Full card page ›</a>` : ""}</div>` });
+  }).join("") || empty(st.live === "deal" ? "No deals right now" : "Nothing live right now", st.live === "deal" ? `No Buy It Nows under ${Math.round(L.deal_share * 100)}% of market.` : "New listings are checked every 30 minutes.", "ok");
 }
 
 // One card's own projection from its bull-run high and latest 3 sales: base case = the average of this card's
@@ -452,40 +523,49 @@ function cardProj(c) {
 function openCard(id) { location.hash = "card=" + encodeURIComponent(id); }
 function renderCard(id, range = "all") {
   const c = byId[id]; const v = $("#view-card");
-  if (!c) { v.innerHTML = `<p class="empty">Card not found.</p>`; return; }
+  if (!c) { v.innerHTML = `<button class="back" id="back">‹ Back</button><ul class="list">${empty("Card not found", "It may have left the tracked list.", "err")}</ul>`; $("#back").onclick = () => history.back(); return; }
   const cy = c.cycle || {}; const cp = cardProj(c);
+  const grade = c.segment === "sealed" ? "factory sealed" : c.grade === "psa9" ? "PSA 9" : c.grade === "psa8" ? "PSA 8" : "PSA 10";
+  const ask = c.ask;
+  const at = (iso) => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const saleLi = ([d, p, src, flag, sid], i) => `<li${i >= 5 ? ` class="xtra" hidden` : ""}>${sid ? `<a href="${esc(saleUrl(sid))}" target="_blank" rel="noopener">` : ""}
+    <span>${fmtDay(d)}, ${d.slice(0, 4)} · ${srcName(src)}${flag ? " · flagged" : ""}${sid ? " · listing ›" : ""}</span><b${flag ? ` class="zero"` : ""}>${usd(p)}</b>${sid ? "</a>" : ""}</li>`;
+  const sales = c.sales.slice(0, 40);
   v.innerHTML = `<button class="back" id="back">‹ Back</button>
-    <div class="card-head"><img src="${esc(c.img)}" alt="">
-      <div><h1>${esc(c.name)}</h1><div class="s">${esc(c.set)} · ${SEG_SHORT[c.segment]} · ${c.segment === "sealed" ? "factory sealed" : c.grade === "psa9" ? "PSA 9" : c.grade === "psa8" ? "PSA 8" : "PSA 10"}</div>
-        <div class="stats">
-          <div><small>Now (median of recent sales)</small><b>${usd(c.now)}</b></div>
-          <div><small>Last sale</small><b>${c.sales[0] ? usd(c.sales[0][1]) : "—"}</b> <small>${c.last_sale ? fmtDay(c.last_sale) : ""}</small></div>
-          <div><small>30 days vs 60 before</small><b class="${cls(c.chg30)}">${pct(c.chg30)}</b></div>
-          <div><small>Sales, last 30 days</small><b>${c.n30}</b></div>
-          ${c.pop ? `<div><small>PSA 10 pop</small><b>${c.pop.psa10.toLocaleString()}</b> <small>${(c.pop.psa10 / c.pop.psa * 100).toFixed(0)}% of ${c.pop.psa.toLocaleString()} graded</small></div>
-          <div><small>PSA 9 pop</small><b>${c.pop.psa9.toLocaleString()}</b> <small>census ${fmtDay(c.pop.at)}</small></div>` : ""}
-          <div><small>2021 peak (guide)</small><b>${usd(cy.peak)}</b> <small>${cy.peak_month ? fmtMonth(mts(cy.peak_month)) : ""}</small></div>
-          <div><small>Bear low (guide)</small><b>${usd(cy.low)}</b> <small class="down">${pct(cy.drawdown)}</small></div>
-          <div><small>Now vs 2021 peak</small><b>${vsPeak(c) ? vsPeak(c).toFixed(2) + "×" : "—"}</b></div>
-          <div><small>Guide, 12 months</small><b class="${cls(cy.chg12m)}">${pct(cy.chg12m)}</b></div>
-          ${cp ? `<div><small>Projected bottom, ${fmtMonth(mts(cp.botM))}</small><b>${usd(cp.base)}</b> <small class="down">${pct(cp.base / cp.high - 1)} from high</small></div>
-          <div><small>Bad case (worst 10% last cycle)</small><b>${usd(cp.bad)}</b> <small class="down">${pct(cp.bad / cp.high - 1)}</small></div>
-          <div><small>Bull-run high (sales)</small><b>${usd(cp.high)}</b> <small>${fmtMonth(mts(cp.highM))}</small></div>` : ""}
-          ${c.ask ? `<div><small>Cheapest Buy It Now (US, incl. ship)</small><b>${c.ask.low ? `<a href="${esc(c.ask.url)}" target="_blank" rel="noopener">${usd(c.ask.low)}</a>` : "none"}</b> <small>${c.ask.n} listed</small></div>
-          <div><small>Next auction</small><b>${c.ask.next ? `<a href="${esc(c.ask.next[2])}" target="_blank" rel="noopener">${usd(c.ask.next[1])}</a>` : "none"}</b> <small>${c.ask.next ? "ends " + new Date(c.ask.next[0]).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : ""}</small></div>` : ""}
-        </div></div></div>
-    <div class="panel"><div class="panel-head"><h2>Price</h2>
-      <div class="seg-toggle" id="range-card"><button data-r="all">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button><button data-r="3">3M</button></div></div>
-      <p class="hint">Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel). Dashed: projected path from this card's last sale (rebuilt nightly) down to its base-case bottom (its bull-run high cut by the average of its own last-cycle drop and a typical card in its era, adjusted for today's momentum). Red dotted: bad case (how far the worst 10% fell).${cp?.note ? " " + cp.note : ""}</p>
+    <div class="card-hero"><img src="${esc(c.img)}" alt="">
+      <h1>${esc(c.name)}</h1><div class="meta">${esc(c.set)} · ${SEG_SHORT[c.segment]} · ${grade}</div>
+      <div class="price">${usd(c.now)}${c.chg30 != null ? `<span class="pill ${cls(c.chg30)}">${pct(c.chg30)} 30d</span>` : ""}</div>
+      <div class="last">${c.sales[0] ? `Last sale ${usd(c.sales[0][1])} · ${fmtDay(c.last_sale || c.sales[0][0])}` : "No sales yet"} · ${c.n30} sales in 30 days</div></div>
+    <div class="stack">
+    <details class="fold" open><summary><h2>Price</h2><span class="head-num">${vsPeak(c) ? vsPeak(c).toFixed(2) + "× '21 peak" : ""}</span>${CHEV}</summary><div class="fold-in">
+      <div class="toolbar"><div class="seg-toggle" id="range-card"><button data-r="all">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button><button data-r="3">3M</button></div>
+        <button class="about" data-about="card-help">How to read <span class="chev"></span></button></div>
+      <p class="about-body" id="card-help" hidden>Line: monthly PSA 10 guide. Dots: real sales (hollow = flagged as likely mislabel). Dashed: projected path from this card's last sale (rebuilt nightly) down to its base-case bottom (its bull-run high cut by the average of its own last-cycle drop and a typical card in its era, adjusted for today's momentum). Red dotted: bad case (how far the worst 10% fell).${cp?.note ? " " + cp.note : ""}</p>
       <div class="chart-box tall"><canvas id="chart-card"></canvas></div>
-      ${c.ask ? `<p class="hint">Asks are live US eBay listings as of ${D.asks_at ? new Date(D.asks_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "the last update"}. Check the seller and photos: listings far under recent sales are often mislabeled or scams.</p>` : ""}
-      <div class="links"><a href="${esc(c.ebay)}" target="_blank" rel="noopener">eBay sold</a><a href="${esc(c.url)}" target="_blank" rel="noopener">PriceCharting</a></div></div>
-    <div class="panel"><div class="panel-head"><h2>Recent sales</h2></div>
-      <ul class="feed">${c.sales.slice(0, 40).map(([d, p, src, flag, sid]) => `<li class="${flag ? "flag" : ""} ${sid ? "live-row" : ""}" style="grid-template-columns:1fr auto;cursor:${sid ? "pointer" : "default"}">
-        ${sid ? `<a href="${esc(saleUrl(sid))}" target="_blank" rel="noopener" style="grid-template-columns:1fr auto">` : ""}
-        <div><div class="t">${fmtDay(d)}, ${d.slice(0, 4)}</div><div class="s">${src === "t" ? "TCGplayer" : "eBay"}${flag ? " · flagged" : ""}${sid ? " · view listing ›" : ""}</div></div>
-        <div class="p"><b>${usd(p)}</b></div>${sid ? "</a>" : ""}</li>`).join("") || `<li class="empty">No sales recorded yet.</li>`}</ul></div>`;
-  $("#back").onclick = () => history.length > 1 ? history.back() : go("sales");
+      <div class="btns" style="margin-top:14px">${btn(c.ebay, "eBay sold")}${btn(c.url, "PriceCharting")}</div></div></details>
+    ${c.pop ? `<details class="fold"><summary><h2>Population</h2><span class="head-num">${c.pop.psa10.toLocaleString()} PSA 10s</span>${CHEV}</summary><div class="fold-in"><div class="kv">
+      <div><small>PSA 10 pop</small><b>${c.pop.psa10.toLocaleString()}</b><em>${c.pop.psa ? (c.pop.psa10 / c.pop.psa * 100).toFixed(0) + "% of " + c.pop.psa.toLocaleString() + " graded" : "none graded yet"}</em></div>
+      <div><small>PSA 9 pop</small><b>${c.pop.psa9.toLocaleString()}</b><em>census ${fmtDay(c.pop.at)}</em></div></div></div></details>` : ""}
+    <details class="fold"><summary><h2>Cycle math</h2><span class="head-num">${cp ? "bottom " + usd(cp.base) : pct(cy.chg12m) + " 12 mo"}</span>${CHEV}</summary><div class="fold-in"><div class="kv">
+      <div><small>2021 peak (guide)</small><b>${usd(cy.peak)}</b><em>${cy.peak_month ? fmtMonth(mts(cy.peak_month)) : ""}</em></div>
+      <div><small>Bear low (guide)</small><b>${usd(cy.low)}</b><em class="${cls(cy.drawdown)}">${pct(cy.drawdown)}</em></div>
+      <div><small>Now vs 2021 peak</small><b>${vsPeak(c) ? vsPeak(c).toFixed(2) + "×" : "—"}</b></div>
+      <div><small>Guide, 12 months</small><b class="${cls(cy.chg12m)}">${pct(cy.chg12m)}</b></div>
+      ${cp ? `<div><small>Projected bottom</small><b>${usd(cp.base)}</b><em>${fmtMonth(mts(cp.botM))} · <span class="${cls(cp.base / cp.high - 1)}">${pct(cp.base / cp.high - 1)}</span> from high</em></div>
+      <div><small>Bad case</small><b>${usd(cp.bad)}</b><em>worst 10% last cycle · <span class="${cls(cp.bad / cp.high - 1)}">${pct(cp.bad / cp.high - 1)}</span></em></div>
+      <div><small>Bull-run high (sales)</small><b>${usd(cp.high)}</b><em>${fmtMonth(mts(cp.highM))}</em></div>` : ""}</div>
+      ${cp?.note ? `<p class="hint">${cp.note}</p>` : ""}</div></details>
+    ${ask ? `<details class="fold"><summary><h2>Buy now</h2><span class="head-num">${ask.low ? "from " + usd(ask.low) : "none listed"}</span>${CHEV}</summary><div class="fold-in"><div class="kv">
+      <div><small>Cheapest Buy It Now</small><b>${ask.low ? `<a href="${esc(ask.url)}" target="_blank" rel="noopener">${usd(ask.low)}</a>` : "none"}</b><em>US, incl. ship · ${ask.n} listed</em></div>
+      <div><small>Next auction</small><b>${ask.next ? `<a href="${esc(ask.next[2])}" target="_blank" rel="noopener">${usd(ask.next[1])}</a>` : "none"}</b><em>${ask.next ? "ends " + at(ask.next[0]) : ""}</em></div></div>
+      <p class="hint">Asks are live US eBay listings as of ${D.asks_at ? at(D.asks_at) : "the last update"}. Check the seller and photos: listings far under recent sales are often mislabeled or scams.</p>
+      <div class="btns" style="margin-top:12px">${ask.low ? btn(ask.url, "Cheapest listing", true) : ""}${ask.next ? btn(ask.next[2], "Next auction") : ""}</div></div></details>` : ""}
+    <section class="panel"><div class="panel-head"><h2>Recent sales</h2><span class="meta">${c.sales.length} on record</span></div>
+      <ul class="mini-sales" id="card-sales" style="margin-top:8px">${sales.map(saleLi).join("") || `<li><span>No sales recorded yet.</span></li>`}</ul>
+      ${sales.length > 5 ? `<button class="more" id="card-all" style="margin-top:12px">All sales (${sales.length}) ›</button>` : ""}</section>
+    </div>`;
+  $("#back").onclick = () => history.length > 1 ? history.back() : go(state.tab || "sales");
+  $("#card-all")?.addEventListener("click", (e) => { v.querySelectorAll("#card-sales .xtra").forEach((x) => x.hidden = false); e.currentTarget.remove(); });
   v.querySelectorAll("#range-card button").forEach((b) => { b.classList.toggle("on", b.dataset.r === String(range)); b.onclick = () => renderCard(id, b.dataset.r); });
   const lastT = Math.max(...c.months.map(([m]) => mts(m)), ...c.sales.map(([d]) => dts(d)));
   const min = range === "all" ? undefined : lastT - range * 30.4 * 864e5;
@@ -495,11 +575,11 @@ function renderCard(id, range = "all") {
     { type: "line", label: "Guide", data: [...c.months.map(([m, p]) => ({ x: mts(m), y: p })),
       ...(cp && cp.startT > mts(c.months.at(-1)?.[0] || "1970-01") ? [{ x: cp.startT, y: cp.start }] : [])], borderColor: color, borderWidth: 2, pointRadius: 0, tension: 0.2 },
     { type: "scatter", label: "Sale", data: c.sales.filter((s) => !s[3]).map(([d, p]) => ({ x: dts(d), y: p, d })), backgroundColor: css("--ink"), pointRadius: 3 },
-    { type: "scatter", label: "Sale", data: c.sales.filter((s) => s[3]).map(([d, p]) => ({ x: dts(d), y: p, d, flag: 1 })), borderColor: css("--down"), backgroundColor: "transparent", pointRadius: 3.5 },
+    { type: "scatter", label: "Sale", data: c.sales.filter((s) => s[3]).map(([d, p]) => ({ x: dts(d), y: p, d, flag: 1 })), borderColor: css("--neg"), backgroundColor: "transparent", pointRadius: 3.5 },
   ];
   if (cp) {
     ds.push({ type: "line", label: "Projected", proj: 1, data: cp.basePath, borderColor: color, borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.3 });
-    ds.push({ type: "line", label: "Bad case", proj: 1, data: cp.badPath, borderColor: css("--down"), borderDash: [2, 4], borderWidth: 1.6, pointRadius: 0, tension: 0.3 });
+    ds.push({ type: "line", label: "Bad case", proj: 1, data: cp.badPath, borderColor: css("--neg"), borderDash: [2, 4], borderWidth: 1.6, pointRadius: 0, tension: 0.3 });
   }
   draw("card", $("#chart-card"), { data: { datasets: ds }, options: baseOptions({ money: true, min }), plugins: [bearBand] });
 }
@@ -507,12 +587,14 @@ function renderCard(id, range = "all") {
 // ---------- buy signals: price signals (signals.json, pmt.signals), grade gaps (deep_scan.json, pmt.deep_scan),
 // track record (signals.json record); TCGplayer activity has its own tab (tcg_activity.json, pmt.tcg_activity) ----------
 const SIG_TYPES = { raw: ["raw", "Raw flip"], psa9: ["psa9", "PSA 9 lag"], psa8: ["psa8", "PSA 8 lag"] };
-const badge = (k, label) => `<span class="badge ${k}">${esc(label)}</span>`;
+const badge = (k, label) => `<span class="badge ${k === "buy" ? "gold" : ""}">${esc(label)}</span>`;
+const tag = (label) => `<span class="tag">${esc(label)}</span>`;
 const pcUrl = (path) => "https://www.pricecharting.com/game/" + path;
 const ebaySold = (q) => "https://www.ebay.com/sch/i.html?_nkw=" + encodeURIComponent(q) + "&LH_Sold=1&LH_Complete=1&_sop=13";
-const sigJson = {}; const sigState = { mode: "price", k: "all", open: null };
+const setName = (s) => s.replace(/^pokemon_/, "").replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+const sigJson = {}; const sigState = { mode: "price", k: "all" };
 async function loadJson(f) {
-  if (!sigJson[f]) { try { const r = await fetch(f + "?v=" + Date.now(), { cache: "no-store" }); sigJson[f] = await r.json(); } catch { sigJson[f] = null; } }
+  if (!(f in sigJson)) { try { const r = await fetch(f + "?v=" + Date.now(), { cache: "no-store" }); sigJson[f] = await r.json(); } catch { sigJson[f] = null; } }
   return sigJson[f];
 }
 const HELP = {
@@ -521,163 +603,178 @@ const HELP = {
   movers: `Early signs a PSA 10 is moving, so you can get the PSA 9 before it catches up. Hot auction: a live eBay PSA 10 auction (2+ bids) already 1.2× or more over the card's 90-day sales. Record sale: a PSA 10 sale in the last 4 days 1.25× or more over its earlier 90-day median. Over 3× usually means a different card or a fake bid, so it's under "Check by hand". Checked every 2 hours, 8 AM–10 PM; a big auction ($1,000+) ending tonight sends a push.`,
   record: `Every price signal the day it first fired, and how the lagging grade has done since in real sales. A hit is the lagging grade up 10%+ from the day it fired, checked at 30, 90 and 180 days.`,
 };
-function sigCountLine(g, n) { return `${n} sold` + (g.auctions30 ? `, ${g.auctions30} auctions` : ""); }
 function priceDetail(r) {
-  const lagK = r.signal, lag = r[lagK], a = r.analogs || {}, b = a.base || {};
-  const row = (label, g, k) => `<tr><td>${label}</td><td>${usd(g.then)}${g.then_src === "guide" ? " <span class='ex'>(guide)</span>" : ""}</td><td><b>${usd(g.now)}</b></td><td class="${cls(g.move)}">${pct(g.move)}</td><td class="ex">${g.n30} in 30d · ${g.n90} in 90d</td></tr>`;
+  const lagK = r.signal, a = r.analogs || {}, b = a.base || {};
+  const tr = (label, g) => `<tr><td><b>${label}</b><em>${g.n30} in 30d · ${g.n90} in 90d</em></td><td>${usd(g.then)}${g.then_src === "guide" ? "<em>guide</em>" : ""}</td><td><b>${usd(g.now)}</b></td><td class="${cls(g.move)}">${pct(g.move)}</td></tr>`;
   const lagName = lagK === "raw" ? "Raw" : "PSA " + lagK.slice(3);
-  const ex = (a.examples || []).map((e) => `<div class="case"><b>${esc(e.name)}</b> <span class="ex">${fmtMonth(e.month)}</span><br>PSA 10 ${pct(e.ten_move)} · ${lagName} ${pct(e.lag_move)} → ${lagName} next 3 mo <span class="${cls(e.next3)}">${pct(e.next3)}</span>${e.next6 != null ? `, 6 mo <span class="${cls(e.next6)}">${pct(e.next6)}</span>` : ""}</div>`).join("");
+  const ex = (a.examples || []).map((e) => `<div class="case"><b>${esc(e.name)}</b> <span class="ex">${fmtMonth(mts(e.month))}</span><br>PSA 10 ${pct(e.ten_move)} · ${lagName} ${pct(e.lag_move)} → ${lagName} next 3 mo <span class="${cls(e.next3)}">${pct(e.next3)}</span>${e.next6 != null ? `, 6 mo <span class="${cls(e.next6)}">${pct(e.next6)}</span>` : ""}</div>`).join("");
   const q = r.name + " " + r.set + (lagK === "raw" ? "" : lagK === "psa9" ? " PSA 9" : " PSA 8");
-  return `<div class="sig-detail">
-    <table><tr><th></th><th>3 months ago</th><th>Now</th><th>Move</th><th>Sales</th></tr>
-      ${row("Raw", r.raw)}${row("PSA 9", r.psa9)}${row("PSA 10", r.psa10)}</table>
-    <div>${lagK === "raw" ? `Buy raw around <b>${usd(r.raw.now)}</b> (median of ${r.raw.n30} raw sales in 30 days; Near Mint copies run higher).` : `PSA 9 around <b>${usd(r.psa9.now)}</b>.`}
-      ${r.ask ? ` Cheapest live PSA 10 on eBay: ${usd(r.ask)}.` : ""}${r.gem != null ? ` Gem rate ${(r.gem * 100).toFixed(1)}% (${(r.pop10 || 0).toLocaleString()} PSA 10s).` : ""}</div>
-    ${ex ? `<div><b>Closest past cases</b><div class="cases">${ex}</div>
-      <div class="ex">Across ${b.n || 0} past cases with a similar PSA 10 jump, the lagging grade moved a median ${pct(b.next3_median)} in 3 months and ${pct(b.next6_median)} in 6, and rose in ${b.up6 != null ? Math.round(b.up6 * 100) : "—"}% of them. Guide-value history; 2021–23 cases mostly fell.</div></div>` : ""}
-    <div class="links"><a href="${ebaySold(q)}" target="_blank" rel="noopener">eBay sold (${lagK === "raw" ? "raw" : "PSA " + lagK.slice(3)})</a><a href="${pcUrl(r.id)}" target="_blank" rel="noopener">PriceCharting</a><a href="#" data-open="${esc(r.id)}">PSA 10 chart</a></div></div>`;
+  return `<table class="gtbl"><tr><th>Grade</th><th>3 mo ago</th><th>Now</th><th>Move</th></tr>${tr("Raw", r.raw)}${tr("PSA 9", r.psa9)}${tr("PSA 10", r.psa10)}</table>
+    <p>${lagK === "raw" ? `Buy raw around <b>${usd(r.raw.now)}</b> (median of ${r.raw.n30} raw sales in 30 days; Near Mint copies run higher).` : `PSA 9 around <b>${usd(r.psa9.now)}</b>.`}
+      ${r.ask ? ` Cheapest live PSA 10 on eBay: ${usd(r.ask)}.` : ""}${r.gem != null ? ` Gem rate ${(r.gem * 100).toFixed(1)}% (${(r.pop10 || 0).toLocaleString()} PSA 10s).` : ""}</p>
+    ${ex ? `<details class="fold sub"><summary><span style="flex:1">Closest past cases (${(a.examples || []).length})</span>${CHEV}</summary><div class="fold-in"><div class="cases">${ex}</div>
+      <p class="ex" style="margin-top:10px">Across ${b.n || 0} past cases with a similar PSA 10 jump, the lagging grade moved a median ${pct(b.next3_median)} in 3 months and ${pct(b.next6_median)} in 6, and rose in ${b.up6 != null ? Math.round(b.up6 * 100) : "—"}% of them. Guide-value history; 2021–23 cases mostly fell.</p></div></details>` : ""}
+    <div class="btns">${btn(ebaySold(q), `eBay sold (${lagK === "raw" ? "raw" : "PSA " + lagK.slice(3)})`)}${btn(pcUrl(r.id), "PriceCharting")}${byId[r.id] ? `<a class="pri" href="#card=${encodeURIComponent(r.id)}" data-open="${esc(r.id)}">PSA 10 chart ›</a>` : ""}</div>`;
 }
 const GAP = { raw: (c) => c.r9 && c.real.raw.n >= 8 && c.r9 >= 15, psa8: (c) => c.r98 && c.real.psa8.n >= 3 && c.r98 >= 4, psa9: (c) => c.r109 && c.real.psa9.n >= 3 && c.r109 >= 5 };
+const GAP_NAMES = { raw: "Raw gap", psa8: "PSA 8 gap", psa9: "PSA 9 gap" };
 function gapDetail(c) {
-  const g = (k, l) => `<tr><td>${l}</td><td><b>${usd(c.real[k].now)}</b></td><td class="ex">${c.real[k].n} sold in 120 days</td></tr>`;
-  return `<div class="sig-detail"><table><tr><th></th><th>Median sale</th><th>Sales</th></tr>${g("raw", "Raw")}${g("psa8", "PSA 8")}${g("psa9", "PSA 9")}${g("psa10", "PSA 10")}</table>
-    <div>One PSA 9 = ${c.r9 ?? "—"} raw copies · PSA 9 ÷ PSA 8 = ${c.r98 ?? "—"} · PSA 10 ÷ PSA 9 = ${c.r109 ?? "—"}. Set peers' raw gap: this card's raw is ${c.raw_gap}× cheaper than its set's usual raw-to-graded ratio (guide values, ${c.peers} cards).${c.gem != null ? ` Gem rate ${(c.gem * 100).toFixed(1)}%.` : ""}</div>
-    <div class="links"><a href="${ebaySold(c.title + " " + c.set.replace(/^pokemon_/, "").replace(/_/g, " "))}" target="_blank" rel="noopener">eBay sold</a><a href="${pcUrl(c.path)}" target="_blank" rel="noopener">PriceCharting</a></div></div>`;
+  // a 4-grade ladder, bar length on a log scale so raw and PSA 10 both read
+  const G = [["raw", "Raw"], ["psa8", "PSA 8"], ["psa9", "PSA 9"], ["psa10", "PSA 10"]];
+  const ps = G.map(([k]) => c.real[k].now).filter((v) => v > 0), lo = Math.log(Math.min(...ps) / 2), hi = Math.log(Math.max(...ps));
+  const w = (p) => p > 0 && hi > lo ? Math.max(4, (Math.log(p) - lo) / (hi - lo) * 100) : 0;
+  const step = ([k, l]) => `<div class="step"><span>${l}</span><div class="lbar"><i style="width:${w(c.real[k].now).toFixed(0)}%"></i></div><b>${usd(c.real[k].now)}<em>${c.real[k].n} sold</em></b></div>`;
+  const x = (v, l) => `<div class="x">${l} ${v != null ? "×" + v : "n/a"}</div>`;
+  return `<div class="ladder">${step(G[0])}${x(c.r9, "One PSA 9 = raw copies")}${step(G[1])}${x(c.r98, "PSA 9 ÷ PSA 8")}${step(G[2])}${x(c.r109, "PSA 10 ÷ PSA 9")}${step(G[3])}</div>
+    <p>Median sales over 120 days. Set peers' raw gap: this card's raw is <b>${c.raw_gap}×</b> cheaper than its set's usual raw-to-graded ratio (guide values, ${c.peers} cards).${c.gem != null ? ` Gem rate ${(c.gem * 100).toFixed(1)}%.` : ""}</p>
+    <div class="btns">${btn(ebaySold(c.title + " " + setName(c.set)), "eBay sold")}${btn(pcUrl(c.path), "PriceCharting")}${cardBtn(c.path)}</div>`;
 }
-// big sales (movers.json big / ended): every $2,500+ sale in a week from eBay, Fanatics, Goldin, Heritage, plus big eBay
-// PSA 10 auctions that ended since the last 2-hourly check (the user, 2026-12-27)
-const VENUE_CLS = { eBay: "raw", Fanatics: "psa9", Goldin: "buyout", Heritage: "psa8" };
-const GRADE_LBL = { psa10: "PSA 10", psa9: "PSA 9", raw: "Raw" };
-function bigSales(d) {
-  const ended = (d.ended || []).map((a) => `<li><img loading="lazy" src="${esc(a.img)}" alt="">
-      <div><div class="t">${badge("hot", "Auction ended")}${badge("raw", "eBay")}${esc(a.name)}</div><div class="s">${esc(a.set || a.title)}</div>
-        <div class="s">Last bid seen ${usd(a.price)} · ${a.bids} bids · ended ${fmtDay(a.ended)}${a.ref ? ` · ${a.ratio}× its PSA 10 sales (${usd(a.ref)})` : ""}. The final bid can be higher.</div>
-        <div class="links" style="display:flex;gap:6px;margin-top:4px"><a href="${esc(a.url)}" target="_blank" rel="noopener">Auction</a></div></div>
-      <div class="p"><b>${usd(a.price)}</b><small>PSA 10</small></div></li>`);
-  const big = (d.big || []).map((b) => `<li><img loading="lazy" src="${esc(thumb(b.img))}" alt="">
-      <div><div class="t">${badge(VENUE_CLS[b.venue] || "raw", b.venue)}${b.check ? badge(b.check === "check by hand" ? "wait" : "psa8", b.check) : ""}${esc(b.name)}</div>
-        <div class="s">${esc(b.set)} · ${GRADE_LBL[b.grade] || b.grade} · sold ${fmtDay(b.on)}${b.how && b.how !== "sale" ? ` (${esc(b.how)})` : ""}</div>
-        <div class="s">${b.ref ? `${b.ratio}× its other ${GRADE_LBL[b.grade] || ""} sales (median ${usd(b.ref)}, ${b.ref_n} in 90 days)` : "Few other sales to compare"}</div>
-        <div class="s ex">${esc(b.title)}</div>
-        <div class="links" style="display:flex;gap:6px;margin-top:4px"><a href="${esc(b.url)}" target="_blank" rel="noopener">PriceCharting</a></div></div>
-      <div class="p"><b>${usd(b.price)}</b><small>${GRADE_LBL[b.grade] || ""}</small></div></li>`);
-  const head = `<li class="day">Sales of ${usd(d.big_min)}+ in the last ${d.big_days} days, newest first. Auction-house sales (Fanatics, Goldin, Heritage) come through PriceCharting, usually a few days after the sale. Big eBay PSA 10 auctions show here within 2 hours of ending. "Check by hand": the price is far from the card's other sales, so it may be a different card or a bad record.</li>`;
-  return { n: ended.length + big.length, html: head + (ended.length ? `<li class="day">Auctions just ended</li>` + ended.join("") : "") + `<li class="day">Sales</li>` + (big.join("") || `<li class="empty">No big sales this week.</li>`) };
-}
+function limitRows(rows, n = 20) { return rows.map((r, i) => i < n ? r : r.replace('class="row ', 'hidden class="xtra row ')).join("") + (rows.length > n ? moreLi(rows.length) : ""); }
 async function renderSignals() {
   $("#signals-mode").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.m === sigState.mode);
-    b.onclick = () => { sigState.mode = b.dataset.m; sigState.k = "all"; sigState.open = null; renderSignals(); }; });
+    b.onclick = () => { sigState.mode = b.dataset.m; sigState.k = "all"; renderSignals(); }; });
   $("#signals-help").textContent = HELP[sigState.mode];
-  const list = $("#signals-list"), chipsEl = $("#signals-chips");
-  let html = "", chipsList = [], n = 0, when = "";
-  if (sigState.mode === "price" || sigState.mode === "record") {
+  const list = $("#signals-list"), chipsEl = $("#signals-chips"), top = $("#signals-top");
+  const file = { price: "signals.json", record: "signals.json", movers: "movers.json", gaps: "deep_scan.json" }[sigState.mode];
+  if (!(file in sigJson)) { list.innerHTML = skel(6); top.innerHTML = ""; }
+  let html = "", chipsList = [], n = 0, when = "", topHtml = "";
+  const mode = sigState.mode;
+  if (mode === "price" || mode === "record") {
     const d = await loadJson("signals.json");
-    if (!d) { list.innerHTML = `<li class="empty">Couldn't load signals.</li>`; return; }
+    if (mode !== sigState.mode) return;
+    if (!d) { list.innerHTML = empty("Couldn't load signals", "Pull to refresh in a minute.", "err"); return; }
     when = d.today;
-    if (sigState.mode === "price") {
+    if (mode === "price") {
       chipsList = [["all", "All"], ["raw", "Raw flips"], ["psa9", "PSA 9 lag"]];
       const rows = d.signals.filter((r) => sigState.k === "all" || r.signal === sigState.k); n = rows.length;
-      html = rows.map((r) => { const lag = r[r.signal], key = r.id + "|" + r.signal, open = sigState.open === key;
-        return `<li data-key="${esc(key)}"><img loading="lazy" src="${esc(thumb(r.img))}" alt="">
-          <div><div class="t">${badge(...SIG_TYPES[r.signal])}${esc(r.name)}</div><div class="s">${esc(r.set)}${r.mine ? " · Watch" : ""}</div>
-            <div class="s">PSA 10 <span class="${cls(r.psa10.move)}">${pct(r.psa10.move)}</span> · ${r.signal === "raw" ? "raw" : "PSA 9"} ${usd(lag.now)} <span class="${cls(lag.move)}">${pct(lag.move)}</span></div></div>
-          <div class="p"><b>${r.signal === "raw" ? usd(r.raw.now) : usd(r.psa9.now)}</b><small>${r.signal === "raw" ? "raw now" : "PSA 9 now"}</small></div>${open ? priceDetail(r) : ""}</li>`; }).join("") || `<li class="empty">No price signals today. They need 4+ clean PSA 10 sales in 30 days, so thin cards stay off.</li>`;
+      html = rows.map((r) => { const lag = r[r.signal];
+        return row({ key: r.id + "|" + r.signal, img: thumb(r.img), title: esc(r.name), tags: badge(...SIG_TYPES[r.signal]) + (r.mine ? tag("Watch") : "") + `<span class="m">${esc(r.set)}</span>`,
+          meta: `PSA 10 <span class="${cls(r.psa10.move)}">${pct(r.psa10.move)}</span> · ${r.signal === "raw" ? "raw" : "PSA 9"} <span class="${cls(lag.move)}">${pct(lag.move)}</span>`,
+          val: r.signal === "raw" ? usd(r.raw.now) : usd(r.psa9.now), sub: r.signal === "raw" ? "raw now" : "PSA 9 now", det: priceDetail(r) }); }).join("")
+        || empty("No price signals today", "They need 4+ clean PSA 10 sales in 30 days, so thin cards stay off.", "ok");
     } else {
       const R = d.record || { signals: [] }, rows = R.signals; n = rows.length;
-      const sum = [30, 90, 180].map((x) => { const s = R["d" + x] || {}; return `${x} days: ${s.n ? `${s.hits}/${s.n} hit, median ${pct(s.median)}` : "none yet"}`; }).join(" · ");
       const sc = await loadJson("signal_record.json"), T = sc && sc.days.at(-1);
       const pc0 = (v) => v === "" || v == null ? "—" : Math.round(v * 100) + "%";
-      const card = T ? (+T.card_aged ? `Card signals so far (${sc.min_age}+ days old): ${T.card_hits}/${T.card_aged} up 10%+, median ${pct(+T.card_median)}.` : `Card signals: ${T.card_n} logged, none 7 days old yet.`) : "";
-      const seal = T && +T.buy_7_n ? `Sealed Lab BUY calls, 7 days later: ${pc0(T.buy_7_hit)} rose, avg ${pct(+T.buy_7_avg)} (${T.buy_7_n} calls) vs every product ${pc0(T.all_7_hit)} rose, avg ${pct(+T.all_7_avg)}.` : "";
-      const trend = sc ? sc.days.slice(-14).map((r) => `${r.date.slice(5)}: cards ${r.card_aged ? r.card_hits + "/" + r.card_aged : "—"} · BUY 7d ${pc0(r.buy_7_hit)}`).reverse().join("<br>") : "";
-      html = (T ? `<li class="scorecard"><b>Scored daily at 6 PM (${fmtDay(T.date)})</b><br>${esc(card)}${seal ? "<br>" + esc(seal) : ""}<details><summary>Last 14 days</summary><span class="ex">${trend}</span></details></li>` : "")
-        + `<li class="scorecard">${esc(sum)}</li>` + rows.map((e) => { const mv = e.lag_now && e.lag_at ? e.lag_now / e.lag_at - 1 : null;
-        const done = [30, 90, 180].filter((x) => e["d" + x] !== undefined && e["d" + x] !== "");
-        const st = done.length ? (+e["d" + done.at(-1)] >= R.hit ? ["hit", "Hit"] : ["miss", "Miss"]) : ["wait", "Open"];
-        return `<li data-id="${esc(e.id)}"><div></div><div><div class="t">${badge(...st)}${badge(...SIG_TYPES[e.signal])}${esc(e.name)}</div>
-          <div class="s">Fired ${fmtDay(e.fired)} at ${usd(+e.lag_at)} · now ${usd(+e.lag_now)}${done.map((x) => ` · ${x}d ${pct(+e["d" + x])}`).join("")}</div></div>
-          <div class="p"><b class="${cls(mv)}">${pct(mv)}</b><small>since fired</small></div></li>`; }).join("");
+      const tile = (label, big, sub) => `<div><small>${label}</small><b>${big}</b>${sub ? `<em>${sub}</em>` : ""}</div>`;
+      const hitTile = (x) => { const s = R["d" + x] || {}; return tile(`Hits at ${x} days`, s.n ? `${s.hits}/${s.n}` : "—", s.n ? `median ${pct(s.median)}` : "none yet"); };
+      const trend = sc ? sc.days.slice(-14).map((r) => `<li><span>${fmtDay(r.date)}</span><b>cards ${r.card_aged ? r.card_hits + "/" + r.card_aged : "—"} · BUY 7d ${pc0(r.buy_7_hit)}</b></li>`).reverse().join("") : "";
+      topHtml = `<div class="strip">${hitTile(30)}${hitTile(90)}${hitTile(180)}
+        ${T ? (+T.card_aged ? tile("Card signals", `${T.card_hits}/${T.card_aged}`, `up 10%+ (${sc.min_age}+ days old) · median ${pct(+T.card_median)}`) : tile("Card signals", T.card_n, "logged, none 7 days old yet")) : ""}
+        ${T && +T.buy_7_n ? tile("Sealed BUY, 7 days", pc0(T.buy_7_hit) + " rose", `avg ${pct(+T.buy_7_avg, 1)} · ${T.buy_7_n} calls`) + tile("Every product, 7 days", pc0(T.all_7_hit) + " rose", `avg ${pct(+T.all_7_avg, 1)}`) : ""}</div>
+        ${T ? `<details class="fold" style="margin-top:12px"><summary><h2>Scored daily at 6 PM</h2><span class="head-num">${fmtDay(T.date)}</span>${CHEV}</summary><div class="fold-in"><div class="caps">Last 14 days</div><ul class="mini-sales">${trend}</ul></div></details>` : ""}`;
+      // newest-first within each status group
+      const sigImg = Object.fromEntries((d.signals || []).map((r) => [r.id, r.img]));
+      const status = (e) => { const done = [30, 90, 180].filter((x) => e["d" + x] !== undefined && e["d" + x] !== "");
+        return { done, st: done.length ? (+e["d" + done.at(-1)] >= R.hit ? "hit" : "miss") : "open" }; };
+      const groups = [["open", "Open"], ["hit", "Hits"], ["miss", "Misses"]];
+      html = groups.map(([g, gl]) => { const rs = rows.map((e) => ({ e, ...status(e) })).filter((x) => x.st === g);
+        if (!rs.length) return "";
+        return `<li class="group"><span class="caps">${gl}</span><span class="meta">${rs.length}</span></li>` + rs.map(({ e, done }) => {
+          const mv = e.lag_now && e.lag_at ? e.lag_now / e.lag_at - 1 : null, img = sigImg[e.id] || byId[e.id]?.img;
+          const lagName = e.signal === "raw" ? "Raw" : "PSA " + e.signal.slice(3);
+          return row({ key: e.key || e.id + e.fired, img: img ? thumb(img) : "", title: esc(e.name), tags: tag(SIG_TYPES[e.signal][1]), meta: `Fired ${fmtDay(e.fired)} at ${usd(+e.lag_at)} · now ${usd(+e.lag_now)}`,
+            val: pct(mv), valCls: cls(mv), sub: "since fired", det: `<div class="kv">
+              <div><small>Fired</small><b>${fmtDay(e.fired)}</b><em>${lagName} at ${usd(+e.lag_at)}</em></div>
+              <div><small>${lagName} now</small><b>${usd(+e.lag_now)}</b><em class="${cls(mv)}">${pct(mv)} since fired</em></div>
+              <div><small>PSA 10 when fired</small><b>${usd(+e.ten_at)}</b></div>
+              <div><small>Checked</small><b>${e.checked ? fmtDay(e.checked) : "—"}</b><em>last seen ${e.last_seen ? fmtDay(e.last_seen) : "—"}</em></div>
+              ${[30, 90, 180].map((x) => `<div><small>After ${x} days</small><b class="${done.includes(x) ? cls(+e["d" + x]) : ""}">${done.includes(x) ? pct(+e["d" + x]) : "—"}</b></div>`).join("")}</div>
+              <div class="btns">${btn(ebaySold(e.name + (e.signal === "raw" ? "" : " " + lagName)), `eBay sold (${lagName === "Raw" ? "raw" : lagName})`)}${btn(pcUrl(e.id), "PriceCharting")}${cardBtn(e.id, "PSA 10 chart ›")}</div>` })
+; }).join("");
+      }).join("") || empty("Nothing logged yet", "Signals are logged the day they first fire.");
     }
-  } else if (sigState.mode === "movers") {
+  } else if (mode === "movers") {
     const d = await loadJson("movers.json");
-    if (!d) { list.innerHTML = `<li class="empty">Couldn't load movers.</li>`; return; }
+    if (mode !== sigState.mode) return;
+    if (!d) { list.innerHTML = empty("Couldn't load movers", "", "err"); return; }
     when = d.at.slice(0, 10);
-    chipsList = [["all", "All"], ["big", "Big sales"], ["hot auction", "Hot auctions"], ["record sale", "Record sales"], ["check by hand", "Check by hand"]];
-    if (sigState.k === "big") { const r = bigSales(d); html = r.html; n = r.n; }
-    const rows = sigState.k === "big" ? [] : d.events.filter((e) => sigState.k === "all" || e.kind === sigState.k); if (sigState.k !== "big") n = rows.length;
-    const K = { "hot auction": ["hot", "Hot auction"], "record sale": ["rec", "Record sale"], "check by hand": ["wait", "Check by hand"] };
+    chipsList = [["all", "All"], ["hot auction", "Hot auctions"], ["record sale", "Record sales"], ["check by hand", "Check by hand"]];
+    const rows = d.events.filter((e) => sigState.k === "all" || e.kind === sigState.k); n = rows.length;
+    const K = { "hot auction": "Hot auction", "record sale": "Record sale", "check by hand": "Check by hand" };
     const left = (s) => { const h = (new Date(s) - Date.now()) / 36e5; return h <= 0 ? "ended" : h < 24 ? `ends in ${Math.floor(h)}h ${Math.round(h % 1 * 60)}m` : `ends ${fmtDay(s)}`; };
-    html = rows.map((e) => `<li><img loading="lazy" src="${esc(thumb(e.img))}" alt="">
-        <div><div class="t">${badge(...K[e.kind])}${esc(e.name)}</div><div class="s">${esc(e.set)}</div>
-          <div class="s">PSA 10 ${e.kind === "record sale" || e.on ? `sold ${usd(e.price)} ${e.on ? fmtDay(e.on) : ""}` : `bid ${usd(e.price)} · ${e.bids} bids · ${left(e.ends)}`} vs ${usd(e.ref10)} (${e.ratio.toFixed(2)}×)</div>
-          <div class="s">PSA 9 ${e.psa9 ? `${usd(e.psa9)} (${e.psa9_n} sales in 90d)` : "no recent sales"}</div>
-          <div class="links" style="display:flex;gap:6px;margin-top:4px"><a href="${esc(e.url)}" target="_blank" rel="noopener">${e.item ? "Auction" : "PriceCharting"}</a><a href="${esc(e.psa9_url)}" target="_blank" rel="noopener">PSA 9 on eBay</a></div></div>
-        <div class="p"><b>${e.psa9 ? usd(e.psa9) : "—"}</b><small>PSA 9</small></div></li>`).join("") || (sigState.k === "big" ? html : `<li class="empty">No movers right now.</li>`);
+    html = rows.map((e) => { const sold = e.kind === "record sale" || e.on;
+      return row({ img: thumb(e.img), title: esc(e.name), tags: (e.kind === "check by hand" ? tag(K[e.kind]) : badge("hot", K[e.kind])) + `<span class="m">${esc(e.set)}</span>`,
+        meta: `PSA 10 ${sold ? `sold ${usd(e.price)}` : `bid ${usd(e.price)}`} (${e.ratio.toFixed(2)}×)`,
+        val: e.psa9 ? usd(e.psa9) : "—", sub: "PSA 9", det: `<div class="kv">
+          <div><small>PSA 10 ${sold ? "sold" : "bid"}</small><b>${usd(e.price)}</b><em>${sold ? (e.on ? fmtDay(e.on) : "") : `${e.bids} bids · ${left(e.ends)}`}</em></div>
+          <div><small>vs 90-day sales</small><b>${e.ratio.toFixed(2)}×</b><em>median ${usd(e.ref10)}</em></div>
+          <div><small>PSA 9</small><b>${e.psa9 ? usd(e.psa9) : "—"}</b><em>${e.psa9 ? `${e.psa9_n} sales in 90 days` : "no recent sales"}</em></div>
+          <div><small>Set</small><b>${esc(e.set)}</b></div></div>
+          <div class="btns">${btn(e.url, e.item ? "Auction" : "PriceCharting", true)}${btn(e.psa9_url, "PSA 9 on eBay")}${byId[e.path] ? `<a href="#card=${encodeURIComponent(e.path)}" data-open="${esc(e.path)}">Full card page ›</a>` : ""}</div>` }); }).join("")
+      || empty("No movers right now", "Checked every 2 hours, 8 AM–10 PM.", "ok");
   } else {
     const d = await loadJson("deep_scan.json");
-    if (!d) { list.innerHTML = `<li class="empty">Couldn't load the grade gaps.</li>`; return; }
+    if (mode !== sigState.mode) return;
+    if (!d) { list.innerHTML = empty("Couldn't load the grade gaps", "", "err"); return; }
     when = d.today;
     chipsList = [["all", "All"], ["raw", "Raw gap"], ["psa8", "PSA 8 gap"], ["psa9", "PSA 9 gap"]];
     const rows = d.cards.map((c) => ({ c, kinds: Object.keys(GAP).filter((k) => GAP[k](c)) })).filter((x) => x.kinds.length && (sigState.k === "all" || x.kinds.includes(sigState.k)))
       .sort((a, b) => (b.c.real.psa9.now || 0) - (a.c.real.psa9.now || 0)); n = rows.length;
-    html = rows.map(({ c, kinds }) => { const open = sigState.open === c.path;
-      return `<li data-key="${esc(c.path)}"><img loading="lazy" src="${esc(thumb(c.img))}" alt="">
-        <div><div class="t">${kinds.map((k) => badge(k, { raw: "Raw gap", psa8: "PSA 8 gap", psa9: "PSA 9 gap" }[k])).join("")}${esc(c.title)}</div>
-          <div class="s">${esc(c.set.replace(/^pokemon_/, "").replace(/_/g, " "))}${c.gem != null ? ` · gem ${(c.gem * 100).toFixed(1)}%` : ""}</div>
-          <div class="s">Raw ${usd(c.real.raw.now)} · PSA 8 ${usd(c.real.psa8.now)} · PSA 9 ${usd(c.real.psa9.now)} · PSA 10 ${usd(c.real.psa10.now)}</div></div>
-        <div class="p"><b>${usd(c.real.raw.now)}</b><small>raw</small></div>${open ? gapDetail(c) : ""}</li>`; }).join("") || `<li class="empty">No grade gaps match.</li>`;
+    html = limitRows(rows.map(({ c, kinds }) => row({ key: c.path, img: thumb(c.img), title: esc(c.title),
+      tags: kinds.map((k, i) => i ? tag(GAP_NAMES[k]) : badge(k, GAP_NAMES[k])).join(""),
+      meta: `${esc(setName(c.set))}${c.gem != null ? ` · gem ${(c.gem * 100).toFixed(1)}%` : ""}`,
+      val: usd(c.real.raw.now), sub: "raw", det: gapDetail(c) })))
+      || empty("No grade gaps match", "Try another chip.");
   }
-  $("#signals-count").textContent = `${n} ${sigState.mode === "record" ? "logged" : "signals"}${when ? " · " + fmtDay(when) : ""}`;
+  $("#signals-count").textContent = `${n} ${mode === "record" ? "logged" : "signals"}${when ? " · " + fmtDay(when) : ""}`;
+  chipsEl.hidden = !chipsList.length;
   chipsEl.innerHTML = chipsList.map(([k, nm]) => `<button data-k="${k}" class="${k === sigState.k ? "on" : ""}">${nm}</button>`).join("");
   chipsEl.querySelectorAll("button").forEach((b) => b.onclick = () => { sigState.k = b.dataset.k; renderSignals(); });
+  top.innerHTML = topHtml; top.hidden = !topHtml;
   list.innerHTML = html;
-  list.querySelectorAll("li[data-key]").forEach((li) => li.onclick = (e) => {
-    const o = e.target.closest("[data-open]"); if (o) { e.preventDefault(); openCard(o.dataset.open); return; }
-    if (e.target.closest(".sig-detail")) return;
-    sigState.open = sigState.open === li.dataset.key ? null : li.dataset.key; renderSignals(); });
-  list.querySelectorAll("li[data-id]").forEach((li) => li.onclick = () => openCard(li.dataset.id));
 }
-const actState = { mode: "tcg", open: null, help: null };
+
+// ---------- TCGplayer activity ----------
+const actState = { mode: "tcg", help: null };
 function arbDetail(c) {
-  const sale = (x) => `<li>${fmtDay(x.sold_on)} · <b>${usd(x.price)}</b> ${x.how && x.how !== "sale" ? `<span class="ex">(${esc(x.how)})</span>` : ""} <span class="ex">${esc(x.title)}</span></li>`;
-  const nm = (x) => `<li><b>${usd(x.price)}</b> + ${usd(x.ship)} shipping = ${usd(x.total)} · ${esc(x.seller)}${x.qty > 1 ? ` (${x.qty} in stock)` : ""}</li>`;
-  return `<div class="sig-detail">
-    <div><b>Cheapest Near Mint on TCGplayer</b> (${esc(c.printing)})<ul class="ex" style="margin:4px 0 0;padding-left:18px">${c.nm.map(nm).join("")}</ul></div>
-    <div><b>Latest eBay raw sales</b> (any condition; median of the newest 7 = ${usd(c.ebay)}, lowest ${usd(c.ebay_floor)})<ul class="ex" style="margin:4px 0 0;padding-left:18px">${c.sales.map(sale).join("")}</ul></div>
-    <div>Resold on eBay at ${usd(c.ebay)}: about ${usd(c.net)} after fees and shipping, so <b class="${cls(c.profit)}">${usd(c.profit)}</b> on a ${usd(c.buy)} buy. At a con you keep the full price. TCGplayer's own market price: ${usd(c.tcg_market)}.${c.lone ? " Only one copy is this cheap; the next costs " + usd(c.nm[1].total) + ". It may be mispriced, mislabeled, or gone soon." : ""}</div>
-    <div class="links"><a href="${esc(c.tcg_url)}" target="_blank" rel="noopener">TCGplayer</a><a href="${ebaySold(c.name.replace(/[\[\]#]/g, "") + " " + c.set)}" target="_blank" rel="noopener">eBay sold</a><a href="${pcUrl(c.path)}" target="_blank" rel="noopener">PriceCharting</a></div></div>`;
+  const sale = (x) => `<li><span>${fmtDay(x.sold_on)}${x.how && x.how !== "sale" ? ` (${esc(x.how)})` : ""} · ${esc(x.title)}</span><b>${usd(x.price)}</b></li>`;
+  const nm = (x) => `<li><span>${esc(x.seller)}${x.qty > 1 ? ` (${x.qty} in stock)` : ""} · ${usd(x.price)} + ${usd(x.ship)} ship</span><b>${usd(x.total)}</b></li>`;
+  return `<div class="kv"><div><small>Buy on TCGplayer</small><b>${usd(c.buy)}</b><em>NM shipped · ${esc(c.printing)}</em></div>
+      <div><small>eBay raw (median 7)</small><b>${usd(c.ebay)}</b><em>lowest ${usd(c.ebay_floor)} · ${c.ebay_n} sales</em></div>
+      <div><small>eBay resale profit</small><b class="${cls(c.profit)}">${usd(c.profit)}</b><em>about ${usd(c.net)} after fees + ship</em></div>
+      <div><small>TCG market price</small><b>${usd(c.tcg_market)}</b><em>lowest listing ${usd(c.tcg_low)}</em></div></div>
+    <p>At a con you keep the full price.${c.lone ? " Only one copy is this cheap; the next costs " + usd(c.nm[1]?.total) + ". It may be mispriced, mislabeled, or gone soon." : ""}</p>
+    <div><div class="caps">Cheapest Near Mint on TCGplayer</div><ul class="mini-sales">${c.nm.map(nm).join("")}</ul></div>
+    <div><div class="caps">Latest eBay raw sales (any condition)</div><ul class="mini-sales">${c.sales.map(sale).join("")}</ul></div>
+    <div class="btns">${btn(c.tcg_url, "TCGplayer", true)}${btn(ebaySold(c.name.replace(/[\[\]#]/g, "") + " " + c.set), "eBay sold")}${btn(pcUrl(c.path), "PriceCharting")}</div>`;
 }
 async function renderArb() {
-  const d = await loadJson("raw_arb.json"), list = $("#activity-list");
-  if (!d) { list.innerHTML = `<li class="empty">Couldn't load the TCG vs eBay scan.</li>`; return; }
+  const list = $("#activity-list");
+  if (!("raw_arb.json" in sigJson)) list.innerHTML = skel(6);
+  const d = await loadJson("raw_arb.json");
+  if (actState.mode !== "arb") return;
+  if (!d) { list.innerHTML = empty("Couldn't load the TCG vs eBay scan", "", "err"); return; }
   $("#activity-help").textContent = `Raw cards where the cheapest Near Mint English copy on TCGplayer, shipping included, is ${Math.round(d.gap * 100)}%+ under the median of the newest 7 eBay raw sales (${d.min_sales}+ clean eBay sales in ${d.days} days; no graded, lots, sealed promos, foreign or reverse copies). eBay raw sales mix conditions, so check the photos in the sold listings. Profit assumes a resale on eBay (${(d.ebay_fee * 100).toFixed(2)}% fee + $0.40 + $${d.ship_out} shipping); at a con you keep the full price. Checked on TCGplayer: the ${d.checked} widest gaps of ${d.candidates}.`;
   $("#activity-count").textContent = `${d.cards.length} buys · ${fmtDay(d.today)}`;
-  list.innerHTML = d.cards.map((c) => { const open = actState.open === c.path;
-    return `<li data-key="${esc(c.path)}"><img loading="lazy" src="${esc(c.img)}" alt="">
-      <div><div class="t">${badge("raw", Math.round(c.gap * 100) + "% under eBay")}${c.lone ? badge("wait", "1 cheap copy") : ""}${esc(c.name)}</div><div class="s">${esc(c.set)} · ${esc(c.printing)}</div>
-        <div class="s">TCGplayer NM ${usd(c.buy)} shipped · eBay raw ${usd(c.ebay)} (${c.ebay_n} sales in ${d.days} days) · eBay resale <span class="${cls(c.profit)}">${usd(c.profit)}</span></div></div>
-      <div class="p"><b>${usd(c.buy)}</b><small>NM shipped</small></div>${open ? arbDetail(c) : ""}</li>`; }).join("")
-    || `<li class="empty">No Near Mint copies ${Math.round(d.gap * 100)}%+ under eBay today.</li>`;
-  list.querySelectorAll("li[data-key]").forEach((li) => li.onclick = (e) => {
-    if (e.target.closest(".sig-detail")) return;
-    actState.open = actState.open === li.dataset.key ? null : li.dataset.key; renderArb(); });
+  list.innerHTML = d.cards.map((c) => row({ key: c.path, img: c.img, title: esc(c.name),
+      tags: `<span class="pill down">−${Math.round(c.gap * 100)}%</span>${c.lone ? tag("1 cheap copy") : ""}<span class="m">${esc(c.set)}</span>`,
+      meta: `eBay ${usd(c.ebay)} · resale <span class="${cls(c.profit)}">${c.profit >= 0 ? "+" : "−"}${usd(Math.abs(c.profit))}</span>`,
+      val: usd(c.buy), sub: "TCG NM", det: arbDetail(c) })).join("")
+    || empty(`Nothing ${Math.round(d.gap * 100)}%+ under eBay today`, `${d.checked} of ${d.candidates} candidates checked on TCGplayer.`, "ok");
 }
 async function renderActivity() {
   $("#activity-mode").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.m === actState.mode);
-    b.onclick = () => { actState.mode = b.dataset.m; actState.open = null; renderActivity(); }; });
+    b.onclick = () => { actState.mode = b.dataset.m; renderActivity(); }; });
   if (actState.help === null) actState.help = $("#activity-help").innerHTML;
   if (actState.mode === "arb") return renderArb();
   $("#activity-help").innerHTML = actState.help;
+  if (!("tcg_activity.json" in sigJson)) $("#activity-list").innerHTML = skel(5);
   const d = await loadJson("tcg_activity.json");
-  if (!d) { $("#activity-list").innerHTML = `<li class="empty">Couldn't load TCGplayer activity.</li>`; return; }
-  $("#activity-count").textContent = `${d.cards.length} flagged · ${d.checked} checked on TCGplayer · ${fmtDay(d.today)}`;
+  if (actState.mode !== "tcg") return;
+  if (!d) { $("#activity-list").innerHTML = empty("Couldn't load TCGplayer activity", "", "err"); return; }
+  $("#activity-count").textContent = `${d.cards.length} flagged · ${d.checked} checked · ${fmtDay(d.today)}`;
   const label = { buyout: "Buyout", run: "Run", volume: "Volume spike" };
-  $("#activity-list").innerHTML = d.cards.map((c) => `<li><img loading="lazy" src="${esc(c.img)}" alt="">
-    <div><div class="t">${c.kinds.map((k) => badge(k, label[k])).join("")}${esc(c.name)}</div><div class="s">${esc(c.set)}${c.sub ? " · " + esc(c.sub) : ""}</div>
-      <div class="s">Market ${usd(c.market)}${c.market_then ? ` (${pct(c.mkt_move)} since ${fmtDay(c.since)})` : ""} · lowest listing ${usd(c.low)}${c.low_then ? ` (${pct(c.low_move)})` : ""}
-      ${c.volume ? ` · sold ${c.volume.recent.join(" + ")} in the last 6 days vs ${c.volume.base} usual per 3 days` : ""}${c.supply ? ` · ${c.supply.listings} listings` : ""}</div></div>
-    <div class="p"><b>${usd(c.market)}</b><small><a href="${esc(c.url)}" target="_blank" rel="noopener">TCGplayer</a></small></div></li>`).join("")
-    || `<li class="empty">No unusual TCGplayer activity today. ${d.history_days < d.lookback ? `Buyout and run flags need ${d.lookback} days of daily prices; they start once ${d.lookback - d.history_days} more days are logged.` : ""} Volume spikes were checked on ${d.checked} cards.</li>`;
+  $("#activity-list").innerHTML = d.cards.map((c) => row({ img: c.img, title: esc(c.name),
+    tags: c.kinds.map((k, i) => i ? tag(label[k]) : badge(k, label[k])).join("") + `<span class="m">${esc(c.set)}${c.sub ? " · " + esc(c.sub) : ""}</span>`,
+    meta: `Market ${usd(c.market)}${c.market_then ? ` <span class="${cls(c.mkt_move)}">${pct(c.mkt_move)}</span>` : ""} · low ${usd(c.low)}${c.low_then ? ` <span class="${cls(c.low_move)}">${pct(c.low_move)}</span>` : ""}`,
+    val: usd(c.market), sub: c.market_then ? pct(c.mkt_move) : "market", subCls: c.market_then ? cls(c.mkt_move) : "",
+    det: `<div class="kv"><div><small>Market</small><b>${usd(c.market)}</b><em>${c.market_then ? `${pct(c.mkt_move)} since ${fmtDay(c.since)}` : "TCGplayer market price"}</em></div>
+        <div><small>Lowest listing</small><b>${usd(c.low)}</b><em>${c.low_then ? `${pct(c.low_move)} since ${fmtDay(c.since)}` : ""}</em></div>
+        ${c.volume ? `<div><small>Sold, last 6 days</small><b>${c.volume.recent.join(" + ")}</b><em>vs ${c.volume.base} usual per 3 days</em></div>` : ""}
+        ${c.supply ? `<div><small>Listings</small><b>${c.supply.listings}</b></div>` : ""}</div>
+      <div class="btns">${btn(c.url, "TCGplayer", true)}</div>` })).join("")
+    || empty("Nothing unusual today", `${d.checked} cards checked for volume spikes.${d.history_days < d.lookback ? ` Buyout and run flags need ${d.lookback} days of daily prices; they start once ${d.lookback - d.history_days} more days are logged.` : ""}`, "ok");
 }
 
 // ---------- routing ----------
@@ -686,8 +783,9 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "signals", "activity"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
   state.view = view;
+  if (view !== "card") state.tab = view;  // a card page keeps the tab it was opened from lit
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
-  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view || (view === "card" && b.dataset.view === "sales")));
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === state.tab));
   if (view === "cycle") renderCycle();
   if (view === "sales") renderSales();
   if (view === "cards") renderCards();
@@ -698,12 +796,30 @@ function route() {
   window.scrollTo(0, 0);
 }
 
+// one click handler for every expandable row, "About ›" toggle, "Show all" and card link
+document.addEventListener("click", (e) => {
+  const o = e.target.closest("[data-open]");
+  if (o) { e.preventDefault(); openCard(o.dataset.open); return; }
+  const a = e.target.closest("[data-about]");
+  if (a) { const el = document.getElementById(a.dataset.about); el.hidden = !el.hidden; a.setAttribute("aria-expanded", String(!el.hidden)); return; }
+  const m = e.target.closest("[data-more]");
+  if (m) { const li = m.closest("li"); li.parentElement.querySelectorAll(":scope > .xtra").forEach((x) => x.hidden = false); li.remove(); return; }
+  const s = e.target.closest(".row > .sum");
+  if (s && !e.target.closest("a") && !s.parentElement.classList.contains("skel")) {
+    const li = s.parentElement, was = li.classList.contains("open");
+    li.parentElement.querySelectorAll(":scope > .row.open").forEach((x) => x.classList.remove("open"));
+    li.classList.toggle("open", !was);
+  }
+});
+// charts drawn inside a closed panel have no size until it opens
+document.addEventListener("toggle", (e) => { if (e.target.open) Object.values(charts).forEach((c) => c.canvas.isConnected && c.resize()); }, true);
+
 async function init() {
   const r = await fetch("data.json?v=" + Date.now(), { cache: "no-store" });
   D = await r.json();
   D.cards.forEach((c) => byId[c.id] = c);
   const upd = new Date(D.updated);
-  $("#updated").textContent = "updated " + upd.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  if ($("#updated")) $("#updated").textContent = upd.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => go(b.dataset.view));
   document.querySelectorAll("#range-short button").forEach((b) => b.onclick = () => {
     state.shortDays = +b.dataset.d; document.querySelectorAll("#range-short button").forEach((x) => x.classList.toggle("on", x === b)); renderShort(SEG_ORDER.filter((k) => D.segments[k] && k !== "sealed"));
@@ -724,4 +840,4 @@ async function init() {
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", route);
   route();
 }
-init().catch((e) => { $("#updated").textContent = "couldn't load data"; console.error(e); });
+init().catch((e) => { $("#verdict").innerHTML = `<ul class="list">${empty("Couldn't load the market data", "Check your connection and reload.", "err")}</ul>`; $("#seg-grid").innerHTML = ""; console.error(e); });

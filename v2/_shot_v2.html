@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}iframe{border:0;width:390px;height:1600px;display:block}</style></head><body>
+<iframe id="f"></iframe>
+<script>
+const q = new URLSearchParams(location.search), f = document.getElementById("f");
+f.src = "http://localhost:8766/v2/" + (q.get("rows") ? "?rows=" + q.get("rows") : "") + (q.get("h") ? "#" + q.get("h") : "");
+f.onload = () => setTimeout(() => {
+  const w = f.contentWindow, d = f.contentDocument;
+  try { if (q.get("js")) new w.Function("d", "w", q.get("js"))(d, w); } catch (e) { d.body.insertAdjacentHTML("afterbegin", "<pre style='color:red'>" + e + "</pre>"); }
+  setTimeout(() => { if (q.get("y")) w.scrollTo(0, +q.get("y")); }, 1200);
+}, 2500);
+</script></body></html>

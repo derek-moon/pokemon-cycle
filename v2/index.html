@@ -14,22 +14,22 @@
 <meta name="apple-mobile-web-app-title" content="Sealed Lab">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon-192.png">
-<link rel="stylesheet" href="v2.css?v=1c76cd60">
+<link rel="stylesheet" href="v2.css?v=a63b2e5e">
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="../" aria-label="Main"><span class="dot"></span></a>
-  <nav class="switch" aria-label="Pages"><a href="../">Main</a><a href="./" class="on" aria-current="page">Sealed</a><a href="../scan/">Scan</a><a href="../scan/offers.html">Offers</a><a href="../v3/">V3</a></nav>
-  <span class="updated" id="updated"><span class="sk n2" style="display:inline-block;width:44px"></span></span>
-</header>
+<header class="top"><div class="bar"><a class="brand" href="./"><span class="dot"></span>Sealed Lab</a>
+  <nav class="switch" aria-label="Pages"><a href="../">Main</a><a href="./" class="on" aria-current="page">Sealed</a><a href="../scan/">Scan</a><a href="../scan/offers.html">Offers</a><a href="../v3/">V3</a></nav></div></header>
 
 <main>
   <!-- ========== Sets ========== -->
   <section id="view-sets" class="view">
+    <div class="intro"><h1>Sealed Lab</h1><div class="meta" id="updated">Every set's booster box, scored daily</div>
+      <button class="how-t" data-how="lab-how">How this works <i class="chev">›</i></button></div>
+    <div class="how" id="lab-how"><div><p style="margin-top:8px">One product per set (the booster box, or the ETB when there's no box), priced from eBay sales or TCGplayer, with supply = listings within 20% of market on TCGplayer + eBay, logged daily. Each set gets a quality score (chase, depth, growth, scarcity: how well it holds value) and a buy signal (demand, supply, stock, price: timing). Tap any row for its numbers.</p></div></div>
+    <div class="panel hero-card" id="pulse" style="margin:16px 0 12px"><span class="sk l2" style="margin:0"></span><span class="sk l1" style="height:26px;width:40%;margin-top:10px"></span><span class="sk l2"></span></div>
     <a class="brief-link" href="#today"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
-      <div><b>This morning's brief</b><small id="brief-sub">PSA 10s, modern sealed, your products</small></div><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></a>
-    <div class="verdict" id="read"><span class="sk l2"></span><span class="sk l1" style="margin-top:10px;height:20px"></span><span class="sk l1" style="margin-top:10px;width:95%"></span><span class="sk l1" style="margin-top:6px"></span></div>
-    <div class="pulse" id="pulse"></div>
+      <div><b>This morning's brief</b><small id="brief-sub">PSA 10s, modern sealed, your products</small></div><i class="chev">›</i></a>
+    <div class="verdict" id="read"><span class="sk l2" style="margin:0"></span><span class="sk l1" style="margin-top:12px"></span><span class="sk l1" style="margin-top:8px;width:90%"></span></div>
     <div class="list-head">
       <div><h2>All sets</h2><span class="hint" id="set-count"></span></div>
       <button class="btn" id="filter-btn" aria-expanded="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter &amp; sort</button>
@@ -48,33 +48,33 @@
   <!-- ========== Movers ========== -->
   <section id="view-movers" class="view" hidden>
     <div class="sec-head"><h2>This week vs last week</h2></div>
-    <div class="fold" data-fold="wk-price"><button class="fold-h"><span class="fold-t">Price <small>· 1 week</small></span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="wk-price"><button class="fold-h"><span class="fold-t">Price <small>· 1 week</small></span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><ul class="xlist" id="wk-price"></ul></div></div></div>
-    <div class="fold" data-fold="wk-supply"><button class="fold-h"><span class="fold-t">Stock <small>· 7 days</small></span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="wk-supply"><button class="fold-h"><span class="fold-t">Stock <small>· 7 days</small></span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><p class="note" style="margin:0 0 4px">TCGplayer + eBay listings within 20% of market.</p><ul class="xlist" id="wk-supply"></ul></div></div></div>
-    <div class="fold" data-fold="wk-sales"><button class="fold-h"><span class="fold-t">Sales <small>· vs week before</small></span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="wk-sales"><button class="fold-h"><span class="fold-t">Sales <small>· vs week before</small></span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><ul class="xlist" id="wk-sales"></ul></div></div></div>
-    <div class="fold" data-fold="wk-signal"><button class="fold-h"><span class="fold-t">Signal changes</span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="wk-signal"><button class="fold-h"><span class="fold-t">Signal changes</span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><ul class="xlist" id="wk-signal"></ul></div></div></div>
 
     <div class="sec-head" style="margin-top:24px"><h2>What's moving</h2><div class="seg-toggle" id="mv-window"><button data-w="chg1w">1W</button><button data-w="chg4w" class="on">4W</button><button data-w="chg12w">12W</button><button data-w="chg52w">1Y</button></div></div>
     <div class="chips scroll" id="mv-era" style="margin-bottom:12px"></div>
-    <div class="fold" data-fold="mv-up"><button class="fold-h"><span class="fold-t">Price up</span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="mv-up"><button class="fold-h"><span class="fold-t">Price up <small></small></span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><ul class="xlist" id="mv-up"></ul></div></div></div>
-    <div class="fold" data-fold="mv-down"><button class="fold-h"><span class="fold-t">Price down</span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="mv-down"><button class="fold-h"><span class="fold-t">Price down <small></small></span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><ul class="xlist" id="mv-down"></ul></div></div></div>
-    <div class="fold" data-fold="mv-demand"><button class="fold-h"><span class="fold-t">Demand rising</span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="mv-demand"><button class="fold-h"><span class="fold-t">Demand rising</span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><p class="note" style="margin:0 0 4px">Boxes sold, last 4 weeks vs the 4 before.</p><ul class="xlist" id="mv-demand"></ul></div></div></div>
-    <div class="fold" data-fold="mv-stock"><button class="fold-h"><span class="fold-t">Supply drying up</span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="mv-stock"><button class="fold-h"><span class="fold-t">Supply drying up</span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><p class="note" style="margin:0 0 4px">Least days of stock at the current selling pace.</p><ul class="xlist" id="mv-stock"></ul></div></div></div>
 
     <div class="sec-head" style="margin-top:24px"><h2>Charts</h2></div>
-    <div class="fold" data-fold="sea"><button class="fold-h"><span class="fold-t">Best months to buy</span><span class="fold-n" id="sea-hint"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="sea"><button class="fold-h"><span class="fold-t">Best months to buy</span><span class="fold-n" id="sea-hint"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in">
         <p class="note" style="margin-top:0">Typical month-over-month change in sealed box and ETB prices by calendar month (PriceCharting, 2022 on). Low bars = prices sit still: buy then.</p>
         <div class="chart-box short"><canvas id="sea-chart"></canvas></div>
         <p class="note" id="sea-note"></p></div></div></div>
-    <div class="fold" data-fold="idx"><button class="fold-h"><span class="fold-t">Market index</span><span class="fold-n" id="idx-hint"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="idx"><button class="fold-h"><span class="fold-t">Market index</span><span class="fold-n" id="idx-hint"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in">
         <p class="note" style="margin-top:0">Every tracked box, price vs a year ago (each set = 100 at its first week), median by era. Bars = boxes sold per week, all sets.</p>
         <div class="chart-box tall"><canvas id="idx-chart"></canvas></div></div></div></div>
@@ -96,19 +96,19 @@
       <p class="hype-read" id="hype-read"><span class="sk l1"></span><span class="sk l1" style="margin-top:6px;width:90%"></span></p>
       <ul class="xlist" id="hype-list"></ul>
     </div>
-    <div class="fold open" data-fold="gt"><button class="fold-h"><span class="fold-t">Search interest by set</span><span class="fold-n" id="gt-at"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold open" data-fold="gt"><button class="fold-h"><span class="fold-t">Search interest by set</span><span class="fold-n" id="gt-at"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in">
-        <div class="chips" id="gt-chips"></div>
+        <div class="chips scroll" id="gt-chips" style="margin:0 -20px 4px;padding:0 20px"></div>
         <div class="chart-box"><canvas id="gt-chart"></canvas></div>
         <div class="key" id="gt-key"></div>
         <p class="note" id="gt-hint">Google Trends, US, last 90 days. 100 = the busiest day for the busiest set shown. Tap a set to add or remove it.</p></div></div></div>
-    <div class="fold" data-fold="yt"><button class="fold-h"><span class="fold-t">YouTube attention</span><span class="fold-n" id="yt-at"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="yt"><button class="fold-h"><span class="fold-t">YouTube attention</span><span class="fold-n" id="yt-at"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in">
         <div class="seg-toggle" id="yt-group"><button data-g="market" class="on">Market channels</button><button data-g="hobby">Hobby / rips</button><button data-g="live">Live rips</button></div>
         <div class="chart-box"><canvas id="yt-chart"></canvas></div>
         <div class="key" id="yt-key"></div>
         <button class="more" id="yt-all" style="margin-top:12px"></button>
-        <div class="fold" data-fold="yt-list" style="margin-top:12px"><button class="fold-h"><span class="fold-t">Channels &amp; latest videos</span><span class="fold-n" id="yt-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+        <div class="fold" data-fold="yt-list" style="margin-top:12px"><button class="fold-h"><span class="fold-t">Latest videos</span><span class="fold-n" id="yt-n"></span><i class="chev">›</i></button>
           <div class="fold-b"><div class="in"><ul class="xlist noimg" id="yt-list"></ul></div></div></div>
       </div></div></div>
     <div class="sec-head" style="margin-top:24px"><div><h2>Sets in the videos</h2><span class="hint">tracked channels' latest uploads</span></div></div>
@@ -133,11 +133,11 @@
     <div class="how" id="rip-how"><div><p id="rip-pnote"></p></div></div>
     <div class="chips scroll" id="rip-sets" style="margin-bottom:12px"></div>
     <div class="pulse" id="rip-pulse"></div>
-    <div class="sec-head"><div><h2>Which product to rip</h2><span class="hint">price ÷ packs vs average pack value</span></div></div>
+    <div class="sec-head"><div><h2>Which product to rip</h2><span class="hint">cost per pack · share of the price you pull back</span></div></div>
     <div class="panel tight"><ul class="xlist rip-prods" id="rip-prods"></ul></div>
-    <div class="fold" data-fold="rip-chart"><button class="fold-h"><span class="fold-t">Cost per pack <small>· TCGplayer weekly</small></span><span class="fold-n" id="rip-cpp"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
-      <div class="fold-b"><div class="in"><div class="chart-box"><canvas id="rip-chart"></canvas></div><div class="key" id="rip-key"></div></div></div></div>
-    <div class="fold" data-fold="rip-tiers"><button class="fold-h"><span class="fold-t">Hit rates &amp; sources</span><span class="fold-n" id="rip-ev"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="rip-chart"><button class="fold-h"><span class="fold-t">Cost per pack</span><span class="fold-n" id="rip-cpp"></span><i class="chev">›</i></button>
+      <div class="fold-b"><div class="in"><p class="note" style="margin-top:0">TCGplayer weekly, per pack after any bonus pack.</p><div class="chart-box"><canvas id="rip-chart"></canvas></div><div class="key" id="rip-key"></div></div></div></div>
+    <div class="fold" data-fold="rip-tiers"><button class="fold-h"><span class="fold-t">Hit rates &amp; sources</span><span class="fold-n" id="rip-ev"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><ul class="xlist" id="rip-tiers"></ul><p class="note" id="rip-src"></p></div></div></div>
     <div class="panel" style="margin-top:24px">
       <div class="panel-head"><h2>Chase cards</h2><span class="hint">TCGplayer market</span></div>
@@ -161,9 +161,9 @@
     <div class="sec-head"><div><h2>Your products</h2><span class="hint">TCGplayer market · stock is TCGplayer + eBay</span></div></div>
     <div class="panel tight"><ul class="xlist" id="today-focus"></ul></div>
     <div class="sec-head"><div><h2>Scarlet &amp; Violet + Mega movers</h2><span class="hint">4 weeks</span></div></div>
-    <div class="fold open" data-fold="today-up"><button class="fold-h"><span class="fold-t">Up</span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold open" data-fold="today-up"><button class="fold-h"><span class="fold-t">Up</span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><ul class="xlist" id="today-up"></ul></div></div></div>
-    <div class="fold" data-fold="today-down"><button class="fold-h"><span class="fold-t">Down</span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+    <div class="fold" data-fold="today-down"><button class="fold-h"><span class="fold-t">Down</span><span class="fold-n"></span><i class="chev">›</i></button>
       <div class="fold-b"><div class="in"><ul class="xlist" id="today-down"></ul></div></div></div>
     <a class="btn ghost" href="#" style="margin-top:12px">All sets ›</a>
   </section>
@@ -183,7 +183,7 @@
       <div class="panel-head"><h2>Chase PSA 10s</h2><span class="hint">PriceCharting</span></div>
       <div class="chips scroll" id="ub-pick" style="margin-bottom:12px"></div>
       <div class="cardgrid" id="ub-cards"></div>
-      <div class="fold" data-fold="ub-detail" style="margin-top:14px"><button class="fold-h"><span class="fold-t">Pop, raw price &amp; sales pace</span><span class="fold-n"></span><i class="chev"><svg viewBox="0 0 14 14"><path d="M5 3l4 4-4 4"/></svg></i></button>
+      <div class="fold" data-fold="ub-detail" style="margin-top:14px"><button class="fold-h"><span class="fold-t">Pop &amp; sales pace</span><span class="fold-n"></span><i class="chev">›</i></button>
         <div class="fold-b"><div class="in"><ul class="xlist" id="ub-detail"></ul></div></div></div>
     </div>
   </section>
@@ -201,6 +201,6 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="v2.js?v=03920502"></script>
+<script src="v2.js?v=46293b9d"></script>
 </body>
 </html>
