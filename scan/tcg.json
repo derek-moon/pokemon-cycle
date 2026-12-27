@@ -1,9 +1,9 @@
 {
- "at": "2026-12-27T12:06",
+ "at": "2026-12-27T13:14",
  "targets": 72,
  "scanned": 72,
  "calls": 72,
- "seconds": 238,
+ "seconds": 245,
  "stopped": "",
  "products": [
   {
@@ -118,7 +118,7 @@
    "contents": null,
    "name": "Darkness Ablaze Booster Box",
    "url": "https://www.tcgplayer.com/product/216853?Language=English&Condition=Unopened",
-   "listings": 23,
+   "listings": 24,
    "listing": {
     "price": 379.95,
     "ship": 0.0,
@@ -222,7 +222,7 @@
    "contents": null,
    "name": "Vivid Voltage Elite Trainer Box",
    "url": "https://www.tcgplayer.com/product/221752?Language=English&Condition=Unopened",
-   "listings": 15,
+   "listings": 16,
    "listing": {
     "price": 168.0,
     "ship": 2.0,
@@ -482,20 +482,20 @@
    "contents": null,
    "name": "Fusion Strike Elite Trainer Box",
    "url": "https://www.tcgplayer.com/product/247671?Language=English&Condition=Unopened",
-   "listings": 17,
+   "listings": 15,
    "listing": {
-    "price": 374.99,
-    "ship": 19.99,
-    "total": 394.98,
+    "price": 399.97,
+    "ship": 0.0,
+    "total": 399.97,
     "ref": 310.91,
     "basis": "30d TCG sales, 44 sold",
-    "off": 0.2703997941526486,
-    "seller": "Godsarena",
-    "rating": 99.9,
-    "sales": 50000,
+    "off": 0.28644945482615536,
+    "seller": "mnbaseball",
+    "rating": 100.0,
+    "sales": 3843,
     "qty": 1,
     "custom": false,
-    "key": "247671:735783869.0:394.98"
+    "key": "247671:524027335.0:399.97"
    },
    "deal": false,
    "notes": []
@@ -956,7 +956,7 @@
    "contents": null,
    "name": "Silver Tempest Booster Bundle",
    "url": "https://www.tcgplayer.com/product/283396?Language=English&Condition=Unopened",
-   "listings": 9,
+   "listings": 10,
    "listing": {
     "price": 121.98,
     "ship": 0.0,
@@ -1117,9 +1117,9 @@
     "price": 1394.99,
     "ship": 4.99,
     "total": 1399.98,
-    "ref": 716.65,
-    "basis": "TCG market",
-    "off": 0.9535058954859417,
+    "ref": 683.91,
+    "basis": "30d TCG sales, 12 sold",
+    "off": 1.0470237311927009,
     "seller": "ScottsdaleTCG",
     "rating": 100.0,
     "sales": 599,
@@ -1216,20 +1216,20 @@
    "contents": null,
    "name": "Lost Thunder Booster Box",
    "url": "https://www.tcgplayer.com/product/175509?Language=English&Condition=Unopened",
-   "listings": 3,
+   "listings": 2,
    "listing": {
-    "price": 3895.95,
-    "ship": 0.0,
-    "total": 3895.95,
+    "price": 3999.99,
+    "ship": 9.99,
+    "total": 4009.9799999999996,
     "ref": 1997.495,
     "basis": "90d TCG sales, 4 sold",
-    "off": 0.9504178984177682,
-    "seller": "Frame Perfect",
-    "rating": 100.0,
-    "sales": 1365,
+    "off": 1.007504399260073,
+    "seller": "sportsmb",
+    "rating": 99.9,
+    "sales": 1512,
     "qty": 1,
     "custom": false,
-    "key": "175509:650854295.0:3895.95"
+    "key": "175509:663344363.0:4009.98"
    },
    "deal": false,
    "notes": []
@@ -1502,7 +1502,7 @@
    "contents": null,
    "name": "Crown Zenith Booster Bundle",
    "url": "https://www.tcgplayer.com/product/527562?Language=English&Condition=Unopened",
-   "listings": 15,
+   "listings": 16,
    "listing": {
     "price": 244.99,
     "ship": 0.0,
@@ -1788,7 +1788,7 @@
    "contents": 1273.6,
    "name": "30th Celebration Elite Trainer Box Case",
    "url": "https://www.tcgplayer.com/product/709036?Language=English&Condition=Unopened",
-   "listings": 20,
+   "listings": 21,
    "listing": {
     "price": 1229.17,
     "ship": 0.0,
@@ -1799,7 +1799,7 @@
     "seller": "Player One Services",
     "rating": 100.0,
     "sales": 10000,
-    "qty": 10,
+    "qty": 9,
     "custom": false,
     "key": "709036:888227569.0:1229.17"
    },
