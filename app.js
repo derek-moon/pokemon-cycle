@@ -569,8 +569,8 @@ async function renderSignals() {
       const card = T ? (+T.card_aged ? `Card signals so far (${sc.min_age}+ days old): ${T.card_hits}/${T.card_aged} up 10%+, median ${pct(+T.card_median)}.` : `Card signals: ${T.card_n} logged, none 7 days old yet.`) : "";
       const seal = T && +T.buy_7_n ? `Sealed Lab BUY calls, 7 days later: ${pc0(T.buy_7_hit)} rose, avg ${pct(+T.buy_7_avg)} (${T.buy_7_n} calls) vs every product ${pc0(T.all_7_hit)} rose, avg ${pct(+T.all_7_avg)}.` : "";
       const trend = sc ? sc.days.slice(-14).map((r) => `${r.date.slice(5)}: cards ${r.card_aged ? r.card_hits + "/" + r.card_aged : "—"} · BUY 7d ${pc0(r.buy_7_hit)}`).reverse().join("<br>") : "";
-      html = (T ? `<li class="day"><b>Scored daily at 6 PM (${fmtDay(T.date)})</b><br>${esc(card)}<br>${esc(seal)}<details><summary>Last 14 days</summary><span class="ex">${trend}</span></details></li>` : "")
-        + `<li class="day">${esc(sum)}</li>` + rows.map((e) => { const mv = e.lag_now && e.lag_at ? e.lag_now / e.lag_at - 1 : null;
+      html = (T ? `<li class="scorecard"><b>Scored daily at 6 PM (${fmtDay(T.date)})</b><br>${esc(card)}${seal ? "<br>" + esc(seal) : ""}<details><summary>Last 14 days</summary><span class="ex">${trend}</span></details></li>` : "")
+        + `<li class="scorecard">${esc(sum)}</li>` + rows.map((e) => { const mv = e.lag_now && e.lag_at ? e.lag_now / e.lag_at - 1 : null;
         const done = [30, 90, 180].filter((x) => e["d" + x] !== undefined && e["d" + x] !== "");
         const st = done.length ? (+e["d" + done.at(-1)] >= R.hit ? ["hit", "Hit"] : ["miss", "Miss"]) : ["wait", "Open"];
         return `<li data-id="${esc(e.id)}"><div></div><div><div class="t">${badge(...st)}${badge(...SIG_TYPES[e.signal])}${esc(e.name)}</div>
