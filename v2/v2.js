@@ -92,7 +92,7 @@ const cookTitle = (s) => `Sideways ${s.cooking.months} months: $${Math.round(s.c
 const cook = (s) => s.cooking ? `<span class="tag" title="${cookTitle(s)}">🍞 ${s.cooking.months} mo</span>` : "";
 const sqTitle = (s) => `Since ${fmtDay(s.squeeze.since)}: TCGplayer market $${Math.round(s.squeeze.market_from)} → $${Math.round(s.squeeze.market_to)}, listings ${s.squeeze.listings_from} → ${s.squeeze.listings_to}`;
 const squeeze = (s) => s.squeeze ? `<span class="tag squeeze" title="${sqTitle(s)}">🔥 squeeze</span>` : "";
-const sigPill = (s, all) => s.signal_tier === "NEUTRAL" && !all ? "" : `<span class="pill ${s.signal_tier}">${s.signal_tier}</span>`;
+const sigPill = (s, all) => s.signal_tier === "NEUTRAL" && !all ? "" : `<span class="pill ${s.signal_tier}">${s.signal_tier}${s.rating ? ` ${s.rating}/10` : ""}</span>`;
 // one filled pill (the signal), quiet tags after it; wraps to a second line, never clipped
 const rowBadges = (s) => `${sigPill(s)}${squeeze(s)}${cook(s)}<span class="m">${eraDot(s.era)}${s.era} · ${kindShort(s)}</span>`;
 const thinTcg = (s) => s.sold4w < 4 && s.ebay30?.n >= 3;  // TCGplayer market barely trades: eBay sales tell the price
@@ -110,7 +110,7 @@ function setBody(s, extra = "") {
       ${stat("TCGplayer", usd(s.tcg_market ?? s.market), "market (listed)")}
       ${stat("eBay, 30 days", s.ebay30 ? usd(s.ebay30.median) : "—", s.ebay30 ? `median of ${s.ebay30.n} sales` : "no sales logged")}
       ${stat("Quality", `<span class="stars">${stars(s.score)}</span>`, `${s.score.toFixed(1)}/10 · ${s.tier.toLowerCase()}`)}
-      ${stat("Signal", `${s.signal}/10`, `${s.signal_tier}${s.week_ago ? ` · ${s.week_ago.signal} a week ago` : ""}`)}
+      ${stat("Signal", `${s.signal}/10`, `${s.signal_tier}${s.rating ? ` · rated ${s.rating}/10` : ""}${s.week_ago ? ` · ${s.week_ago.signal} a week ago` : ""}`)}
       ${stat("Squeeze", s.squeeze ? "🔥 On" : "None", s.squeeze ? sqTitle(s) : "price and listings not squeezing", true)}
       ${s.cooking ? stat("Cooking", `🍞 ${s.cooking.months} months sideways`, cookTitle(s), true) : ""}
     </div>${extra}<p>Price: ${srcNote(s)}.</p>
@@ -609,7 +609,7 @@ async function renderToday() {
   ].map(([k, v, c, sub]) => `<div><small>${k}</small><b class="${c}">${v}</b><div class="sub2">${sub}</div></div>`).join("");
   const nm = (n) => n.replace(/ Elite Trainer Box/, " ETB").replace(/ Ultra-Premium Collection/, " UPC").replace(/ Booster Box$/, " Box");
   const row = (f) => { const inS = S.sets.some((s) => s.pid === f.pid);
-    return xrow({ img: f.img, prod: 1, title: esc(nm(f.name)), badges: `${f.signal_tier !== "NEUTRAL" ? `<span class="pill ${f.signal_tier}">${f.signal_tier}</span>` : ""}<span class="m">${f.days_stock ?? "—"} days of stock</span>`,
+    return xrow({ img: f.img, prod: 1, title: esc(nm(f.name)), badges: `${sigPill(f)}<span class="m">${f.days_stock ?? "—"} days of stock</span>`,
       num: usd(f.market), sub: chg(f.chg4w, 1) + " 4w",
       body: `<div class="grid2">${stat("Listed", f.units ?? "—", f.units_dd != null ? `${f.units_dd > 0 ? "+" : ""}${f.units_dd} today` : f.market_jump ? "TCGplayer price jumped, skip today's change" : "")}
         ${stat("Days of stock", f.days_stock ?? "—", "TCGplayer + eBay")}${stat("Sold, 4 weeks", f.sold4w)}${stat("eBay, 30 days", f.ebay30 ? usd(f.ebay30) : "—", f.ebay_n ? `${f.ebay_n} sales` : "")}
