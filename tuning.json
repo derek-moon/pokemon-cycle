@@ -1,0 +1,146 @@
+{
+ "updated": "2026-12-27",
+ "min_n": 30,
+ "thresholds": [
+  {
+   "name": "signals.JUMP",
+   "what": "PSA 10 up at least this much over 3 months before a card signals",
+   "value": 0.15,
+   "default": 0.15,
+   "min": 0.1,
+   "max": 0.3,
+   "changed": null,
+   "reason": "default",
+   "last_check": {
+    "date": "2026-12-27",
+    "decision": "wait",
+    "reason": "not enough data: 0 matured live outcomes (need 30); keep: no clear edge either way (add n=3, cut n=1)",
+    "live_n": 0,
+    "horizon_days": 90,
+    "n_cur": 50,
+    "hit_cur": 0.4,
+    "med_cur": 0.037
+   }
+  },
+  {
+   "name": "signals.MIN_NOW",
+   "what": "real sales needed for a 'now' or 'then' median",
+   "value": 3,
+   "default": 3,
+   "min": 3,
+   "max": 6,
+   "changed": null,
+   "reason": "default",
+   "last_check": {
+    "date": "2026-12-27",
+    "decision": "wait",
+    "reason": "not enough data: 0 matured live outcomes (need 30); keep: no clear edge either way (cut n=29)",
+    "live_n": 0,
+    "horizon_days": 90,
+    "n_cur": 50,
+    "hit_cur": 0.4,
+    "med_cur": 0.037
+   }
+  },
+  {
+   "name": "signals.RAW_LIQUID",
+   "what": "raw sales in 90 days for a raw flip",
+   "value": 5,
+   "default": 5,
+   "min": 3,
+   "max": 10,
+   "changed": null,
+   "reason": "default",
+   "last_check": {
+    "date": "2026-12-27",
+    "decision": "wait",
+    "reason": "not enough data: 0 matured live outcomes (need 30); keep: no clear edge either way (add n=0, cut n=0)",
+    "live_n": 0,
+    "horizon_days": 90,
+    "n_cur": 32,
+    "hit_cur": 0.375,
+    "med_cur": 0.017
+   }
+  },
+  {
+   "name": "movers.HOT",
+   "what": "live PSA 10 auction bid over recent sales, x",
+   "value": 1.2,
+   "default": 1.2,
+   "min": 1.1,
+   "max": 1.5,
+   "changed": null,
+   "reason": "default",
+   "last_check": {
+    "date": "2026-12-27",
+    "decision": "wait",
+    "reason": "not enough data: 0 matured live outcomes (need 30); not enough data: 0 matured outcomes at the current value (need 30)",
+    "live_n": 0,
+    "horizon_days": 30,
+    "n_cur": 0,
+    "hit_cur": null,
+    "med_cur": null
+   }
+  },
+  {
+   "name": "movers.RECORD",
+   "what": "new PSA 10 sale over the earlier 90-day median, x",
+   "value": 1.25,
+   "default": 1.25,
+   "min": 1.15,
+   "max": 1.6,
+   "changed": null,
+   "reason": "default",
+   "last_check": {
+    "date": "2026-12-27",
+    "decision": "wait",
+    "reason": "not enough data: 0 matured live outcomes (need 30); keep: no clear edge either way (add n=148, cut n=131)",
+    "live_n": 0,
+    "horizon_days": 30,
+    "n_cur": 984,
+    "hit_cur": 0.618,
+    "med_cur": 0.204
+   }
+  },
+  {
+   "name": "set_scores.BUY_SIGNAL",
+   "what": "Sealed Lab signal (0-10) for BUY (with the price part at 2)",
+   "value": 9,
+   "default": 9,
+   "min": 8,
+   "max": 10,
+   "changed": null,
+   "reason": "default",
+   "last_check": {
+    "date": "2026-12-27",
+    "decision": "wait",
+    "reason": "not enough data: 0 matured live outcomes (need 30); not enough data: 0 matured outcomes at the current value (need 30)",
+    "live_n": 0,
+    "horizon_days": 30,
+    "n_cur": 0,
+    "hit_cur": null,
+    "med_cur": null
+   }
+  },
+  {
+   "name": "set_scores.WATCH_SIGNAL",
+   "what": "Sealed Lab signal (0-10) for WATCH",
+   "value": 6,
+   "default": 6,
+   "min": 5,
+   "max": 7,
+   "changed": null,
+   "reason": "default",
+   "last_check": {
+    "date": "2026-12-27",
+    "decision": "wait",
+    "reason": "not enough data: 0 matured live outcomes (need 30); not enough data: 0 matured outcomes at the current value (need 30)",
+    "live_n": 0,
+    "horizon_days": 30,
+    "n_cur": 0,
+    "hit_cur": null,
+    "med_cur": null
+   }
+  }
+ ]
+}

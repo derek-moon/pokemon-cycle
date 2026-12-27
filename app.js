@@ -544,6 +544,26 @@ function gapDetail(c) {
     <div>One PSA 9 = ${c.r9 ?? "—"} raw copies · PSA 9 ÷ PSA 8 = ${c.r98 ?? "—"} · PSA 10 ÷ PSA 9 = ${c.r109 ?? "—"}. Set peers' raw gap: this card's raw is ${c.raw_gap}× cheaper than its set's usual raw-to-graded ratio (guide values, ${c.peers} cards).${c.gem != null ? ` Gem rate ${(c.gem * 100).toFixed(1)}%.` : ""}</div>
     <div class="links"><a href="${ebaySold(c.title + " " + c.set.replace(/^pokemon_/, "").replace(/_/g, " "))}" target="_blank" rel="noopener">eBay sold</a><a href="${pcUrl(c.path)}" target="_blank" rel="noopener">PriceCharting</a></div></div>`;
 }
+// big sales (movers.json big / ended): every $2,500+ sale in a week from eBay, Fanatics, Goldin, Heritage, plus big eBay
+// PSA 10 auctions that ended since the last 2-hourly check (the user, 2026-12-27)
+const VENUE_CLS = { eBay: "raw", Fanatics: "psa9", Goldin: "buyout", Heritage: "psa8" };
+const GRADE_LBL = { psa10: "PSA 10", psa9: "PSA 9", raw: "Raw" };
+function bigSales(d) {
+  const ended = (d.ended || []).map((a) => `<li><img loading="lazy" src="${esc(a.img)}" alt="">
+      <div><div class="t">${badge("hot", "Auction ended")}${badge("raw", "eBay")}${esc(a.name)}</div><div class="s">${esc(a.set || a.title)}</div>
+        <div class="s">Last bid seen ${usd(a.price)} · ${a.bids} bids · ended ${fmtDay(a.ended)}${a.ref ? ` · ${a.ratio}× its PSA 10 sales (${usd(a.ref)})` : ""}. The final bid can be higher.</div>
+        <div class="links" style="display:flex;gap:6px;margin-top:4px"><a href="${esc(a.url)}" target="_blank" rel="noopener">Auction</a></div></div>
+      <div class="p"><b>${usd(a.price)}</b><small>PSA 10</small></div></li>`);
+  const big = (d.big || []).map((b) => `<li><img loading="lazy" src="${esc(thumb(b.img))}" alt="">
+      <div><div class="t">${badge(VENUE_CLS[b.venue] || "raw", b.venue)}${b.check ? badge(b.check === "check by hand" ? "wait" : "psa8", b.check) : ""}${esc(b.name)}</div>
+        <div class="s">${esc(b.set)} · ${GRADE_LBL[b.grade] || b.grade} · sold ${fmtDay(b.on)}${b.how && b.how !== "sale" ? ` (${esc(b.how)})` : ""}</div>
+        <div class="s">${b.ref ? `${b.ratio}× its other ${GRADE_LBL[b.grade] || ""} sales (median ${usd(b.ref)}, ${b.ref_n} in 90 days)` : "Few other sales to compare"}</div>
+        <div class="s ex">${esc(b.title)}</div>
+        <div class="links" style="display:flex;gap:6px;margin-top:4px"><a href="${esc(b.url)}" target="_blank" rel="noopener">PriceCharting</a></div></div>
+      <div class="p"><b>${usd(b.price)}</b><small>${GRADE_LBL[b.grade] || ""}</small></div></li>`);
+  const head = `<li class="day">Sales of ${usd(d.big_min)}+ in the last ${d.big_days} days, newest first. Auction-house sales (Fanatics, Goldin, Heritage) come through PriceCharting, usually a few days after the sale. Big eBay PSA 10 auctions show here within 2 hours of ending. "Check by hand": the price is far from the card's other sales, so it may be a different card or a bad record.</li>`;
+  return { n: ended.length + big.length, html: head + (ended.length ? `<li class="day">Auctions just ended</li>` + ended.join("") : "") + `<li class="day">Sales</li>` + (big.join("") || `<li class="empty">No big sales this week.</li>`) };
+}
 async function renderSignals() {
   $("#signals-mode").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.m === sigState.mode);
     b.onclick = () => { sigState.mode = b.dataset.m; sigState.k = "all"; sigState.open = null; renderSignals(); }; });
@@ -582,8 +602,9 @@ async function renderSignals() {
     const d = await loadJson("movers.json");
     if (!d) { list.innerHTML = `<li class="empty">Couldn't load movers.</li>`; return; }
     when = d.at.slice(0, 10);
-    chipsList = [["all", "All"], ["hot auction", "Hot auctions"], ["record sale", "Record sales"], ["check by hand", "Check by hand"]];
-    const rows = d.events.filter((e) => sigState.k === "all" || e.kind === sigState.k); n = rows.length;
+    chipsList = [["all", "All"], ["big", "Big sales"], ["hot auction", "Hot auctions"], ["record sale", "Record sales"], ["check by hand", "Check by hand"]];
+    if (sigState.k === "big") { const r = bigSales(d); html = r.html; n = r.n; }
+    const rows = sigState.k === "big" ? [] : d.events.filter((e) => sigState.k === "all" || e.kind === sigState.k); if (sigState.k !== "big") n = rows.length;
     const K = { "hot auction": ["hot", "Hot auction"], "record sale": ["rec", "Record sale"], "check by hand": ["wait", "Check by hand"] };
     const left = (s) => { const h = (new Date(s) - Date.now()) / 36e5; return h <= 0 ? "ended" : h < 24 ? `ends in ${Math.floor(h)}h ${Math.round(h % 1 * 60)}m` : `ends ${fmtDay(s)}`; };
     html = rows.map((e) => `<li><img loading="lazy" src="${esc(thumb(e.img))}" alt="">
@@ -591,7 +612,7 @@ async function renderSignals() {
           <div class="s">PSA 10 ${e.kind === "record sale" || e.on ? `sold ${usd(e.price)} ${e.on ? fmtDay(e.on) : ""}` : `bid ${usd(e.price)} · ${e.bids} bids · ${left(e.ends)}`} vs ${usd(e.ref10)} (${e.ratio.toFixed(2)}×)</div>
           <div class="s">PSA 9 ${e.psa9 ? `${usd(e.psa9)} (${e.psa9_n} sales in 90d)` : "no recent sales"}</div>
           <div class="links" style="display:flex;gap:6px;margin-top:4px"><a href="${esc(e.url)}" target="_blank" rel="noopener">${e.item ? "Auction" : "PriceCharting"}</a><a href="${esc(e.psa9_url)}" target="_blank" rel="noopener">PSA 9 on eBay</a></div></div>
-        <div class="p"><b>${e.psa9 ? usd(e.psa9) : "—"}</b><small>PSA 9</small></div></li>`).join("") || `<li class="empty">No movers right now.</li>`;
+        <div class="p"><b>${e.psa9 ? usd(e.psa9) : "—"}</b><small>PSA 9</small></div></li>`).join("") || (sigState.k === "big" ? html : `<li class="empty">No movers right now.</li>`);
   } else {
     const d = await loadJson("deep_scan.json");
     if (!d) { list.innerHTML = `<li class="empty">Couldn't load the grade gaps.</li>`; return; }

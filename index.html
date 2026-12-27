@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pokémon Cycle</title>
 <meta name="description" content="PSA 10 Pokémon market cycle: indexes, latest sales, card charts.">
-<meta name="theme-color" content="#130b1f">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f0a19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f2fa" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,89 +15,109 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=a0b239c6">
+<link rel="stylesheet" href="style.css?v=2f3288c8">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="dot"></span>Pokémon Cycle <span class="sub">PSA 10</span></div>
-  <div class="updated" id="updated">loading…</div>
-  <nav class="toplinks"><a href="v2/">Sealed Lab ↗</a><a href="scan/">Scan ↗</a><a href="scan/offers.html">Offers ↗</a><a href="v3/">V3 ↗</a></nav>
+  <div class="brand"><span class="dot"></span><div><b>Pokémon Cycle</b><small id="updated">loading…</small></div></div>
+  <nav class="switch" aria-label="Pages"><a href="./" class="on" aria-current="page">Main</a><a href="v2/">Sealed</a><a href="scan/">Scan</a><a href="scan/offers.html">Offers</a><a href="v3/">V3</a></nav>
 </header>
 
 <main>
   <section id="view-cycle" class="view">
-    <div class="verdict" id="verdict"></div>
-    <div class="seg-grid" id="seg-grid"></div>
-    <div class="panel">
-      <div class="panel-head"><h2>Sale prices vs summer</h2><span class="hint" id="vb-hint"></span></div>
-      <div class="chips" id="vb-segs"></div>
-      <div class="stats" id="vb-stats"></div>
-      <div class="chart-box"><canvas id="chart-vb"></canvas></div>
-      <p class="hint" id="vb-note"></p>
-    </div>
-    <div class="panel">
-      <div class="panel-head">
-        <h2>Cycle chart</h2>
-        <div class="seg-toggle" id="range-cycle">
-          <button data-r="all" class="on">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button>
+    <div class="hero" id="verdict"><span class="caps">Market now</span><i class="sk hero"></i><i class="sk l1"></i></div>
+    <div class="seg-grid" id="seg-grid"><i class="sk tile"></i><i class="sk tile"></i><i class="sk tile"></i><i class="sk tile"></i></div>
+
+    <details class="fold" id="fold-cycle" open>
+      <summary><h2>Cycle chart</h2><span class="head-num" id="cycle-head"></span><span class="chev"></span></summary>
+      <div class="fold-in">
+        <div class="toolbar">
+          <div class="seg-toggle" id="unit-cycle"><button data-u="usd">$ typical card</button><button data-u="x">× 2021 peak</button></div>
+          <div class="seg-toggle" id="range-cycle"><button data-r="all" class="on">All</button><button data-r="36">3Y</button><button data-r="12">1Y</button></div>
         </div>
+        <div class="chart-box tall"><canvas id="chart-cycle"></canvas></div>
+        <div class="legend" id="legend-cycle"></div>
+        <div class="key"><span><i class="ln"></i>price</span><span><i class="ln dash"></i>projected</span><span><i class="sq red"></i>2021–24 crash</span><span><i class="sq green"></i>run since</span>
+          <label class="check"><input type="checkbox" id="proj-cycle"> projection</label></div>
       </div>
-      <div class="seg-toggle" id="unit-cycle" style="margin-bottom:8px"><button data-u="usd">$ typical card</button><button data-u="x">× 2021 peak</button></div>
-      <div class="legend" id="legend-cycle"></div>
-      <div class="chart-box tall"><canvas id="chart-cycle"></canvas></div>
-      <label class="check" style="margin-left:14px"><input type="checkbox" id="proj-cycle"> projection</label>
-      <div class="key"><span><i class="ln"></i>price</span><span><i class="ln dash"></i>projected</span><span><i class="sq red"></i>2021–24 crash</span><span><i class="sq green"></i>run since</span></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2>Short term</h2>
-        <div class="seg-toggle" id="range-short"><button data-d="30">1M</button><button data-d="90">3M</button><button data-d="0" class="on">Since Aug</button></div>
+    </details>
+
+    <section class="panel" id="movers-panel">
+      <div class="panel-head"><h2>Biggest movers, 30 days</h2><button class="about" data-about="movers-help">How ›</button></div>
+      <p class="about-body" id="movers-help" hidden>Median sale last 30 days vs the 60 before, cards with at least 3 recent sales.</p>
+      <div class="caps" style="margin-top:14px">Up</div>
+      <ul class="list flat" id="movers-up"></ul>
+      <div class="caps" style="margin-top:14px">Down</div>
+      <ul class="list flat" id="movers-down"></ul>
+      <button class="more" id="movers-all" style="margin-top:12px">Show all ›</button>
+    </section>
+
+    <details class="fold">
+      <summary><h2>Sale prices vs summer</h2><span class="head-num" id="vb-head"></span><span class="chev"></span></summary>
+      <div class="fold-in">
+        <div class="chips" id="vb-segs"></div>
+        <div class="kv" id="vb-stats" style="margin-top:14px"></div>
+        <div class="chart-box"><canvas id="chart-vb"></canvas></div>
+        <p class="hint"><span id="vb-hint"></span> · <span id="vb-note"></span></p>
       </div>
-      <div class="chips" id="short-segs"></div>
-      <div class="stats" id="short-stats"></div>
-      <h3 class="mini">Google searches for "pokemon cards" <small>daily · thick = 7-day average</small></h3>
-      <div class="chart-box short"><canvas id="chart-gday"></canvas></div>
-      <h3 class="mini">Sale prices <small>each sale vs that card's previous sales, 7-day avg · above 0 = selling higher</small></h3>
-      <div class="chart-box short"><canvas id="chart-sday"></canvas></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2>Sales volume</h2><span class="hint" id="vol-hint"></span></div>
-      <div class="chips" id="vol-segs"></div>
-      <div class="stats" id="vol-stats"></div>
-      <div class="chart-box short"><canvas id="chart-vol"></canvas></div>
-      <p class="hint" id="vol-note"></p>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2>Long view: hype since 2016</h2></div>
-      <p class="hint">Google searches for "pokemon cards" in the US (100 = the all-time peak). Price history only goes back to Dec 2020, so this is how you see the whole first boom: the build-up, the COVID spike, the crash and now.</p>
-      <div class="chart-box"><canvas id="chart-trends"></canvas></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2>Biggest movers, 30 days</h2></div>
-      <p class="hint">Median sale last 30 days vs the 60 before, cards with at least 3 recent sales.</p>
-      <div class="movers"><ul class="cards" id="movers-up"></ul><ul class="cards" id="movers-down"></ul></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2>Real sales index</h2></div>
-      <p class="hint">Same idea, from actual PSA 10 sales: each card's median sale per month. Fresher, noisier. Current month is partial.</p>
-      <div class="chart-box"><canvas id="chart-sales"></canvas></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2>Last cycle, by segment</h2></div>
-      <div class="table-wrap"><table class="tbl" id="cycle-table"></table></div>
-    </div>
+    </details>
+
+    <details class="fold">
+      <summary><h2>Short term</h2><span class="head-num" id="short-head"></span><span class="chev"></span></summary>
+      <div class="fold-in">
+        <div class="toolbar"><div class="seg-toggle" id="range-short"><button data-d="30">1M</button><button data-d="90">3M</button><button data-d="0" class="on">Since Aug</button></div></div>
+        <div class="chips" id="short-segs"></div>
+        <div class="kv" id="short-stats" style="margin-top:14px"></div>
+        <h3 class="mini">Google searches for "pokemon cards" <small>daily · thick = 7-day average</small></h3>
+        <div class="chart-box short"><canvas id="chart-gday"></canvas></div>
+        <h3 class="mini">Sale prices <small>each sale vs that card's previous sales, 7-day avg · above 0 = selling higher</small></h3>
+        <div class="chart-box short"><canvas id="chart-sday"></canvas></div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><h2>Sales volume</h2><span class="head-num" id="vol-head"></span><span class="chev"></span></summary>
+      <div class="fold-in">
+        <div class="chips" id="vol-segs"></div>
+        <div class="kv" id="vol-stats" style="margin-top:14px"></div>
+        <div class="chart-box short"><canvas id="chart-vol"></canvas></div>
+        <p class="hint"><span id="vol-hint"></span> · <span id="vol-note"></span></p>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><h2>Long view: hype since 2016</h2><span class="head-num" id="trends-head"></span><span class="chev"></span></summary>
+      <div class="fold-in">
+        <p class="hint" style="margin:0">Google searches for "pokemon cards" in the US (100 = the all-time peak). Price history only goes back to Dec 2020, so this is how you see the whole first boom: the build-up, the COVID spike, the crash and now.</p>
+        <div class="chart-box"><canvas id="chart-trends"></canvas></div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><h2>Real sales index</h2><span class="head-num" id="sales-head"></span><span class="chev"></span></summary>
+      <div class="fold-in">
+        <p class="hint" style="margin:0">Same idea, from actual PSA 10 sales: each card's median sale per month. Fresher, noisier. Current month is partial.</p>
+        <div class="chart-box"><canvas id="chart-sales"></canvas></div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><h2>Last cycle, by segment</h2><span class="head-num" id="table-head"></span><span class="chev"></span></summary>
+      <div class="fold-in"><div class="table-wrap"><table class="tbl" id="cycle-table"></table></div></div>
+    </details>
   </section>
 
   <section id="view-sales" class="view" hidden>
     <div class="filters">
-      <input type="search" id="q-sales" placeholder="Search sales…" autocomplete="off">
+      <input type="search" id="q-sales" placeholder="Search sales" autocomplete="off">
       <div class="chips" id="chips-sales"></div>
     </div>
-    <ul class="feed" id="feed"></ul>
+    <ul class="list" id="feed"></ul>
   </section>
 
   <section id="view-cards" class="view" hidden>
     <div class="filters">
-      <input type="search" id="q-cards" placeholder="Search cards…" autocomplete="off">
+      <input type="search" id="q-cards" placeholder="Search cards" autocomplete="off">
       <div class="chips" id="chips-cards"></div>
       <select id="sort-cards">
         <option value="last">Latest sale</option>
@@ -108,92 +129,109 @@
         <option value="deal">Cheapest ask vs recent sales</option>
       </select>
     </div>
-    <ul class="cards" id="cards"></ul>
+    <ul class="list" id="cards"></ul>
   </section>
 
   <section id="view-ecard" class="view" hidden>
-    <div class="panel">
-      <div class="panel-head"><h2>e-Card holos</h2><span class="hint" id="ecard-count"></span></div>
-      <p class="hint">Every English e-Card holo (Expedition, Aquapolis, Skyridge, crystals included), PSA 10. Line = typical holo's price; dotted = projected bottom.</p>
-      <div class="stats" id="ecard-stats"></div>
-      <div class="chart-box"><canvas id="ecard-chart"></canvas></div>
+    <div class="page-head">
+      <h1>e-Card holos</h1>
+      <div class="meta"><span id="ecard-count"></span> · <button class="about" data-about="ecard-about">About <span class="chev"></span></button></div>
+      <p class="about-body" id="ecard-about" hidden>Every English e-Card holo (Expedition, Aquapolis, Skyridge, crystals included), PSA 10. Line = typical holo's price; dotted = projected bottom.</p>
     </div>
+    <div class="strip four" id="ecard-stats"></div>
+    <details class="fold" open>
+      <summary><h2>Era chart</h2><span class="head-num" id="ecard-head"></span><span class="chev"></span></summary>
+      <div class="fold-in"><div class="chart-box" style="margin-top:0"><canvas id="ecard-chart"></canvas></div></div>
+    </details>
     <div class="filters">
+      <div class="seg-toggle full" id="ecard-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All holos</button></div>
       <div class="chips" id="ecard-chips"></div>
-      <div class="seg-toggle" id="ecard-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All holos</button></div>
     </div>
-    <ul class="feed" id="ecard-feed"></ul>
+    <ul class="list" id="ecard-feed"></ul>
     <div class="holo-grid" id="ecard-grid" hidden></div>
   </section>
 
   <section id="view-jecard" class="view" hidden>
-    <div class="panel">
-      <div class="panel-head"><h2>Japanese e-Card &amp; VS</h2><span class="hint" id="jecard-count"></span></div>
-      <p class="hint">Every Japanese e-Card holo, unlimited and 1st Edition (Base Expansion Pack, Town on No Map, Wind from the Sea, Split Earth, Mysterious Mountains, crystals included), plus all 12 Pokémon VS holos, the e-Card era promos (001/P–047/P) and the Munch: The Scream promos, PSA 10. Chart = the Japanese e-Card &amp; VS era. Line = typical holo's price; dotted = projected bottom.</p>
-      <div class="stats" id="jecard-stats"></div>
-      <div class="chart-box"><canvas id="jecard-chart"></canvas></div>
+    <div class="page-head">
+      <h1>Japanese e-Card &amp; VS</h1>
+      <div class="meta"><span id="jecard-count"></span> · <button class="about" data-about="jecard-about">About <span class="chev"></span></button></div>
+      <p class="about-body" id="jecard-about" hidden>Every Japanese e-Card holo, unlimited and 1st Edition (Base Expansion Pack, Town on No Map, Wind from the Sea, Split Earth, Mysterious Mountains, crystals included), plus all 12 Pokémon VS holos, the e-Card era promos (001/P–047/P) and the Munch: The Scream promos, PSA 10. Chart = the Japanese e-Card &amp; VS era. Line = typical holo's price; dotted = projected bottom.</p>
     </div>
+    <div class="strip four" id="jecard-stats"></div>
+    <details class="fold" open>
+      <summary><h2>Era chart</h2><span class="head-num" id="jecard-head"></span><span class="chev"></span></summary>
+      <div class="fold-in"><div class="chart-box" style="margin-top:0"><canvas id="jecard-chart"></canvas></div></div>
+    </details>
     <div class="filters">
+      <div class="seg-toggle full" id="jecard-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All holos</button><button data-m="live">Live eBay</button></div>
       <div class="chips" id="jecard-chips"></div>
-      <div class="seg-toggle" id="jecard-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All holos</button><button data-m="live">Live eBay</button></div>
     </div>
-    <ul class="feed" id="jecard-feed"></ul>
+    <ul class="list" id="jecard-feed"></ul>
     <div class="holo-grid" id="jecard-grid" hidden></div>
     <div id="jecard-live" hidden>
-      <p class="hint" id="jecard-live-head"></p>
-      <div class="chips" id="jecard-live-chips"></div>
-      <ul class="feed" id="jecard-live-list"></ul>
+      <div class="meta" style="margin:4px 0 10px"><span id="jecard-live-head"></span> <button class="about" data-about="jecard-live-about">About <span class="chev"></span></button></div>
+      <p class="about-body" id="jecard-live-about" hidden style="margin:0 0 10px"></p>
+      <div class="chips" id="jecard-live-chips" style="margin-bottom:10px"></div>
+      <ul class="list" id="jecard-live-list"></ul>
     </div>
   </section>
 
   <section id="view-watch" class="view" hidden>
-    <div class="panel">
-      <div class="panel-head"><h2>Watch list</h2><span class="hint" id="watch-count"></span></div>
-      <p class="hint">Your own picks outside the e-Card tabs, PSA 10: Vaporeon V, Special Delivery Pikachu and Charizard, Shining Legends Mewtwo GX, Gengar &amp; Mimikyu GX alt art, Eevee &amp; Snorlax GX promo, Celebrations Mimikyu, plus the Munch promos and every Majestic Dawn holo and LV.X in PSA 10, 9 and 8. <a href="picks/" style="color:var(--accent)">Pick more mid-era cards →</a></p>
-      <div class="stats" id="watch-stats"></div>
+    <div class="page-head">
+      <h1>Watch list</h1>
+      <div class="meta"><span id="watch-count"></span> · <a class="about" href="picks/">Edit picks <span class="chev"></span></a> · <button class="about" data-about="watch-about">About <span class="chev"></span></button></div>
+      <p class="about-body" id="watch-about" hidden>Your own picks outside the e-Card tabs, PSA 10: Vaporeon V, Special Delivery Pikachu and Charizard, Shining Legends Mewtwo GX, Gengar &amp; Mimikyu GX alt art, Eevee &amp; Snorlax GX promo, Celebrations Mimikyu, plus the Munch promos and every Majestic Dawn holo and LV.X in PSA 10, 9 and 8. <a href="picks/">Pick more mid-era cards ›</a></p>
     </div>
+    <div class="strip four" id="watch-stats"></div>
     <div class="filters">
+      <div class="seg-toggle full" id="watch-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All cards</button></div>
       <div class="chips" id="watch-chips"></div>
-      <div class="seg-toggle" id="watch-mode"><button data-m="sales" class="on">Every sale</button><button data-m="holos">All cards</button></div>
     </div>
-    <ul class="feed" id="watch-feed"></ul>
+    <ul class="list" id="watch-feed"></ul>
     <div class="holo-grid" id="watch-grid" hidden></div>
   </section>
 
   <section id="view-signals" class="view" hidden>
-    <div class="panel">
-      <div class="panel-head"><h2>Buy signals</h2><span class="hint" id="signals-count"></span></div>
-      <div class="seg-toggle" id="signals-mode"><button data-m="price" class="on">Price signals</button><button data-m="gaps">Grade gaps</button><button data-m="movers">Movers</button><button data-m="record">Track record</button></div>
-      <p class="hint" id="signals-help"></p>
+    <div class="page-head">
+      <h1>Buy signals</h1>
+      <div class="meta"><span id="signals-count"></span> · <button class="about" data-about="signals-help">How signals work <span class="chev"></span></button></div>
+      <p class="about-body" id="signals-help" hidden></p>
     </div>
-    <div class="filters"><div class="chips" id="signals-chips"></div></div>
-    <ul class="feed sig" id="signals-list"></ul>
+    <div class="filters">
+      <div class="seg-toggle full" id="signals-mode"><button data-m="price" class="on">Price</button><button data-m="gaps">Grade gaps</button><button data-m="movers">Movers</button><button data-m="record">Track record</button></div>
+      <div class="chips" id="signals-chips"></div>
+    </div>
+    <div id="signals-top"></div>
+    <ul class="list" id="signals-list"></ul>
   </section>
 
   <section id="view-activity" class="view" hidden>
-    <div class="panel">
-      <div class="panel-head"><h2>TCGplayer activity</h2><span class="hint" id="activity-count"></span></div>
-      <div class="seg-toggle" id="activity-mode"><button data-m="tcg" class="on">Buyouts &amp; volume</button><button data-m="arb">TCG vs eBay</button></div>
-      <p class="hint" id="activity-help">Raw singles at $40+ on TCGplayer. <b>Buyout</b>: the cheapest listing jumped 35%+ in a week while the market price barely moved, so the cheap copies were bought. <b>Run</b>: market price up 30%+ in a week. <b>Volume spike</b>: units sold in the last 6 days at 3× the card's usual pace. Prices come from TCGCSV's daily copy of TCGplayer; volume and listings are checked on TCGplayer for the flagged cards plus 40 cards a day in the $75–$1,500 range.</p>
+    <div class="page-head">
+      <h1>TCGplayer activity</h1>
+      <div class="meta"><span id="activity-count"></span> · <button class="about" data-about="activity-help">How this works <span class="chev"></span></button></div>
+      <p class="about-body" id="activity-help" hidden>Raw singles at $40+ on TCGplayer. <b>Buyout</b>: the cheapest listing jumped 35%+ in a week while the market price barely moved, so the cheap copies were bought. <b>Run</b>: market price up 30%+ in a week. <b>Volume spike</b>: units sold in the last 6 days at 3× the card's usual pace. Prices come from TCGCSV's daily copy of TCGplayer; volume and listings are checked on TCGplayer for the flagged cards plus 40 cards a day in the $75–$1,500 range.</p>
     </div>
-    <ul class="feed sig" id="activity-list"></ul>
+    <div class="filters">
+      <div class="seg-toggle full" id="activity-mode"><button data-m="tcg" class="on">Buyouts &amp; volume</button><button data-m="arb">TCG vs eBay</button></div>
+    </div>
+    <ul class="list" id="activity-list"></ul>
   </section>
 
   <section id="view-card" class="view" hidden></section>
 </main>
 
 <nav class="tabs">
-  <button data-view="cycle" class="on"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 7-9"/><path d="M3 21h18"/></svg>Cycle</button>
+  <button data-view="cycle" class="on"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg>Cycle</button>
   <button data-view="sales"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sales</button>
-  <button data-view="jecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><circle cx="12" cy="10" r="3"/></svg>JP e-Card</button>
-  <button data-view="ecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 17h14M8 17v4M11 17v4M14 17v4M17 17v4"/><path d="M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg>e-Card</button>
-  <button data-view="signals"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Signals</button>
+  <button data-view="jecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>JP e-Card</button>
+  <button data-view="ecard"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg>e-Card</button>
+  <button data-view="signals"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>Signals</button>
   <button data-view="activity"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity</button>
   <button data-view="watch"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=16f78593"></script>
+<script src="app.js?v=04d698c2"></script>
 <script src="timer.js"></script>
 </body>
 </html>
