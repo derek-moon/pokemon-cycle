@@ -518,6 +518,7 @@ async function loadJson(f) {
 const HELP = {
   price: `Every Pokémon card we have PriceCharting sales for (the site's cards plus the wider cache, refreshed nightly): PSA 10 up 15%+ over 3 months while the raw or PSA 9 moved less than half as much. "Then" is the median of real sales 2–4 months ago (PriceCharting's guide value when there weren't 3), "now" the median of the last 30 days' real sales; at least 3 clean sales per grade. A PSA 10 that more than doubled on under 6 sales is held back for a hand check. Tap a signal for its prices, sales and past cases. Past cases: about 5,000 times since 2021 when a PSA 10 jumped and a grade lagged, the lagging grade rose a median of +20% over the next 6 months (all cards: +4% to +10%). In 2021–23, a falling market, it lost money; it's a pattern, not a promise.`,
   gaps: `One grade cheap against the others, compared with the other cards in the same set (same print, same age), from real sales in the last 120 days. Raw gap: raw is cheap next to its PSA 9. PSA 8 gap: a PSA 8 costs a fraction of a PSA 9. PSA 9 gap: a PSA 9 costs a fraction of a PSA 10. A big gap on a card few copies grade well (low gem rate) mostly means clean copies are rare, not that raw is mispriced.`,
+  movers: `Early signs a PSA 10 is moving, so you can get the PSA 9 before it catches up. Hot auction: a live eBay PSA 10 auction (2+ bids) already 1.2× or more over the card's 90-day sales. Record sale: a PSA 10 sale in the last 4 days 1.25× or more over its earlier 90-day median. Over 3× usually means a different card or a fake bid, so it's under "Check by hand". Checked every 2 hours, 8 AM–10 PM; a big auction ($1,000+) ending tonight sends a push.`,
   record: `Every price signal the day it first fired, and how the lagging grade has done since in real sales. A hit is the lagging grade up 10%+ from the day it fired, checked at 30, 90 and 180 days.`,
 };
 function sigCountLine(g, n) { return `${n} sold` + (g.auctions30 ? `, ${g.auctions30} auctions` : ""); }
@@ -577,6 +578,20 @@ async function renderSignals() {
           <div class="s">Fired ${fmtDay(e.fired)} at ${usd(+e.lag_at)} · now ${usd(+e.lag_now)}${done.map((x) => ` · ${x}d ${pct(+e["d" + x])}`).join("")}</div></div>
           <div class="p"><b class="${cls(mv)}">${pct(mv)}</b><small>since fired</small></div></li>`; }).join("");
     }
+  } else if (sigState.mode === "movers") {
+    const d = await loadJson("movers.json");
+    if (!d) { list.innerHTML = `<li class="empty">Couldn't load movers.</li>`; return; }
+    when = d.at.slice(0, 10);
+    chipsList = [["all", "All"], ["hot auction", "Hot auctions"], ["record sale", "Record sales"], ["check by hand", "Check by hand"]];
+    const rows = d.events.filter((e) => sigState.k === "all" || e.kind === sigState.k); n = rows.length;
+    const K = { "hot auction": ["hot", "Hot auction"], "record sale": ["rec", "Record sale"], "check by hand": ["wait", "Check by hand"] };
+    const left = (s) => { const h = (new Date(s) - Date.now()) / 36e5; return h <= 0 ? "ended" : h < 24 ? `ends in ${Math.floor(h)}h ${Math.round(h % 1 * 60)}m` : `ends ${fmtDay(s)}`; };
+    html = rows.map((e) => `<li><img loading="lazy" src="${esc(thumb(e.img))}" alt="">
+        <div><div class="t">${badge(...K[e.kind])}${esc(e.name)}</div><div class="s">${esc(e.set)}</div>
+          <div class="s">PSA 10 ${e.kind === "record sale" || e.on ? `sold ${usd(e.price)} ${e.on ? fmtDay(e.on) : ""}` : `bid ${usd(e.price)} · ${e.bids} bids · ${left(e.ends)}`} vs ${usd(e.ref10)} (${e.ratio.toFixed(2)}×)</div>
+          <div class="s">PSA 9 ${e.psa9 ? `${usd(e.psa9)} (${e.psa9_n} sales in 90d)` : "no recent sales"}</div>
+          <div class="links" style="display:flex;gap:6px;margin-top:4px"><a href="${esc(e.url)}" target="_blank" rel="noopener">${e.item ? "Auction" : "PriceCharting"}</a><a href="${esc(e.psa9_url)}" target="_blank" rel="noopener">PSA 9 on eBay</a></div></div>
+        <div class="p"><b>${e.psa9 ? usd(e.psa9) : "—"}</b><small>PSA 9</small></div></li>`).join("") || `<li class="empty">No movers right now.</li>`;
   } else {
     const d = await loadJson("deep_scan.json");
     if (!d) { list.innerHTML = `<li class="empty">Couldn't load the grade gaps.</li>`; return; }

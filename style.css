@@ -181,3 +181,5 @@ h3.mini { font-size: 13px; margin: 14px 0 6px; } h3.mini small { font-weight: 40
 
 #signals-list li.scorecard { display: block; font-size: 13px; line-height: 1.45; padding: 10px 2px; cursor: default; }
 #signals-list li.scorecard summary { color: var(--accent); cursor: pointer; margin-top: 4px; }
+
+.badge.hot { background: var(--down); } .badge.rec { background: var(--up); }
