@@ -19,6 +19,7 @@ const mts = (m) => { const [y, mo] = m.split("-").map(Number); return Date.UTC(y
 const dts = (d) => Date.parse(d + "T12:00:00Z");
 const monthsBetween = (a, b) => { const [y1, m1] = a.split("-").map(Number), [y2, m2] = b.split("-").map(Number); return (y2 - y1) * 12 + m2 - m1; };
 const fmtMonth = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" });
+const fmtMonth = (m) => new Date(m + "-01T00:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 const fmtDay = (d) => new Date(dts(d)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -524,14 +525,15 @@ function sigCountLine(g, n) { return `${n} sold` + (g.auctions30 ? `, ${g.auctio
 function priceDetail(r) {
   const lagK = r.signal, lag = r[lagK], a = r.analogs || {}, b = a.base || {};
   const row = (label, g, k) => `<tr><td>${label}</td><td>${usd(g.then)}${g.then_src === "guide" ? " <span class='ex'>(guide)</span>" : ""}</td><td><b>${usd(g.now)}</b></td><td class="${cls(g.move)}">${pct(g.move)}</td><td class="ex">${g.n30} in 30d · ${g.n90} in 90d</td></tr>`;
-  const ex = (a.examples || []).map((e) => `<li>${esc(e.name)} (${e.month}): PSA 10 ${pct(e.ten_move)}, ${SIG_TYPES[lagK][1].split(" ")[0]} ${pct(e.lag_move)} → next 3 months ${pct(e.next3)}${e.next6 != null ? `, 6 months ${pct(e.next6)}` : ""}</li>`).join("");
+  const lagName = lagK === "raw" ? "Raw" : "PSA " + lagK.slice(3);
+  const ex = (a.examples || []).map((e) => `<div class="case"><b>${esc(e.name)}</b> <span class="ex">${fmtMonth(e.month)}</span><br>PSA 10 ${pct(e.ten_move)} · ${lagName} ${pct(e.lag_move)} → ${lagName} next 3 mo <span class="${cls(e.next3)}">${pct(e.next3)}</span>${e.next6 != null ? `, 6 mo <span class="${cls(e.next6)}">${pct(e.next6)}</span>` : ""}</div>`).join("");
   const q = r.name + " " + r.set + (lagK === "raw" ? "" : lagK === "psa9" ? " PSA 9" : " PSA 8");
   return `<div class="sig-detail">
     <table><tr><th></th><th>3 months ago</th><th>Now</th><th>Move</th><th>Sales</th></tr>
       ${row("Raw", r.raw)}${row("PSA 9", r.psa9)}${row("PSA 10", r.psa10)}</table>
     <div>${lagK === "raw" ? `Buy raw around <b>${usd(r.raw.now)}</b> (median of ${r.raw.n30} raw sales in 30 days; Near Mint copies run higher).` : `PSA 9 around <b>${usd(r.psa9.now)}</b>.`}
       ${r.ask ? ` Cheapest live PSA 10 on eBay: ${usd(r.ask)}.` : ""}${r.gem != null ? ` Gem rate ${(r.gem * 100).toFixed(1)}% (${(r.pop10 || 0).toLocaleString()} PSA 10s).` : ""}</div>
-    ${ex ? `<div><b>Closest past cases</b><ul class="ex" style="margin:4px 0 0;padding-left:18px">${ex}</ul>
+    ${ex ? `<div><b>Closest past cases</b><div class="cases">${ex}</div>
       <div class="ex">Across ${b.n || 0} past cases with a similar PSA 10 jump, the lagging grade moved a median ${pct(b.next3_median)} in 3 months and ${pct(b.next6_median)} in 6, and rose in ${b.up6 != null ? Math.round(b.up6 * 100) : "—"}% of them. Guide-value history; 2021–23 cases mostly fell.</div></div>` : ""}
     <div class="links"><a href="${ebaySold(q)}" target="_blank" rel="noopener">eBay sold (${lagK === "raw" ? "raw" : "PSA " + lagK.slice(3)})</a><a href="${pcUrl(r.id)}" target="_blank" rel="noopener">PriceCharting</a><a href="#" data-open="${esc(r.id)}">PSA 10 chart</a></div></div>`;
 }
@@ -563,7 +565,13 @@ async function renderSignals() {
     } else {
       const R = d.record || { signals: [] }, rows = R.signals; n = rows.length;
       const sum = [30, 90, 180].map((x) => { const s = R["d" + x] || {}; return `${x} days: ${s.n ? `${s.hits}/${s.n} hit, median ${pct(s.median)}` : "none yet"}`; }).join(" · ");
-      html = `<li class="day">${esc(sum)}</li>` + rows.map((e) => { const mv = e.lag_now && e.lag_at ? e.lag_now / e.lag_at - 1 : null;
+      const sc = await loadJson("signal_record.json"), T = sc && sc.days.at(-1);
+      const pc0 = (v) => v === "" || v == null ? "—" : Math.round(v * 100) + "%";
+      const card = T ? (+T.card_aged ? `Card signals so far (${sc.min_age}+ days old): ${T.card_hits}/${T.card_aged} up 10%+, median ${pct(+T.card_median)}.` : `Card signals: ${T.card_n} logged, none 7 days old yet.`) : "";
+      const seal = T && +T.buy_7_n ? `Sealed Lab BUY calls, 7 days later: ${pc0(T.buy_7_hit)} rose, avg ${pct(+T.buy_7_avg)} (${T.buy_7_n} calls) vs every product ${pc0(T.all_7_hit)} rose, avg ${pct(+T.all_7_avg)}.` : "";
+      const trend = sc ? sc.days.slice(-14).map((r) => `${r.date.slice(5)}: cards ${r.card_aged ? r.card_hits + "/" + r.card_aged : "—"} · BUY 7d ${pc0(r.buy_7_hit)}`).reverse().join("<br>") : "";
+      html = (T ? `<li class="day"><b>Scored daily at 6 PM (${fmtDay(T.date)})</b><br>${esc(card)}<br>${esc(seal)}<details><summary>Last 14 days</summary><span class="ex">${trend}</span></details></li>` : "")
+        + `<li class="day">${esc(sum)}</li>` + rows.map((e) => { const mv = e.lag_now && e.lag_at ? e.lag_now / e.lag_at - 1 : null;
         const done = [30, 90, 180].filter((x) => e["d" + x] !== undefined && e["d" + x] !== "");
         const st = done.length ? (+e["d" + done.at(-1)] >= R.hit ? ["hit", "Hit"] : ["miss", "Miss"]) : ["wait", "Open"];
         return `<li data-id="${esc(e.id)}"><div></div><div><div class="t">${badge(...st)}${badge(...SIG_TYPES[e.signal])}${esc(e.name)}</div>
