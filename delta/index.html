@@ -115,7 +115,7 @@ k.push(["Type",e(d.type)],["Rarity",e(d.rarity)]);
 let n=d.notes.map(([a,b,u])=>`<div class="note"><b>${e(a)}:</b> ${e(b)}${u?` · <a href="${e(u)}" target="_blank" rel="noopener">listing</a>`:""}</div>`).join("");
 if(d.p10)n+=`<div class="note"><b>PSA 10 route:</b> ${e(d.p10.route)}${d.p10.last?` · last sale ${e(d.p10.last)}`:""}${d.p10.live?` · <a href="${e(d.p10.live)}" target="_blank" rel="noopener">live slab</a>`:""}</div>`;
 if(d.rev&&d.rev.flags)n+=`<div class="note"><b>Reverse:</b> ${e(d.rev.flags)}</div>`;
-$("#panel").innerHTML=`<button class="x" id="x" aria-label="Close">×</button><img class="big" src="${e(d.img)}" alt="${e(d.name)}">
+$("#panel").innerHTML=`<button class="x" id="x" aria-label="Close">×</button><img class="big" src="${e(d.img||d.thumb)}" alt="${e(d.name)}">
 <h2>${e(d.name)}</h2><div class="meta">${SETN[d.set]} · ${e(d.num)}</div>${tags(d)}
 <div class="kv">${k.map(([a,b])=>`<div><div class="caps">${a}</div><div class="v">${b}</div></div>`).join("")}</div>${n}
 <div class="btns"><a href="${e(d.tcg_url)}" target="_blank" rel="noopener">TCGplayer</a><a href="${e(d.ebay_url)}" target="_blank" rel="noopener">eBay (US)</a>${d.rev&&d.rev.pc?`<a href="${e(d.rev.pc)}" target="_blank" rel="noopener">Reverse sales</a>`:""}</div>`;
