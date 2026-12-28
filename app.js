@@ -525,7 +525,7 @@ function renderCard(id, range = "all") {
   const c = byId[id]; const v = $("#view-card");
   if (!c) { v.innerHTML = `<button class="back" id="back">‹ Back</button><ul class="list">${empty("Card not found", "It may have left the tracked list.", "err")}</ul>`; $("#back").onclick = () => history.back(); return; }
   const cy = c.cycle || {}; const cp = cardProj(c);
-  const grade = c.segment === "sealed" ? "factory sealed" : c.grade === "psa9" ? "PSA 9" : c.grade === "psa8" ? "PSA 8" : "PSA 10";
+  const grade = c.segment === "sealed" ? "factory sealed" : c.grade === "psa9" ? "PSA 9" : c.grade === "psa8" ? "PSA 8" : c.grade === "ungraded" ? "raw" : "PSA 10";
   const ask = c.ask;
   const at = (iso) => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   const saleLi = ([d, p, src, flag, sid], i) => `<li${i >= 5 ? ` class="xtra" hidden` : ""}>${sid ? `<a href="${esc(saleUrl(sid))}" target="_blank" rel="noopener">` : ""}
