@@ -777,6 +777,23 @@ async function renderActivity() {
     || empty("Nothing unusual today", `${d.checked} cards checked for volume spikes.${d.history_days < d.lookback ? ` Buyout and run flags need ${d.lookback} days of daily prices; they start once ${d.lookback - d.history_days} more days are logged.` : ""}`, "ok");
 }
 
+
+// ---------- art-card buy / sell zone (pmt.art_cycle) ----------
+let ART = null;
+async function renderArtCycle() {
+  const el = $("#art-cycle"); if (!el) return;
+  try { ART ||= await (await fetch("art_cycle.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) { el.innerHTML = ""; return; }
+  const n = ART.now, h = ART.history.slice(-36), lo = Math.min(...h.map((x) => x.level)), hi = Math.max(...h.map((x) => x.level));
+  const X = (i) => (i / (h.length - 1)) * 300, Y = (v) => 56 - ((v - lo) / (hi - lo || 1)) * 50;
+  const col = { SELL: "var(--down, #c0392b)", "BUY+": "var(--up, #1e8e5a)", BUY: "var(--accent)", HOLD: "var(--ink-3)" };
+  const dots = h.map((x, i) => x.zone === "HOLD" ? "" : `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.level).toFixed(1)}" r="2.6" fill="${col[x.zone]}"/>`).join("");
+  const p = (v) => (v >= 0 ? "+" : "−") + Math.abs(Math.round(v * 100)) + "%";
+  el.innerHTML = `<div class="artcyc"><div class="artcyc-top"><span class="artcyc-z" style="background:${col[n.zone]}">${n.zone}</span>
+    <div><div class="t">Art-card cycle · raw illustration rares &amp; alt arts</div><div class="m">${esc(ART.rules[n.zone])}</div></div></div>
+    <div class="artcyc-stats"><span><b>${p(n.from_peak)}</b> vs 2-yr peak</span><span><b>${p(n.m3)}</b> 3 mo</span><span><b>${p(n.m12)}</b> 12 mo</span><span>${ART.basket} cards · ${esc(n.month)}</span></div>
+    <svg viewBox="0 0 300 60" preserveAspectRatio="none" class="artcyc-spark"><polyline fill="none" stroke="var(--ink-2)" stroke-width="1.5" points="${h.map((x, i) => X(i).toFixed(1) + "," + Y(x.level).toFixed(1)).join(" ")}"/>${dots}</svg>
+    <div class="m">Last 3 years. Dots: <span style="color:${col["BUY+"]}">BUY+</span> · <span style="color:${col.BUY}">BUY</span> · <span style="color:${col.SELL}">SELL</span>. Backtest: SELL fired at the early-2025 and mid-2026 tops, BUY+ at the early-2024 bottom.</div></div>`;
+}
 // ---------- routing ----------
 function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "cycle") route(); }
 function route() {
@@ -791,6 +808,7 @@ function route() {
   if (view === "sales") renderSales();
   if (view === "cards") renderCards();
   if (view === "ecard" || view === "jecard" || view === "watch") renderEcard(view);
+  if (view === "watch") renderArtCycle();
   if (view === "signals") renderSignals();
   if (view === "activity") renderActivity();
   if (view === "card") renderCard(h.slice(5));
