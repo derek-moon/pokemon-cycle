@@ -780,7 +780,8 @@ async function renderActivity() {
 // ---------- routing ----------
 function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "cycle") route(); }
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = decodeURIComponent(location.hash.slice(1));
+  if (h === "buylist") { h = "watch"; holoState.watch = { set: "fullart", mode: "sales", shown: 100 }; }  // direct link to the cheap full art buylist
   const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "signals", "activity"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
   state.view = view;
   if (view !== "card") state.tab = view;  // a card page keeps the tab it was opened from lit
