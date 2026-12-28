@@ -1,7 +1,7 @@
 "use strict";
 const SEG_ORDER = ["vintage", "ecard", "jp", "ex", "dp", "hgss", "xysm", "swsh", "sv", "mega", "sealed", "mtg"];
 const SEG_SHORT = { vintage: "Vintage", ecard: "e-Card", ex: "EX era", dp: "DP / Platinum", hgss: "HGSS", xysm: "XY / Sun & Moon", swsh: "Sword & Shield", sv: "Scarlet & Violet", mega: "Mega", jp: "Japanese e-Card", sealed: "Sealed", mtg: "Magic", watch: "Watch list" };
-const TAGS = { mtg: "Magic comic cards", watch: "Crash buy list", prime: "Primes", rainbow: "Rainbow crystal", basket: "Check-in basket", mine: "My list" };
+const TAGS = { mtg: "Magic comic cards", watch: "Crash buy list", prime: "Primes", rainbow: "Rainbow crystal", basket: "Check-in basket", mine: "My list", fullart: "Cheap full art buylist" };
 // cycle phases shaded on charts (PriceCharting history starts Dec 2020, near the last top)
 const BANDS = [{ from: "2020-03", to: "2021-03", fill: "--bull", label: "COVID boom" },
                { from: "2021-03", to: "2024-03", fill: "--shade", label: "last bear market" },
@@ -379,9 +379,9 @@ const HOLO_TABS = {
            ["JP Munch", "Munch"], ["first", "1st Edition"], ["crystal", "Crystals"]],
     crystal: (c) => /#(8[89]|9[01])$/.test(c.name) && c.set !== "JP Base Expansion Pack" && c.set !== "JP Town on No Map" },
 };
-HOLO_TABS.watch = { tag: "mine", noun: "cards",  // the user's own picks (data/site_custom.csv), any era
-  sets: [["all", "All"], ["psa10", "PSA 10"], ["psa9", "PSA 9"], ["psa8", "PSA 8"], ["Majestic Dawn", "Majestic Dawn"], ["JP Munch", "Munch"], ["other", "Other picks"]],
-  match: (c, k) => k.startsWith("psa") ? (c.grade || "psa10") === k : k === "other" ? !["Majestic Dawn", "JP Munch"].includes(c.set) : c.set === k };
+HOLO_TABS.watch = { tag: "mine", also: "fullart", noun: "cards",  // the user's own picks (data/site_custom.csv), any era
+  sets: [["all", "All"], ["fullart", "Cheap full art buylist"], ["psa10", "PSA 10"], ["psa9", "PSA 9"], ["psa8", "PSA 8"], ["Majestic Dawn", "Majestic Dawn"], ["JP Munch", "Munch"], ["other", "Other picks"]],
+  match: (c, k) => k === "fullart" ? c.tags.includes("fullart") : k.startsWith("psa") ? (c.grade || "psa10") === k : k === "other" ? !c.tags.includes("fullart") && !["Majestic Dawn", "JP Munch"].includes(c.set) : c.set === k };
 const holoNum = (c) => { const m = c.name.match(/#(H?)(\d+)$/); return m ? (m[1] ? 0 : 1000) + +m[2] : 9999; };
 const holoState = {};
 function renderEcard(key = "ecard") {
