@@ -37,8 +37,8 @@ function xrow({ id, href, img, card, prod, title, meta, badges, num, sub, body, 
   const attrs = (id != null ? ` data-id="${id}"` : "") + (href ? ` data-href="${esc(href)}"` : "");
   const sumCls = ["sum", img === undefined ? "noimg" : "", prod ? "p40" : "", still ? "static" : ""].filter(Boolean).join(" ");
   return `<li class="${nav ? "nav" : ""}"${attrs}><div class="${sumCls}">${img === undefined ? "" : img ? `<img class="th${card ? " card" : ""}${prod ? " prod" : ""}" loading="lazy" src="${esc(img)}" alt="">` : `<span class="th ph"></span>`}
-    <div class="mid"><div class="t">${title}</div>${meta ? `<div class="m">${meta}</div>` : ""}${badges ? `<div class="badges">${badges}</div>` : ""}</div>
-    <div class="r">${num != null ? `<b>${num}</b>` : ""}${sub ? `<small>${sub}</small>` : ""}</div>${still ? "" : CHEV}</div>${body ? `<div class="exp"><div class="in"><div class="box">${body}</div></div></div>` : ""}</li>`;
+    <div class="mid"><div class="t">${title}</div>${meta ? `<div class="m">${meta}</div>` : ""}</div>
+    <div class="r">${num != null ? `<b>${num}</b>` : ""}${sub ? `<small>${sub}</small>` : ""}</div>${still ? "" : CHEV}${badges ? `<div class="badges row-b">${badges}</div>` : ""}</div>${body ? `<div class="exp"><div class="in"><div class="box">${body}</div></div></div>` : ""}</li>`;
 }
 const stat = (label, val, sub, wide) => `<div${wide ? ` class="wide"` : ""}><small>${label}</small><b>${val}</b>${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
 const linkRow = (xs) => `<div class="links">${xs.filter(Boolean).map(([t, u, ext]) => `<a href="${esc(u)}"${ext ? ` target="_blank" rel="noopener"` : ""}>${t}</a>`).join("")}</div>`;
@@ -93,8 +93,8 @@ const sqTitle = (s) => `Since ${fmtDay(s.squeeze.since)}: TCGplayer market $${Ma
 const squeeze = (s) => s.squeeze ? `<span class="tag squeeze" title="${sqTitle(s)}">Squeeze</span>` : "";
 const sigPill = (s, all) => s.signal_tier === "NEUTRAL" && !all ? "" : `<span class="pill ${s.signal_tier}">${s.signal_tier}${s.rating ? ` ${s.rating}/10` : ""}</span>`;
 // set strength = quality score (0-10) + tier
-const strength = (s) => `<span class="tag" title="Set strength ${s.score.toFixed(1)}/10 · ${s.tier.toLowerCase()}">Strength ${s.score.toFixed(1)}</span>`;
-const eraKind = (s) => `<span class="tag" title="${ERA_NAME[s.era] || s.era}">${s.era}</span><span class="tag" title="${esc(s.kind)}">${kindShort(s)}</span>`;
+const strength = (s) => `<span class="tag" title="Set strength ${s.score.toFixed(1)}/10 · ${s.tier.toLowerCase()}">${s.score.toFixed(1)}</span>`;
+const eraKind = (s) => `<span class="tag" title="${ERA_NAME[s.era] || s.era} · ${esc(s.kind)}">${s.era} · ${kindShort(s)}</span>`;  // one badge, so rows fit on one line
 // uniform text badges, one size: signal, strength, squeeze, cooking, era, kind; wraps to a second line, never clipped
 const rowBadges = (s, all) => `${sigPill(s, all)}${strength(s)}${squeeze(s)}${cook(s)}${eraKind(s)}`;
 const thinTcg = (s) => s.sold4w < 4 && s.ebay30?.n >= 3;  // TCGplayer market barely trades: eBay sales tell the price
