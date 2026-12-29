@@ -488,7 +488,8 @@ function renderSet(pid) {
     <div class="conc">${shares.map((v, i) => `<i style="width:${(v * 100).toFixed(2)}%;background:hsl(${265 - i * 14} 62% ${70 - i * 3}%)" title="${esc(top[i].name)}"></i>`).join("")}</div>
     ${s.stars?.length ? `<p class="note">Star Pokémon in the top 10: <b>${s.stars.map(esc).join(", ")}</b></p>` : ""}
     <p class="note" style="margin-bottom:14px">${c.top10_share >= 0.8 ? "Carried by one or two chase cards." : c.top10_share <= 0.55 ? "Value spread across many cards: deep set." : "Some depth past the top chases."}</p>
-    <div class="cardgrid" id="set-cards">${top.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.img.replace("_200w", "_400w"))}" alt=""><div class="t">${esc(x.name)}</div><div class="s">${usd(x.price)} · ${esc(x.number)}</div></a>`).join("")}</div>`;
+    <div class="seg-toggle chase-n" id="chase-n">${CHASE_N.map((n) => `<button data-n="${n}">Top ${n}</button>`).join("")}</div>
+    <div class="cardgrid" id="set-cards">${cardTiles(top)}</div>`;
   $("#view-set").innerHTML = `
     <button class="back" onclick="history.length > 1 ? history.back() : (location.hash = '')">‹ Back</button>
     <div class="panel">
@@ -516,10 +517,43 @@ function renderSet(pid) {
       <div class="panel-head"><h2>Chase cards</h2><span class="hint">${c.cards ?? "—"} cards · ${usd(c.set_value)} for one of each</span></div>
       ${chase}
     </div>`;
-  cap($("#set-cards"), 6);
+  chaseTabs(s, top);
   drawSD(s);
   setTrends(s);
   setLadder(s);
+}
+// Chase cards: Top 10 / 25 / 50 / 100 tabs. Top 10 ships in sets.json; the top 100 per set load from ../set_cards.json
+// (pmt.set_cards, slim rows [name, number, rarity, price, productId]) the first time a set page opens.
+const CHASE_N = [10, 25, 50, 100];
+let SETCARDS = null;
+const cardTiles = (xs) => xs.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.rarity || "")}"><img loading="lazy" decoding="async" src="${esc(x.img.replace("_200w", "_400w"))}" alt=""><div class="t">${esc(x.name)}</div><div class="s">${usd(x.price)} · ${esc(x.number)}</div></a>`).join("");
+const chaseGet = () => { try { return +localStorage.getItem("v2.chaseN") || 10; } catch { return 10; } };
+const chaseSet = (n) => { try { localStorage.setItem("v2.chaseN", n); } catch {} };
+async function chaseTabs(s, top10) {
+  const el = $("#chase-n"), grid = $("#set-cards"); if (!el || !grid) return;
+  let cards = top10, loaded = false;
+  const paint = () => {
+    const have = cards.length;
+    let n = chaseGet(); if (!CHASE_N.includes(n)) n = 10;
+    // once the list is in: tabs past the set's count are disabled, except the first one past it, which reads "All N"
+    const ok = (k, i) => !loaded || i === 0 || k <= have || CHASE_N[i - 1] < have;
+    const pick = CHASE_N.filter(ok).includes(n) ? n : Math.max(...CHASE_N.filter(ok));
+    el.querySelectorAll("button").forEach((b, i) => { const k = +b.dataset.n; b.disabled = !ok(k, i); b.classList.toggle("on", k === pick);
+      b.textContent = loaded && k > have && ok(k, i) && i > 0 ? `All ${have}` : `Top ${k}`; });
+    grid.innerHTML = cardTiles(cards.slice(0, pick));
+  };
+  el.querySelectorAll("button").forEach((b) => b.onclick = () => { if (b.disabled) return; chaseSet(+b.dataset.n); paint(); });
+  paint();
+  if (SETCARDS === null) { try { SETCARDS = await (await fetch("../set_cards.json?v=" + S.at, { cache: "no-store" })).json(); } catch { SETCARDS = false; } }
+  if ($("#set-cards") !== grid) return;  // left the page while loading
+  if (!SETCARDS) return;  // no file: Top 10 from sets.json stays
+  loaded = true;
+  // extras (UPC, PC ETB) share their set's cards: fall back to the set's box / ETB
+  const main = S.sets.find((x) => x.set === s.set && (x.kind === "Booster Box" || x.kind === "Elite Trainer Box"));
+  const rows = SETCARDS[s.pid] || (main && SETCARDS[main.pid]);
+  if (!rows || !rows.length) return paint();
+  cards = rows.map(([name, number, rarity, price, id]) => ({ name, number, rarity, price, img: `https://tcgplayer-cdn.tcgplayer.com/product/${id}_200w.jpg`, url: `https://www.tcgplayer.com/product/${id}` }));
+  paint();
 }
 async function setLadder(s) {
   if (LAD === null) { try { LAD = await (await fetch("../ladder.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { LAD = false; } }
