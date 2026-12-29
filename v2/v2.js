@@ -163,7 +163,11 @@ function renderSets() {
 }
 
 // ---------- Top holds (3-5 year picks, ../holds.json from pmt.holds): long-term strength + case value only, no timing ----------
-let HOLDS = null;
+let HOLDS = null, NOTES = null;  // NOTES: ../holds_notes.json from pmt.holds_brain (the analyst's why, vs next, rank moves)
+const note = (list, p) => NOTES?.[list]?.[p.set];
+const noteHtml = (n) => !n ? "" : [n.why && `<p class="h-note">${esc(n.why)}</p>`, n.vs_next && `<p class="h-note vs"><b>Why above the next:</b> ${esc(n.vs_next)}</p>`,
+  n.moved && `<p class="h-note mv"><b>Why it moved:</b> ${esc(n.moved)}</p>`].filter(Boolean).join("");
+const moveTag = (n, i) => n?.prev_rank && n.prev_rank !== i ? `<span class="tag ${n.prev_rank > i ? "up" : "down"}" title="Rank yesterday: ${n.prev_rank}">${n.prev_rank > i ? "▲" : "▼"} from ${n.prev_rank}</span>` : "";
 const vsS = (v) => v == null ? "" : `<span class="${v < -0.005 ? "up" : "flat"}">${pct(v)} vs singles</span>`;  // cheaper than singles = green; dearer stays neutral
 const holdCase = (c) => `<div class="hcase"><div class="hc-t"><b>${esc(c.label)}</b><b>${usd(c.price)}</b></div>
     <div class="hc-m">${esc(c.basis)}</div>
@@ -172,8 +176,9 @@ const holdCase = (c) => `<div class="hcase"><div class="hc-t"><b>${esc(c.label)}
 function holdRow(p) {
   const b = p.cases[0] || {}, inS = S?.sets?.some((s) => s.pid === p.pid);
   const badges = strength({ score: p.strength, tier: p.tier }) + (b.label ? `<span class="tag">${esc(b.label)}</span>` : "") + `<span class="tag" title="${ERA_NAME[p.era] || p.era}">${p.era}</span>`
-    + (p.chg52w != null ? `<span class="tag" title="Price change, 52 weeks">${pct(p.chg52w)} 1y</span>` : "") + (p.chg52w >= 0.6 ? `<span class="tag mute" title="Up 60%+ in a year: ranked a point lower">ran up</span>` : "");
-  const body = `<p class="h-why">${esc(p.why)}.</p><div class="hcases">${p.cases.map(holdCase).join("")}</div>${inS ? linkRow([["Set page ›", "#set=" + p.pid]]) : ""}`;
+    + (p.chg52w != null ? `<span class="tag" title="Price change, 52 weeks">${pct(p.chg52w)} 1y</span>` : "") + (p.chg52w >= 0.6 ? `<span class="tag mute" title="Up 60%+ in a year: ranked a point lower">ran up</span>` : "") + moveTag(note("cases", p), p._i);
+  const n = note("cases", p);
+  const body = `${noteHtml(n)}<p class="h-why">${esc(p.why)}.</p><div class="hcases">${p.cases.map(holdCase).join("")}</div>${inS ? linkRow([["Set page ›", "#set=" + p.pid]]) : ""}`;
   return xrow({ img: p.img, prod: 1, title: `${p._i}. ${esc(p.set)}`, badges, num: usd(b.price), sub: vsS(b.vs_singles), body });
 }
 // single sealed products (holds.json "products"): the best product to hold per set, runners-up in the expand
@@ -187,14 +192,17 @@ const holdProd = (c, top) => `<div class="hcase"><div class="hc-t"><b>${top ? "P
 function prodRow(p) {
   const b = p.best, inS = S?.sets?.some((s) => s.pid === p.set_pid);
   const badges = strength({ score: p.strength, tier: p.tier }) + `<span class="tag">${esc(b.label)}</span><span class="tag" title="${ERA_NAME[p.era] || p.era}">${p.era}</span>`
-    + (b.chg52w != null ? `<span class="tag" title="Price change, 52 weeks">${pct(b.chg52w)} 1y</span>` : "") + (b.chg52w >= 0.6 ? `<span class="tag mute" title="Up 60%+ in a year: ranked a point lower">ran up</span>` : "");
-  const body = `<p class="h-why">${esc(p.why)}.</p><div class="hcases">${[b, ...p.alts].map((c, i) => holdProd(c, !i)).join("")}</div>${inS ? linkRow([["Set page ›", "#set=" + p.set_pid]]) : ""}`;
+    + (b.chg52w != null ? `<span class="tag" title="Price change, 52 weeks">${pct(b.chg52w)} 1y</span>` : "") + (b.chg52w >= 0.6 ? `<span class="tag mute" title="Up 60%+ in a year: ranked a point lower">ran up</span>` : "") + moveTag(note("products", p), p._i);
+  const n = note("products", p);
+  const body = `${noteHtml(n)}<p class="h-why">${esc(p.why)}.</p><div class="hcases">${[b, ...p.alts].map((c, i) => holdProd(c, !i)).join("")}</div>${inS ? linkRow([["Set page ›", "#set=" + p.set_pid]]) : ""}`;
   return xrow({ img: b.img, prod: 1, title: `${p._i}. ${esc(p.set)}`, badges, num: usd(b.price), sub: xM(b) || `${Math.round(b.per30)} sold/30d`, body });
 }
 async function renderHolds() {
   const ul = $("#holds"), wrap = $("#holds-wrap");
   if (ul.dataset.done) return;
   if (HOLDS === null) { try { HOLDS = await (await fetch("../holds.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { HOLDS = false; } }
+  if (NOTES === null) { try { NOTES = await (await fetch("../holds_notes.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { NOTES = false; } }
+  if (NOTES?.summary && !$("#holds-sum")) ul.parentElement.insertAdjacentHTML("beforebegin", `<p class="h-sum" id="holds-sum">${esc(NOTES.summary)}</p>`);
   const picks = HOLDS && Array.isArray(HOLDS.picks) ? HOLDS.picks.filter((p) => p.cases?.length) : [];
   const prods = HOLDS && Array.isArray(HOLDS.products) ? HOLDS.products.filter((p) => p.best) : [];
   ul.dataset.done = 1;

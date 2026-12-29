@@ -316,7 +316,10 @@ li.skel .th { border: 0; }
 
 /* Top holds: case options inside a row's expand */
 .tag.mute { color: var(--ink-3); border-style: dashed; }
-.exp .box p.h-why { margin: 0 0 12px; }
+.exp .box p.h-why { margin: 0 0 12px; font-size: 12.5px; color: var(--ink-3); }
+.exp .box p.h-note { margin: 0 0 8px; line-height: 1.5; }
+.exp .box p.h-note b { font-weight: 600; }
+.h-sum { margin: 0 4px 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 .hcases { display: grid; gap: 8px; }
 .hcase { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface-1); min-width: 0; }
 .hc-t { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
