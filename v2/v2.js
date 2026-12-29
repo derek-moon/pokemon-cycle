@@ -176,15 +176,33 @@ function holdRow(p) {
   const body = `<p class="h-why">${esc(p.why)}.</p><div class="hcases">${p.cases.map(holdCase).join("")}</div>${inS ? linkRow([["Set page ›", "#set=" + p.pid]]) : ""}`;
   return xrow({ img: p.img, prod: 1, title: `${p._i}. ${esc(p.set)}`, badges, num: usd(b.price), sub: vsS(b.vs_singles), body });
 }
+// single sealed products (holds.json "products"): the best product to hold per set, runners-up in the expand
+const xM = (c) => c.x_msrp != null ? `${c.x_msrp.toFixed(1)}× MSRP` : "";
+const soldTxt = (c) => [c.sold && !/TCG sales/.test(c.basis) ? `${c.sold} TCGplayer sold/${c.days}d` : "", c.ebay_n ? `${c.ebay_n} eBay/30d` : ""].filter(Boolean).join(" · ");
+const holdProd = (c, top) => `<div class="hcase"><div class="hc-t"><b>${top ? "Pick · " : ""}${esc(c.label)}</b><b>${usd(c.price)}</b></div>
+    <div class="hc-m">${esc(c.name)}</div>
+    <div class="hc-m">${esc(c.basis)}${c.x_msrp != null ? ` · ${xM(c)} ($${Math.round(c.msrp)})` : ""}${c.variants > 1 ? ` · cheapest of ${c.variants} variants` : ""}</div>
+    <div class="hc-m">${[soldTxt(c), c.chg52w != null ? `${pct(c.chg52w)} 1y` : ""].filter(Boolean).join(" · ")}</div>
+    <a class="hc-a" href="${esc(c.url)}" target="_blank" rel="noopener">TCGplayer ↗</a></div>`;
+function prodRow(p) {
+  const b = p.best, inS = S?.sets?.some((s) => s.pid === p.set_pid);
+  const badges = strength({ score: p.strength, tier: p.tier }) + `<span class="tag">${esc(b.label)}</span><span class="tag" title="${ERA_NAME[p.era] || p.era}">${p.era}</span>`
+    + (b.chg52w != null ? `<span class="tag" title="Price change, 52 weeks">${pct(b.chg52w)} 1y</span>` : "") + (b.chg52w >= 0.6 ? `<span class="tag mute" title="Up 60%+ in a year: ranked a point lower">ran up</span>` : "");
+  const body = `<p class="h-why">${esc(p.why)}.</p><div class="hcases">${[b, ...p.alts].map((c, i) => holdProd(c, !i)).join("")}</div>${inS ? linkRow([["Set page ›", "#set=" + p.set_pid]]) : ""}`;
+  return xrow({ img: b.img, prod: 1, title: `${p._i}. ${esc(p.set)}`, badges, num: usd(b.price), sub: xM(b) || `${Math.round(b.per30)} sold/30d`, body });
+}
 async function renderHolds() {
   const ul = $("#holds"), wrap = $("#holds-wrap");
   if (ul.dataset.done) return;
   if (HOLDS === null) { try { HOLDS = await (await fetch("../holds.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { HOLDS = false; } }
   const picks = HOLDS && Array.isArray(HOLDS.picks) ? HOLDS.picks.filter((p) => p.cases?.length) : [];
-  if (!picks.length) { wrap.hidden = true; return; }
-  ul.innerHTML = picks.map((p, i) => holdRow({ ...p, _i: i + 1 })).join("");
-  cap(ul, HOLDS.top || 10);
-  ul.dataset.done = 1; wrap.hidden = false;
+  const prods = HOLDS && Array.isArray(HOLDS.products) ? HOLDS.products.filter((p) => p.best) : [];
+  ul.dataset.done = 1;
+  wrap.hidden = !picks.length;
+  if (picks.length) { ul.innerHTML = picks.map((p, i) => holdRow({ ...p, _i: i + 1 })).join(""); cap(ul, HOLDS.top || 10); }
+  const pu = $("#holds-p"), pw = $("#holds-p-wrap");
+  pw.hidden = !prods.length;
+  if (prods.length) { pu.innerHTML = prods.map((p, i) => prodRow({ ...p, _i: i + 1 })).join(""); cap(pu, HOLDS.top || 10); }
 }
 
 // ---------- Movers ----------
