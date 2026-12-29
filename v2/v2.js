@@ -93,7 +93,7 @@ const sqTitle = (s) => `Since ${fmtDay(s.squeeze.since)}: TCGplayer market $${Ma
 const squeeze = (s) => s.squeeze ? `<span class="tag squeeze" title="${sqTitle(s)}">Squeeze</span>` : "";
 const sigPill = (s, all) => s.signal_tier === "NEUTRAL" && !all ? "" : `<span class="pill ${s.signal_tier}">${s.signal_tier}${s.rating ? ` ${s.rating}/10` : ""}</span>`;
 // set strength = quality score (0-10) + tier
-const strength = (s) => `<span class="tag" title="Set strength ${s.score.toFixed(1)}/10 · ${s.tier.toLowerCase()}">${s.score.toFixed(1)}</span>`;
+const strength = (s) => `<span class="tag str" style="--h:${Math.max(0, Math.min(1, (s.score - 2) / 7)).toFixed(2)}" title="Set strength ${s.score.toFixed(1)}/10 · ${s.tier.toLowerCase()}">${s.score.toFixed(1)}</span>`;
 const eraKind = (s) => `<span class="tag" title="${ERA_NAME[s.era] || s.era} · ${esc(s.kind)}">${s.era} · ${kindShort(s)}</span>`;  // one badge, so rows fit on one line
 // uniform text badges, one size: signal, strength, squeeze, cooking, era, kind; wraps to a second line, never clipped
 const rowBadges = (s, all) => `${sigPill(s, all)}${strength(s)}${squeeze(s)}${cook(s)}${eraKind(s)}`;

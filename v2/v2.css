@@ -5,6 +5,7 @@
   --ink: #f3eefb; --ink-2: #b3a6cc; --ink-3: #7d7096;
   --accent: #c9b6f2; --on-accent: #130b1f;
   --pos: #3dd68c; --neg: #ff6b81; --gold: #e8b931; --on-gold: #1a1204; --gold-ink: #e8b931;
+  --hot: #ff5a4f; --cold: #5aa2ff; --on-pos: #06170e;  /* set strength: red = strong set, blue = weak (the user, 2026-12-29) */
   --line: rgba(255, 255, 255, .06); --line-2: rgba(255, 255, 255, .12);
   --shimmer: rgba(255, 255, 255, .05); --shimmer-hi: rgba(255, 255, 255, .1);
   --tile: rgba(255, 255, 255, .92);  /* neutral tile behind product photos */
@@ -20,7 +21,7 @@
     --bg: #f6f3fb; --surface-1: #ffffff; --surface-2: #f1ecf9;
     --ink: #1b1429; --ink-2: #5a4e70; --ink-3: #8a7f9e;
     --accent: #6a4bc4; --on-accent: #ffffff;
-    --pos: #13935a; --neg: #d23852; --gold-ink: #a87a00;
+    --pos: #13935a; --neg: #d23852; --gold-ink: #a87a00; --hot: #d42a22; --cold: #1f6fd6; --on-pos: #ffffff;
     --line: rgba(27, 20, 41, .08); --line-2: rgba(27, 20, 41, .14);
     --shimmer: rgba(27, 20, 41, .05); --shimmer-hi: rgba(27, 20, 41, .1); --tile: #ffffff;
     --era-me: #64748b; --era-sv: #d6336c; --era-swsh: #2f6fdc; --era-sm: #7b55e0;
@@ -32,7 +33,7 @@
   --bg: #f6f3fb; --surface-1: #ffffff; --surface-2: #f1ecf9;
   --ink: #1b1429; --ink-2: #5a4e70; --ink-3: #8a7f9e;
   --accent: #6a4bc4; --on-accent: #ffffff;
-  --pos: #13935a; --neg: #d23852; --gold-ink: #a87a00;
+  --pos: #13935a; --neg: #d23852; --gold-ink: #a87a00; --hot: #d42a22; --cold: #1f6fd6; --on-pos: #ffffff;
   --line: rgba(27, 20, 41, .08); --line-2: rgba(27, 20, 41, .14);
   --shimmer: rgba(27, 20, 41, .05); --shimmer-hi: rgba(27, 20, 41, .1); --tile: #ffffff;
   --era-me: #64748b; --era-sv: #d6336c; --era-swsh: #2f6fdc; --era-sm: #7b55e0;
@@ -121,7 +122,7 @@ h2 { font-size: 17px; font-weight: 650; }
 .pill, .tag { box-sizing: border-box; display: inline-flex; align-items: center; flex: none; height: 18px; font-size: 10.5px; font-weight: 600; letter-spacing: .01em;
   line-height: 1; padding: 0 5px; border-radius: 5px; border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; max-width: 100%; }
 .pill { font-weight: 700; letter-spacing: .03em; }
-.pill.BUY { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.pill.BUY { background: var(--pos); border-color: var(--pos); color: var(--on-pos); }  /* BUY = green (the user, 2026-12-29) */
 .pill.WATCH { border-color: color-mix(in srgb, var(--gold-ink) 55%, transparent); color: var(--gold-ink); }
 .pill.NEUTRAL { color: var(--ink-3); }
 .pill.vs { font-weight: 600; letter-spacing: 0; color: var(--ink); font-size: 12px; }
@@ -146,6 +147,8 @@ h2 { font-size: 17px; font-weight: 650; }
 .mid .t { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mid .m { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 .sum { row-gap: 6px; }
+.tag.str { --c: color-mix(in oklab, var(--hot) calc(var(--h) * 100%), var(--cold)); color: var(--c); border-color: color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, transparent); font-weight: 700; }
 .sum > .row-b { grid-column: 1 / -1; }  /* badges get the full row width under title and price, so they don't wrap */
 .sum:not(.noimg) > .row-b { grid-column: 2 / -1; }
 .badges .m { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; margin: 0; }
