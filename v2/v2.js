@@ -86,15 +86,17 @@ function eraChips(el, cur, on) {
 }
 const inEra = (era) => (s) => era === "all" || s.era === era;
 const stars = (v) => `<span class="st" title="${(+v).toFixed(1)} of 10"><span>☆☆☆☆☆</span><span class="on" style="width:${Math.max(0, Math.min(10, v)) / 10 * 100}%">★★★★★</span></span>`;  // 0-10 (a star is 2), partial fill
-const eraDot = (e) => `<span class="edot" style="--c:var(${ERA_COLOR[e] || "--ink-3"})"></span>`;
-// 🍞 cooking: price sideways 12+ months in a band of 25% or less (pmt.set_supply.cooking)
+// cooking: price sideways 12+ months in a band of 25% or less (pmt.set_supply.cooking)
 const cookTitle = (s) => `Sideways ${s.cooking.months} months: $${Math.round(s.cooking.lo)}-$${Math.round(s.cooking.hi)} (${Math.round(s.cooking.band * 100)}% band). Cooking.`;
-const cook = (s) => s.cooking ? `<span class="tag" title="${cookTitle(s)}">🍞 ${s.cooking.months} mo</span>` : "";
+const cook = (s) => s.cooking ? `<span class="tag" title="${cookTitle(s)}">Sideways ${s.cooking.months} mo</span>` : "";
 const sqTitle = (s) => `Since ${fmtDay(s.squeeze.since)}: TCGplayer market $${Math.round(s.squeeze.market_from)} → $${Math.round(s.squeeze.market_to)}, listings ${s.squeeze.listings_from} → ${s.squeeze.listings_to}`;
-const squeeze = (s) => s.squeeze ? `<span class="tag squeeze" title="${sqTitle(s)}">🔥 squeeze</span>` : "";
+const squeeze = (s) => s.squeeze ? `<span class="tag squeeze" title="${sqTitle(s)}">Squeeze</span>` : "";
 const sigPill = (s, all) => s.signal_tier === "NEUTRAL" && !all ? "" : `<span class="pill ${s.signal_tier}">${s.signal_tier}${s.rating ? ` ${s.rating}/10` : ""}</span>`;
-// one filled pill (the signal), quiet tags after it; wraps to a second line, never clipped
-const rowBadges = (s) => `${sigPill(s)}${squeeze(s)}${cook(s)}<span class="m">${eraDot(s.era)}${s.era} · ${kindShort(s)}</span>`;
+// set strength = quality score (0-10) + tier
+const strength = (s) => `<span class="tag" title="Set strength ${s.score.toFixed(1)}/10 · ${s.tier.toLowerCase()}">Strength ${s.score.toFixed(1)}</span>`;
+const eraKind = (s) => `<span class="tag" title="${ERA_NAME[s.era] || s.era}">${s.era}</span><span class="tag" title="${esc(s.kind)}">${kindShort(s)}</span>`;
+// uniform text badges, one size: signal, strength, squeeze, cooking, era, kind; wraps to a second line, never clipped
+const rowBadges = (s, all) => `${sigPill(s, all)}${strength(s)}${squeeze(s)}${cook(s)}${eraKind(s)}`;
 const thinTcg = (s) => s.sold4w < 4 && s.ebay30?.n >= 3;  // TCGplayer market barely trades: eBay sales tell the price
 const srcNote = (s) => s.price_src === "tcg" ? "TCGplayer list price, few recent sales" : `median of ${s.price_n} eBay sales, ${s.price_src === "ebay14" ? 14 : 30} days`;
 // the 4-week change says which market it measures
@@ -111,8 +113,8 @@ function setBody(s, extra = "") {
       ${stat("eBay, 30 days", s.ebay30 ? usd(s.ebay30.median) : "—", s.ebay30 ? `median of ${s.ebay30.n} sales` : "no sales logged")}
       ${stat("Quality", `<span class="stars">${stars(s.score)}</span>`, `${s.score.toFixed(1)}/10 · ${s.tier.toLowerCase()}`)}
       ${stat("Signal", `${s.signal}/10`, `${s.signal_tier}${s.rating ? ` · rated ${s.rating}/10` : ""}${s.week_ago ? ` · ${s.week_ago.signal} a week ago` : ""}`)}
-      ${stat("Squeeze", s.squeeze ? "🔥 On" : "None", s.squeeze ? sqTitle(s) : "price and listings not squeezing", true)}
-      ${s.cooking ? stat("Cooking", `🍞 ${s.cooking.months} months sideways`, cookTitle(s), true) : ""}
+      ${stat("Squeeze", s.squeeze ? "On" : "None", s.squeeze ? sqTitle(s) : "price and listings not squeezing", true)}
+      ${s.cooking ? stat("Cooking", `${s.cooking.months} months sideways`, cookTitle(s), true) : ""}
     </div>${extra}<p>Price: ${srcNote(s)}.</p>
     ${linkRow([["Full set page ›", "#set=" + s.pid], ["TCGplayer", tcgUrl(s), 1], ["eBay (US)", ebayUrl(s), 1]])}`;
 }
@@ -164,7 +166,7 @@ function renderMovers() {
   eraChips($("#mv-era"), state.mvEra, (k) => { state.mvEra = k; renderMovers(); });
   $("#mv-window").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.w === state.mvWin); b.onclick = () => { state.mvWin = b.dataset.w; renderMovers(); }; });
   const w = state.mvWin, pool = S.sets.filter(inEra(state.mvEra));
-  const li = (s, v, sub) => xrow({ id: s.pid, img: s.img, prod: 1, title: esc(short(s)), meta: `${eraDot(s.era)}${usd(s.market)} · ${s.era} ${kindShort(s)}`, num: v, sub, nav: 1 });
+  const li = (s, v, sub) => xrow({ id: s.pid, img: s.img, prod: 1, title: esc(short(s)), meta: `${usd(s.market)} · ${s.era} ${kindShort(s)}`, num: v, sub, nav: 1 });
   const count = (n) => `${n} mover${n === 1 ? "" : "s"}`;
   const put = (id, rows, none) => { $(id).innerHTML = rows.join("") || none; cap($(id), 5); foldN(id.slice(1), rows.length ? count(rows.length) : "none"); };
   const ranked = pool.filter((s) => s[w] != null).sort((a, b) => b[w] - a[w]);
@@ -240,7 +242,7 @@ function renderSignals() {
   $("#sig-list").innerHTML = rows.map((s) => setRow(s, `
     <div class="caps" style="margin-bottom:2px">Signal ${s.signal}/10${s.week_ago ? ` · was ${s.week_ago.signal} on ${fmtDay(s.week_ago.date)}` : ""}</div>
     ${sigMeter(s)}${s.signal_parts.supply == null ? `<p>Supply part needs a week of daily logs.</p>` : ""}
-    <div class="badges" style="margin:12px 0">${sigPill(s, 1)}${squeeze(s)}${cook(s)}<span class="tag">${s.score.toFixed(1)}/10 ${s.tier.toLowerCase()}</span><span class="tag">${eraDot(s.era)}${s.era} · ${kindShort(s)}</span></div>
+    <div class="badges" style="margin:12px 0">${rowBadges(s, 1)}</div>
     ${setBody(s)}`)).join("") || empty("No sets in this era", "", "box");
 }
 
@@ -427,8 +429,8 @@ function renderSet(pid) {
       ${stat("Listed within 20%", s.units ?? "—", s.units != null ? `${s.units_tcg ?? 0} TCGplayer + ${s.units_ebay ?? 0} eBay` : "")}
       ${stat("Days of stock", s.days_stock ?? "—", s.per_day ? `selling ${s.per_day >= 10 ? Math.round(s.per_day) : (+s.per_day).toFixed(1)}/day` : "")}
       ${stat("Stock, 7 days", s.supply_chg7 != null ? `<span class="${cls(-s.supply_chg7, 0)}">${pct(s.supply_chg7, 0)}</span>` : "—", "listings within 20%")}
-      ${stat("Squeeze", s.squeeze ? "🔥 On" : "None", s.squeeze ? sqTitle(s) : "price and listings not squeezing")}
-      ${s.cooking ? stat("Cooking", `🍞 ${s.cooking.months} months`, cookTitle(s), true) : ""}</div>
+      ${stat("Squeeze", s.squeeze ? "On" : "None", s.squeeze ? sqTitle(s) : "price and listings not squeezing")}
+      ${s.cooking ? stat("Cooking", `${s.cooking.months} months`, cookTitle(s), true) : ""}</div>
     <div id="set-ladder" hidden><div class="caps" style="margin:18px 0 2px">Supply wall <span id="lad-hint"></span></div>
       <div class="grid2" id="lad-stats" style="margin-top:10px"></div>
       <div class="chart-box short"><canvas id="lad-chart"></canvas></div>
@@ -468,7 +470,7 @@ function renderSet(pid) {
         <div class="hero-num"><b>${priceNum(s)}</b><span>${chg4(s)} <small class="muted" style="font-weight:400">4 wks</small></span></div></div></div>
       <div class="hero-row"><span class="badges">${sigPill(s, 1)}<span class="muted" style="font-size:12.5px">signal ${s.signal}/10</span></span>
         <span class="stars" title="${s.score.toFixed(1)} of 10">${stars(s.score)}</span><span class="muted" style="font-size:12.5px">${s.score.toFixed(1)} ${s.tier.toLowerCase()}</span>
-        <span class="badges">${squeeze(s)}${cook(s)}<span class="tag">${eraDot(s.era)}${s.era} · ${kindShort(s)}</span></span></div>
+        <span class="badges">${squeeze(s)}${cook(s)}${eraKind(s)}</span></div>
       ${linkRow([["TCGplayer", tcgUrl(s), 1], ["eBay (US)", ebayUrl(s), 1], ["Compare", "#compare"]]).replace('class="links"', 'class="links" style="margin-top:16px"')}
     </div>
     <div class="panel">
@@ -609,7 +611,7 @@ async function renderToday() {
   ].map(([k, v, c, sub]) => `<div><small>${k}</small><b class="${c}">${v}</b><div class="sub2">${sub}</div></div>`).join("");
   const nm = (n) => n.replace(/ Elite Trainer Box/, " ETB").replace(/ Ultra-Premium Collection/, " UPC").replace(/ Booster Box$/, " Box");
   const row = (f) => { const inS = S.sets.some((s) => s.pid === f.pid);
-    return xrow({ img: f.img, prod: 1, title: esc(nm(f.name)), badges: `${sigPill(f)}<span class="m">${f.days_stock ?? "—"} days of stock</span>`,
+    return xrow({ img: f.img, prod: 1, title: esc(nm(f.name)), badges: `${sigPill(f)}<span class="tag">${f.days_stock ?? "—"} days of stock</span>`,
       num: usd(f.market), sub: chg(f.chg4w, 1) + " 4w",
       body: `<div class="grid2">${stat("Listed", f.units ?? "—", f.units_dd != null ? `${f.units_dd > 0 ? "+" : ""}${f.units_dd} today` : f.market_jump ? "TCGplayer price jumped, skip today's change" : "")}
         ${stat("Days of stock", f.days_stock ?? "—", "TCGplayer + eBay")}${stat("Sold, 4 weeks", f.sold4w)}${stat("eBay, 30 days", f.ebay30 ? usd(f.ebay30) : "—", f.ebay_n ? `${f.ebay_n} sales` : "")}

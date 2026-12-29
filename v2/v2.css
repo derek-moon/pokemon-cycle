@@ -116,17 +116,16 @@ h2 { font-size: 17px; font-weight: 650; }
   border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .back { border: 0; background: none; padding: 4px 0 12px; color: var(--accent); font-size: 14px; font-weight: 600; cursor: pointer; }
 
-/* tags: pill-shaped outlines (V3); BUY the only filled one */
-.badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-width: 0; }
-.pill, .tag { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; letter-spacing: .03em; line-height: 16px; padding: 1px 7px; border-radius: 999px;
-  border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
-.pill { font-weight: 700; letter-spacing: .06em; }
+/* badges: one uniform small text badge (18px, single line), wrapping as a list; BUY the only filled one, tint only for meaning */
+.badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-width: 0; max-width: 100%; }
+.pill, .tag { box-sizing: border-box; display: inline-flex; align-items: center; flex: none; height: 18px; font-size: 10.5px; font-weight: 600; letter-spacing: .01em;
+  line-height: 1; padding: 0 5px; border-radius: 5px; border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; max-width: 100%; }
+.pill { font-weight: 700; letter-spacing: .03em; }
 .pill.BUY { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
 .pill.WATCH { border-color: color-mix(in srgb, var(--gold-ink) 55%, transparent); color: var(--gold-ink); }
 .pill.NEUTRAL { color: var(--ink-3); }
 .pill.vs { font-weight: 600; letter-spacing: 0; color: var(--ink); font-size: 12px; }
-.tag.squeeze { border-color: color-mix(in srgb, var(--neg) 45%, transparent); color: var(--neg); }
-.edot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--ink-3)); margin-right: 5px; vertical-align: 1px; }
+.tag.squeeze { border-color: color-mix(in srgb, var(--neg) 45%, transparent); background: color-mix(in srgb, var(--neg) 9%, transparent); color: var(--neg); }
 .stars { color: var(--accent); white-space: nowrap; }
 .st { position: relative; display: inline-block; letter-spacing: 1px; line-height: 1; }
 .st .on { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; }
@@ -146,7 +145,7 @@ h2 { font-size: 17px; font-weight: 650; }
 .mid { min-width: 0; }
 .mid .t { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mid .m { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.mid .badges { margin-top: 5px; }
+.mid .badges { margin-top: 6px; }
 .badges .m { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; margin: 0; }
 .r { text-align: right; }
 .r b { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; }
