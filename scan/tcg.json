@@ -1,9 +1,9 @@
 {
- "at": "2026-12-29T09:12",
+ "at": "2026-12-29T09:17",
  "targets": 73,
  "scanned": 73,
  "calls": 73,
- "seconds": 250,
+ "seconds": 237,
  "stopped": "",
  "products": [
   {
@@ -1848,7 +1848,7 @@
     "seller": "zionntcgusa",
     "rating": 99.3,
     "sales": 1051,
-    "qty": 2,
+    "qty": 3,
     "custom": false,
     "key": "704171:950292459.0:68.70"
    },
