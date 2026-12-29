@@ -159,6 +159,32 @@ function renderSets() {
   $("#set-count").textContent = `${rows.length} sets · by ${sortName.toLowerCase()}${filt.length ? " · " + filt.join(", ") : ""}`;
   fb.innerHTML = fb.innerHTML.replace(/Filter &amp; sort.*$/, "Filter &amp; sort" + (filt.length ? ` <span class="n">${filt.length}</span>` : ""));
   $("#setlist").innerHTML = rows.map((s) => setRow(s)).join("") || empty("No sets match", "Try another era or product type", "box");
+  renderHolds();
+}
+
+// ---------- Top holds (3-5 year picks, ../holds.json from pmt.holds): long-term strength + case value only, no timing ----------
+let HOLDS = null;
+const vsS = (v) => v == null ? "" : `<span class="${v < -0.005 ? "up" : "flat"}">${pct(v)} vs singles</span>`;  // cheaper than singles = green; dearer stays neutral
+const holdCase = (c) => `<div class="hcase"><div class="hc-t"><b>${esc(c.label)}</b><b>${usd(c.price)}</b></div>
+    <div class="hc-m">${esc(c.basis)}</div>
+    <div class="hc-m">${esc(c.unit)} ${usd(c.single)} avg × ${c.n} = ${usd(c.single * c.n)} · ${vsS(c.vs_singles)}</div>
+    <a class="hc-a" href="${esc(c.url)}" target="_blank" rel="noopener">TCGplayer ↗</a></div>`;
+function holdRow(p) {
+  const b = p.cases[0] || {}, inS = S?.sets?.some((s) => s.pid === p.pid);
+  const badges = strength({ score: p.strength, tier: p.tier }) + (b.label ? `<span class="tag">${esc(b.label)}</span>` : "") + `<span class="tag" title="${ERA_NAME[p.era] || p.era}">${p.era}</span>`
+    + (p.chg52w != null ? `<span class="tag" title="Price change, 52 weeks">${pct(p.chg52w)} 1y</span>` : "") + (p.chg52w >= 0.6 ? `<span class="tag mute" title="Up 60%+ in a year: ranked a point lower">ran up</span>` : "");
+  const body = `<p class="h-why">${esc(p.why)}.</p><div class="hcases">${p.cases.map(holdCase).join("")}</div>${inS ? linkRow([["Set page ›", "#set=" + p.pid]]) : ""}`;
+  return xrow({ img: p.img, prod: 1, title: `${p._i}. ${esc(p.set)}`, badges, num: usd(b.price), sub: vsS(b.vs_singles), body });
+}
+async function renderHolds() {
+  const ul = $("#holds"), wrap = $("#holds-wrap");
+  if (ul.dataset.done) return;
+  if (HOLDS === null) { try { HOLDS = await (await fetch("../holds.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch { HOLDS = false; } }
+  const picks = HOLDS && Array.isArray(HOLDS.picks) ? HOLDS.picks.filter((p) => p.cases?.length) : [];
+  if (!picks.length) { wrap.hidden = true; return; }
+  ul.innerHTML = picks.map((p, i) => holdRow({ ...p, _i: i + 1 })).join("");
+  cap(ul, HOLDS.top || 10);
+  ul.dataset.done = 1; wrap.hidden = false;
 }
 
 // ---------- Movers ----------

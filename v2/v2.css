@@ -313,3 +313,13 @@ li.skel .th { border: 0; }
 .panel > .xlist .more { padding-left: 20px; }
 .fold .xlist:not(:last-child) { margin-bottom: 0; border-bottom: 1px solid var(--line); }
 .fold .xlist + .note { margin-top: 12px; }
+
+/* Top holds: case options inside a row's expand */
+.tag.mute { color: var(--ink-3); border-style: dashed; }
+.exp .box p.h-why { margin: 0 0 12px; }
+.hcases { display: grid; gap: 8px; }
+.hcase { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface-1); min-width: 0; }
+.hc-t { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.hc-t b { font-weight: 600; white-space: nowrap; }
+.hc-m { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; overflow-wrap: anywhere; }
+.hc-a { display: inline-block; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
