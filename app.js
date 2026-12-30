@@ -585,7 +585,7 @@ function renderCard(id, range = "all") {
 }
 
 // ---------- buy signals: price signals (signals.json, pmt.signals), grade gaps (deep_scan.json, pmt.deep_scan),
-// track record (signals.json record); TCGplayer activity has its own tab (tcg_activity.json, pmt.tcg_activity) ----------
+// track record (signals.json record) ----------
 const SIG_TYPES = { raw: ["raw", "Raw flip"], psa9: ["psa9", "PSA 9 lag"], psa8: ["psa8", "PSA 8 lag"], psa7: ["psa7", "PSA 7 lag"], psa6: ["psa6", "PSA 6 lag"], psa5: ["psa5", "PSA 5 lag"] };
 const sigType = (k) => SIG_TYPES[k] || [k, (k === "raw" ? "Raw" : "PSA " + String(k).slice(3)) + " lag"];
 const lagLabel = (k) => k === "raw" ? "Raw" : "PSA " + String(k).slice(3);
@@ -759,58 +759,7 @@ async function renderSignals() {
     li.classList.add("open"); li.scrollIntoView({ behavior: "smooth", block: "start" }); });
 }
 
-// ---------- TCGplayer activity ----------
-const actState = { mode: "tcg", help: null };
-function arbDetail(c) {
-  const sale = (x) => `<li><span>${fmtDay(x.sold_on)}${x.how && x.how !== "sale" ? ` (${esc(x.how)})` : ""} · ${esc(x.title)}</span><b>${usd(x.price)}</b></li>`;
-  const nm = (x) => `<li><span>${esc(x.seller)}${x.qty > 1 ? ` (${x.qty} in stock)` : ""} · ${usd(x.price)} + ${usd(x.ship)} ship</span><b>${usd(x.total)}</b></li>`;
-  return `<div class="kv"><div><small>Buy on TCGplayer</small><b>${usd(c.buy)}</b><em>NM shipped · ${esc(c.printing)}</em></div>
-      <div><small>eBay raw (median 7)</small><b>${usd(c.ebay)}</b><em>lowest ${usd(c.ebay_floor)} · ${c.ebay_n} sales</em></div>
-      <div><small>eBay resale profit</small><b class="${cls(c.profit)}">${usd(c.profit)}</b><em>about ${usd(c.net)} after fees + ship</em></div>
-      <div><small>TCG market price</small><b>${usd(c.tcg_market)}</b><em>lowest listing ${usd(c.tcg_low)}</em></div></div>
-    <p>At a con you keep the full price.${c.lone ? " Only one copy is this cheap; the next costs " + usd(c.nm[1]?.total) + ". It may be mispriced, mislabeled, or gone soon." : ""}</p>
-    <div><div class="caps">Cheapest Near Mint on TCGplayer</div><ul class="mini-sales">${c.nm.map(nm).join("")}</ul></div>
-    <div><div class="caps">Latest eBay raw sales (any condition)</div><ul class="mini-sales">${c.sales.map(sale).join("")}</ul></div>
-    <div class="btns">${btn(c.tcg_url, "TCGplayer", true)}${btn(ebaySold(c.name.replace(/[\[\]#]/g, "") + " " + c.set), "eBay sold")}${btn(pcUrl(c.path), "PriceCharting")}</div>`;
-}
-async function renderArb() {
-  const list = $("#activity-list");
-  if (!("raw_arb.json" in sigJson)) list.innerHTML = skel(6);
-  const d = await loadJson("raw_arb.json");
-  if (actState.mode !== "arb") return;
-  if (!d) { list.innerHTML = empty("Couldn't load the TCG vs eBay scan", "", "err"); return; }
-  $("#activity-help").textContent = `Raw cards where the cheapest Near Mint English copy on TCGplayer, shipping included, is ${Math.round(d.gap * 100)}%+ under the median of the newest 7 eBay raw sales (${d.min_sales}+ clean eBay sales in ${d.days} days; no graded, lots, sealed promos, foreign or reverse copies). eBay raw sales mix conditions, so check the photos in the sold listings. Profit assumes a resale on eBay (${(d.ebay_fee * 100).toFixed(2)}% fee + $0.40 + $${d.ship_out} shipping); at a con you keep the full price. Checked on TCGplayer: the ${d.checked} widest gaps of ${d.candidates}.`;
-  $("#activity-count").textContent = `${d.cards.length} buys · ${fmtDay(d.today)}`;
-  list.innerHTML = d.cards.map((c) => row({ key: c.path, img: c.img, title: esc(c.name),
-      tags: `<span class="pill down">−${Math.round(c.gap * 100)}%</span>${c.lone ? tag("1 cheap copy") : ""}<span class="m">${esc(c.set)}</span>`,
-      meta: `eBay ${usd(c.ebay)} · resale <span class="${cls(c.profit)}">${c.profit >= 0 ? "+" : "−"}${usd(Math.abs(c.profit))}</span>`,
-      val: usd(c.buy), sub: "TCG NM", det: arbDetail(c) })).join("")
-    || empty(`Nothing ${Math.round(d.gap * 100)}%+ under eBay today`, `${d.checked} of ${d.candidates} candidates checked on TCGplayer.`, "ok");
-}
-async function renderActivity() {
-  $("#activity-mode").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.m === actState.mode);
-    b.onclick = () => { actState.mode = b.dataset.m; renderActivity(); }; });
-  if (actState.help === null) actState.help = $("#activity-help").innerHTML;
-  if (actState.mode === "arb") return renderArb();
-  $("#activity-help").innerHTML = actState.help;
-  if (!("tcg_activity.json" in sigJson)) $("#activity-list").innerHTML = skel(5);
-  const d = await loadJson("tcg_activity.json");
-  if (actState.mode !== "tcg") return;
-  if (!d) { $("#activity-list").innerHTML = empty("Couldn't load TCGplayer activity", "", "err"); return; }
-  $("#activity-count").textContent = `${d.cards.length} flagged · ${d.checked} checked · ${fmtDay(d.today)}`;
-  const label = { buyout: "Buyout", run: "Run", volume: "Volume spike" };
-  $("#activity-list").innerHTML = d.cards.map((c) => row({ img: c.img, title: esc(c.name),
-    tags: c.kinds.map((k, i) => i ? tag(label[k]) : badge(k, label[k])).join("") + `<span class="m">${esc(c.set)}${c.sub ? " · " + esc(c.sub) : ""}</span>`,
-    meta: `Market ${usd(c.market)}${c.market_then ? ` <span class="${cls(c.mkt_move)}">${pct(c.mkt_move)}</span>` : ""} · low ${usd(c.low)}${c.low_then ? ` <span class="${cls(c.low_move)}">${pct(c.low_move)}</span>` : ""}`,
-    val: usd(c.market), sub: c.market_then ? pct(c.mkt_move) : "market", subCls: c.market_then ? cls(c.mkt_move) : "",
-    det: `<div class="kv"><div><small>Market</small><b>${usd(c.market)}</b><em>${c.market_then ? `${pct(c.mkt_move)} since ${fmtDay(c.since)}` : "TCGplayer market price"}</em></div>
-        <div><small>Lowest listing</small><b>${usd(c.low)}</b><em>${c.low_then ? `${pct(c.low_move)} since ${fmtDay(c.since)}` : ""}</em></div>
-        ${c.volume ? `<div><small>Sold, last 6 days</small><b>${c.volume.recent.join(" + ")}</b><em>vs ${c.volume.base} usual per 3 days</em></div>` : ""}
-        ${c.supply ? `<div><small>Listings</small><b>${c.supply.listings}</b></div>` : ""}</div>
-      <div class="btns">${btn(c.url, "TCGplayer", true)}</div>` })).join("")
-    || empty("Nothing unusual today", `${d.checked} cards checked for volume spikes.${d.history_days < d.lookback ? ` Buyout and run flags need ${d.lookback} days of daily prices; they start once ${d.lookback - d.history_days} more days are logged.` : ""}`, "ok");
-}
-
+// TCGplayer activity (tcg_activity.json, raw_arb.json) had a tab here until 2026-12-30; its jobs still run. Mimikyu tab: mimikyu.js
 
 // ---------- art-card buy / sell zone (pmt.art_cycle) ----------
 let ART = null;
@@ -833,7 +782,7 @@ function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "
 function route() {
   let h = decodeURIComponent(location.hash.slice(1));
   if (h === "buylist") { h = "watch"; holoState.watch = { set: "fullart", mode: "sales", shown: 100 }; }  // direct link to the cheap full art buylist
-  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "signals", "activity"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
+  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "signals", "mimikyu"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
   state.view = view;
   if (view !== "card") state.tab = view;  // a card page keeps the tab it was opened from lit
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
@@ -844,7 +793,7 @@ function route() {
   if (view === "ecard" || view === "jecard" || view === "watch") renderEcard(view);
   if (view === "watch") renderArtCycle();
   if (view === "signals") renderSignals();
-  if (view === "activity") renderActivity();
+  if (view === "mimikyu" && typeof renderMimikyu === "function") renderMimikyu();  // mimikyu.js
   if (view === "card") renderCard(h.slice(5));
   window.scrollTo(0, 0);
 }
