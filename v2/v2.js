@@ -644,15 +644,23 @@ async function renderRip() {
   const s = RIP.sets.find((x) => x.set === state.rip) || RIP.sets[0];
   $("#rip-sets").innerHTML = RIP.sets.map((x) => `<button data-k="${esc(x.set)}" class="${x.set === s.set ? "on" : ""}">${esc(x.set)}</button>`).join("");
   $("#rip-sets").querySelectorAll("button").forEach((b) => b.onclick = () => { state.rip = b.dataset.k; renderRip(); });
+  const on = $("#rip-sets .on"); if (on) $("#rip-sets").scrollLeft = on.offsetLeft - $("#rip-sets").offsetLeft - 16;  // 21 sets: keep the chosen one in view
   $("#rip-at").textContent = "prices " + new Date(RIP.at).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  const P = s.products.filter((p) => p.price), best = [...P].sort((a, b) => a.per_pack - b.per_pack)[0];
-  const sir = s.tiers.find((t) => /Special Illustration/.test(t.label));
+  const P = s.products.filter((p) => p.price), best = [...P].sort((a, b) => a.per_pack - b.per_pack)[0], one = P.find((p) => p.packs === 1);
+  const ch = s.chase_tier || { name: "SIR", odds: s.tiers.find((t) => /Special Illustration/.test(t.label))?.odds };
   $("#rip-pulse").innerHTML = [["Avg pack value", usd(s.ev_pack), "hits + guaranteed slot"], ["Cheapest per pack", usd(best.per_pack), best.label],
-    ["SIR odds", sir ? "1 in " + sir.odds : "—", "per pack"], ["Pack price", usd(P.find((p) => p.packs === 1)?.price), "loose, TCGplayer"]]
+    [ch.name + " odds", ch.odds ? "1 in " + ch.odds : "—", "per pack"], one ? ["Pack price", usd(one.price), "loose, TCGplayer"] : [P[0].label, usd(P[0].price), `${P[0].packs} packs, TCGplayer`]]
     .map(([k, v, sub]) => `<div><small>${k}</small><b>${v}</b><div class="sub2">${esc(sub)}</div></div>`).join("");
+  const cheap = (x) => x.products.filter((p) => p.price).sort((a, b) => a.per_pack - b.per_pack)[0];
+  const ranked = RIP.sets.filter(cheap).sort((a, b) => cheap(b).ret - cheap(a).ret);
+  foldN("rip-all", `${ranked.length} sets`);
+  $("#rip-all").innerHTML = ranked.map((x) => { const p = cheap(x);
+    return xrow({ img: p.img, prod: 1, title: esc(x.set), meta: `${esc(p.label)} ${usd(p.price)} · pulls ${usd(p.ev)}`, num: Math.round(p.ret * 100) + "%", sub: "back" }); }).join("");
+  $("#rip-all").querySelectorAll(":scope > li").forEach((li, i) => li.onclick = () => { state.rip = ranked[i].set; renderRip(); $("#view-rip").scrollIntoView({ block: "start" }); });
+  cap($("#rip-all"), 6);
   $("#rip-prods").innerHTML = [...P].sort((a, b) => a.per_pack - b.per_pack).map((p) => xrow({ img: p.img, prod: 1, title: esc(p.label), meta: `${usd(p.price)} · ${p.packs} pack${p.packs > 1 ? "s" : ""}`,
     num: usd(p.per_pack), sub: `back ~${Math.round(p.ret * 100)}%`,
-    body: `<div class="grid2">${stat("Packs", p.packs + (p.bonus ? " + Classic" : ""), p.bonus ? `bonus pack worth ${usd(p.bonus)}` : "")}${stat("SIR chance", Math.round(p.p_sir * 100) + "%", "at least one in the product")}
+    body: `<div class="grid2">${stat("Packs", p.packs + (p.bonus ? " + Classic" : ""), p.bonus ? `bonus pack worth ${usd(p.bonus)}` : "")}${stat(ch.name + " chance", Math.round((p.p_chase ?? p.p_sir) * 100) + "%", "at least one in the product")}
       ${stat("Price, 4 weeks", chg(p.chg4w, 0), usd(p.price) + " now")}${stat("Pull value", usd(p.ev), `≈ ${Math.round(p.ret * 100)}% of the price back`)}
       ${p.sold4w != null ? stat("Sold, 4 weeks", p.sold4w, "TCGplayer") : ""}</div>${p.pid ? linkRow([["TCGplayer", `https://www.tcgplayer.com/product/${p.pid}`, 1]]) : ""}` })).join("");
   $("#rip-pnote").textContent = "Per pack = (price − bonus pack value) ÷ packs. \"Back\" = average card value you pull ÷ price; promos and accessories not counted.";
