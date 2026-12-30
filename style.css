@@ -4,6 +4,7 @@
   --bg: #0f0a19; --surface-1: #181127; --surface-2: #22193a;
   --ink: #f3eefb; --ink-2: #b3a6cc; --ink-3: #7d7096;
   --accent: #c9b6f2; --accent-ink: #0f0a19; --pos: #3dd68c; --neg: #ff6b81; --gold: #e8b931; --gold-ink: #1a1203;
+  --hot: #ff5a4f; --cold: #5aa2ff; --on-pos: #06170e;  /* signal rating: red = high, blue = low, as the Sealed Lab strength badge */
   --line: rgba(255, 255, 255, .06); --line-2: rgba(255, 255, 255, .12);
   --shade: rgba(255, 107, 129, .08); --bull: rgba(61, 214, 140, .06); --sk: rgba(255, 255, 255, .06); --sk-hi: rgba(255, 255, 255, .12);
   --shadow: 0 1px 2px rgba(0, 0, 0, .4);
@@ -18,6 +19,7 @@
     --bg: #f6f3fb; --surface-1: #ffffff; --surface-2: #f1ecf9;
     --ink: #1b1429; --ink-2: #5a4e70; --ink-3: #8a7f9e;
     --accent: #6a4bc4; --accent-ink: #ffffff; --pos: #13935a; --neg: #d23852; --gold: #a87a00; --gold-ink: #ffffff;
+    --hot: #d42a22; --cold: #1f6fd6; --on-pos: #ffffff;
     --line: rgba(27, 20, 41, .08); --line-2: rgba(27, 20, 41, .14);
     --shade: rgba(214, 51, 79, .07); --bull: rgba(19, 148, 94, .06); --sk: rgba(27, 19, 40, .06); --sk-hi: rgba(27, 19, 40, .11);
     --shadow: 0 1px 2px rgba(27, 19, 40, .12);
@@ -210,6 +212,25 @@ li.more-li { padding: 0; border-bottom: 0 !important; }
 .badge.gold { background: var(--gold); color: var(--gold-ink); }
 .tag { flex: none; display: inline-block; font-size: 11px; letter-spacing: .03em; border-radius: 999px; padding: 0 7px; border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; line-height: 16px; }
 .pill { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+/* Signals analyst (pmt.signals_brain): rating 1-10 hot to cold, BUY / WATCH / PASS like the Sealed Lab, SIR / IR art tag */
+.tag.rate { --c: color-mix(in oklab, var(--hot) calc(var(--h) * 100%), var(--cold)); color: var(--c); border-color: color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 12%, transparent); font-weight: 700; min-width: 20px; text-align: center; padding: 0 5px; }
+.vd { flex: none; display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; line-height: 16px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-3); white-space: nowrap; }
+.vd.BUY { background: var(--pos); border-color: var(--pos); color: var(--on-pos); }  /* BUY = green (the user, 2026-12-29) */
+.vd.WATCH { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.tag.art { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); font-weight: 700; }
+.det-box p.why { color: var(--ink); }
+.det-box p.why .tags { display: inline-flex; gap: 5px; vertical-align: 1px; margin-right: 7px; }
+.sig-top { background: var(--surface-1); border: 1px solid color-mix(in srgb, var(--pos) 40%, var(--line)); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.sig-top .st-head { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.sig-top .thumb { width: 52px; height: 52px; }
+.sig-top .t { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sig-top .tags { display: flex; gap: 5px; align-items: center; margin-top: 4px; overflow: hidden; }
+.sig-top .m { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sig-top .st-rate { --c: color-mix(in oklab, var(--hot) calc(var(--h) * 100%), var(--cold)); color: var(--c); font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.sig-top .st-rate small { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-left: 1px; }
+.sig-top p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.sig-top p.ex { font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 10px; }
 .pill.down { background: color-mix(in srgb, var(--neg) 16%, transparent); }
 .pill.up { background: color-mix(in srgb, var(--pos) 16%, transparent); }
 

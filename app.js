@@ -586,7 +586,17 @@ function renderCard(id, range = "all") {
 
 // ---------- buy signals: price signals (signals.json, pmt.signals), grade gaps (deep_scan.json, pmt.deep_scan),
 // track record (signals.json record); TCGplayer activity has its own tab (tcg_activity.json, pmt.tcg_activity) ----------
-const SIG_TYPES = { raw: ["raw", "Raw flip"], psa9: ["psa9", "PSA 9 lag"], psa8: ["psa8", "PSA 8 lag"] };
+const SIG_TYPES = { raw: ["raw", "Raw flip"], psa9: ["psa9", "PSA 9 lag"], psa8: ["psa8", "PSA 8 lag"], psa7: ["psa7", "PSA 7 lag"], psa6: ["psa6", "PSA 6 lag"], psa5: ["psa5", "PSA 5 lag"] };
+const sigType = (k) => SIG_TYPES[k] || [k, (k === "raw" ? "Raw" : "PSA " + String(k).slice(3)) + " lag"];
+const lagLabel = (k) => k === "raw" ? "Raw" : "PSA " + String(k).slice(3);
+const LADDER = ["raw", "psa5", "psa6", "psa7", "psa8", "psa9", "psa10"];
+const unent = (s) => String(s ?? "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+// the signals analyst (pmt.signals_brain, signals_notes.json): rating 1-10 hot to cold like the Sealed Lab strength badge, BUY / WATCH / PASS
+const rateTag = (n) => n ? `<span class="tag rate" style="--h:${((n.rating - 1) / 9).toFixed(2)}" title="Analyst rating ${n.rating}/10">${n.rating}</span>` : "";
+const vdPill = (n) => n ? `<span class="vd ${n.verdict}">${n.verdict}</span>` : "";
+const ART_TAGS = { SIR: "SIR", IR: "IR", ALT: "Alt art", TG: "Gallery" };  // pmt.signals rarity codes for focus cards
+const artTag = (r) => ART_TAGS[r.rarity || ""] ? `<span class="tag art">${ART_TAGS[r.rarity]}</span>` : "";
+const VD_ORDER = { BUY: 0, WATCH: 1, PASS: 2 };
 const badge = (k, label) => `<span class="badge ${k === "buy" ? "gold" : ""}">${esc(label)}</span>`;
 const tag = (label) => `<span class="tag">${esc(label)}</span>`;
 const pcUrl = (path) => "https://www.pricecharting.com/game/" + path;
@@ -598,23 +608,24 @@ async function loadJson(f) {
   return sigJson[f];
 }
 const HELP = {
-  price: `Every Pokémon card we have PriceCharting sales for (the site's cards plus the wider cache, refreshed nightly): PSA 10 up 15%+ over 3 months while the raw or PSA 9 moved less than half as much. "Then" is the median of real sales 2–4 months ago (PriceCharting's guide value when there weren't 3), "now" the median of the last 30 days' real sales; at least 3 clean sales per grade. A PSA 10 that more than doubled on under 6 sales is held back for a hand check. Tap a signal for its prices, sales and past cases. Past cases: about 5,000 times since 2021 when a PSA 10 jumped and a grade lagged, the lagging grade rose a median of +20% over the next 6 months (all cards: +4% to +10%). In 2021–23, a falling market, it lost money; it's a pattern, not a promise.`,
+  price: `Every Pokémon card we have PriceCharting sales for (the site's cards plus the wider cache, refreshed nightly): PSA 10 up 15%+ over 3 months while the raw or PSA 9 moved less than half as much. "Then" is the median of real sales 2–4 months ago (PriceCharting's guide value when there weren't 3), "now" the median of the last 30 days' real sales; at least 3 clean sales per grade. A PSA 10 that more than doubled on under 6 sales is held back for a hand check. Each signal is rated 1–10 with a BUY / WATCH / PASS call and the reasoning behind it by a Claude analyst that reads the same numbers (sales counts, guide vs sales, the PSA 10 / lag-grade multiple against its usual level, liquidity, past cases, gem rate) and may only quote numbers from them. Modern SIRs and IRs rate higher when their numbers hold up. Tap a signal for its prices, sales and past cases. Past cases: about 5,000 times since 2021 when a PSA 10 jumped and a grade lagged, the lagging grade rose a median of +20% over the next 6 months (all cards: +4% to +10%). In 2021–23, a falling market, it lost money; it's a pattern, not a promise.`,
   gaps: `One grade cheap against the others, compared with the other cards in the same set (same print, same age), from real sales in the last 120 days. Raw gap: raw is cheap next to its PSA 9. PSA 8 gap: a PSA 8 costs a fraction of a PSA 9. PSA 9 gap: a PSA 9 costs a fraction of a PSA 10. A big gap on a card few copies grade well (low gem rate) mostly means clean copies are rare, not that raw is mispriced.`,
   movers: `Early signs a PSA 10 is moving, so you can get the PSA 9 before it catches up. Hot auction: a live eBay PSA 10 auction (2+ bids) already 1.2× or more over the card's 90-day sales. Record sale: a PSA 10 sale in the last 4 days 1.25× or more over its earlier 90-day median. Over 3× usually means a different card or a fake bid, so it's under "Check by hand". Checked every 2 hours, 8 AM–10 PM; a big auction ($1,000+) ending tonight sends a push.`,
   record: `Every price signal the day it first fired, and how the lagging grade has done since in real sales. A hit is the lagging grade up 10%+ from the day it fired, checked at 30, 90 and 180 days.`,
 };
-function priceDetail(r) {
-  const lagK = r.signal, a = r.analogs || {}, b = a.base || {};
+function priceDetail(r, note) {
+  const lagK = r.signal, a = r.analogs || {}, b = a.base || {}, lag = r[lagK] || {};
   const tr = (label, g) => `<tr><td><b>${label}</b><em>${g.n30} in 30d · ${g.n90} in 90d</em></td><td>${usd(g.then)}${g.then_src === "guide" ? "<em>guide</em>" : ""}</td><td><b>${usd(g.now)}</b></td><td class="${cls(g.move)}">${pct(g.move)}</td></tr>`;
-  const lagName = lagK === "raw" ? "Raw" : "PSA " + lagK.slice(3);
+  const lagName = lagLabel(lagK);
   const ex = (a.examples || []).map((e) => `<div class="case"><b>${esc(e.name)}</b> <span class="ex">${fmtMonth(mts(e.month))}</span><br>PSA 10 ${pct(e.ten_move)} · ${lagName} ${pct(e.lag_move)} → ${lagName} next 3 mo <span class="${cls(e.next3)}">${pct(e.next3)}</span>${e.next6 != null ? `, 6 mo <span class="${cls(e.next6)}">${pct(e.next6)}</span>` : ""}</div>`).join("");
-  const q = r.name + " " + r.set + (lagK === "raw" ? "" : lagK === "psa9" ? " PSA 9" : " PSA 8");
-  return `<table class="gtbl"><tr><th>Grade</th><th>3 mo ago</th><th>Now</th><th>Move</th></tr>${tr("Raw", r.raw)}${tr("PSA 9", r.psa9)}${tr("PSA 10", r.psa10)}</table>
-    <p>${lagK === "raw" ? `Buy raw around <b>${usd(r.raw.now)}</b> (median of ${r.raw.n30} raw sales in 30 days; Near Mint copies run higher).` : `PSA 9 around <b>${usd(r.psa9.now)}</b>.`}
+  const q = unent(r.name) + " " + unent(r.set) + (lagK === "raw" ? "" : " " + lagName);
+  const why = note && note.why ? `<p class="why"><span class="tags">${rateTag(note)}${vdPill(note)}</span>${esc(note.why)}</p>` : "";
+  return `${why}<table class="gtbl"><tr><th>Grade</th><th>3 mo ago</th><th>Now</th><th>Move</th></tr>${LADDER.filter((k) => r[k] && r[k].now != null).map((k) => tr(k === "psa10" ? "PSA 10" : lagLabel(k), r[k])).join("")}</table>
+    <p>${lagK === "raw" ? `Buy raw around <b>${usd(lag.now)}</b> (median of ${lag.n30} raw sales in 30 days; Near Mint copies run higher).` : `${lagName} around <b>${usd(lag.now)}</b>.`}
       ${r.ask ? ` Cheapest live PSA 10 on eBay: ${usd(r.ask)}.` : ""}${r.gem != null ? ` Gem rate ${(r.gem * 100).toFixed(1)}% (${(r.pop10 || 0).toLocaleString()} PSA 10s).` : ""}</p>
     ${ex ? `<details class="fold sub"><summary><span style="flex:1">Closest past cases (${(a.examples || []).length})</span>${CHEV}</summary><div class="fold-in"><div class="cases">${ex}</div>
       <p class="ex" style="margin-top:10px">Across ${b.n || 0} past cases with a similar PSA 10 jump, the lagging grade moved a median ${pct(b.next3_median)} in 3 months and ${pct(b.next6_median)} in 6, and rose in ${b.up6 != null ? Math.round(b.up6 * 100) : "—"}% of them. Guide-value history; 2021–23 cases mostly fell.</p></div></details>` : ""}
-    <div class="btns">${btn(ebaySold(q), `eBay sold (${lagK === "raw" ? "raw" : "PSA " + lagK.slice(3)})`)}${btn(pcUrl(r.id), "PriceCharting")}${byId[r.id] ? `<a class="pri" href="#card=${encodeURIComponent(r.id)}" data-open="${esc(r.id)}">PSA 10 chart ›</a>` : ""}</div>`;
+    <div class="btns">${btn(ebaySold(q), `eBay sold (${lagK === "raw" ? "raw" : lagName})`)}${btn(pcUrl(r.id), "PriceCharting")}${byId[r.id] ? `<a class="pri" href="#card=${encodeURIComponent(r.id)}" data-open="${esc(r.id)}">PSA 10 chart ›</a>` : ""}</div>`;
 }
 const GAP = { raw: (c) => c.r9 && c.real.raw.n >= 8 && c.r9 >= 15, psa8: (c) => c.r98 && c.real.psa8.n >= 3 && c.r98 >= 4, psa9: (c) => c.r109 && c.real.psa9.n >= 3 && c.r109 >= 5 };
 const GAP_NAMES = { raw: "Raw gap", psa8: "PSA 8 gap", psa9: "PSA 9 gap" };
@@ -645,13 +656,30 @@ async function renderSignals() {
     if (!d) { list.innerHTML = empty("Couldn't load signals", "Pull to refresh in a minute.", "err"); return; }
     when = d.today;
     if (mode === "price") {
-      chipsList = [["all", "All"], ["raw", "Raw flips"], ["psa9", "PSA 9 lag"]];
-      const rows = d.signals.filter((r) => sigState.k === "all" || r.signal === sigState.k); n = rows.length;
-      html = rows.map((r) => { const lag = r[r.signal];
-        return row({ key: r.id + "|" + r.signal, img: thumb(r.img), title: esc(r.name), tags: badge(...SIG_TYPES[r.signal]) + (r.mine ? tag("Watch") : "") + `<span class="m">${esc(r.set)}</span>`,
-          meta: `PSA 10 <span class="${cls(r.psa10.move)}">${pct(r.psa10.move)}</span> · ${r.signal === "raw" ? "raw" : "PSA 9"} <span class="${cls(lag.move)}">${pct(lag.move)}</span>`,
-          val: r.signal === "raw" ? usd(r.raw.now) : usd(r.psa9.now), sub: r.signal === "raw" ? "raw now" : "PSA 9 now", det: priceDetail(r) }); }).join("")
+      const N = (await loadJson("signals_notes.json")) || {}, notes = N.notes || {};
+      if (mode !== sigState.mode) return;
+      const kOf = (r) => r.id + "|" + r.signal, noteOf = (r) => notes[kOf(r)];
+      const kinds = [...new Set(d.signals.map((r) => r.signal))].sort((a, b) => LADDER.indexOf(a) - LADDER.indexOf(b));
+      chipsList = [["all", "All"], ...kinds.map((k) => [k, k === "raw" ? "Raw flips" : sigType(k)[1]])];
+      const rank = (r) => { const t = noteOf(r); return t ? [-t.rating, VD_ORDER[t.verdict] ?? 3, -(r.score || 0)] : [1, 9, -(r.score || 0)]; };
+      const byRank = (a, b) => { const x = rank(a), y = rank(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+      const rows = d.signals.filter((r) => (sigState.k === "all" || r.signal === sigState.k)).sort(byRank); n = rows.length;
+      html = rows.map((r) => { const lag = r[r.signal] || {}, t = noteOf(r), ln = lagLabel(r.signal);
+        return row({ key: kOf(r), img: thumb(r.img), title: esc(unent(r.name)), tags: rateTag(t) + vdPill(t) + artTag(r) + (t ? tag(sigType(r.signal)[1]) : badge(...sigType(r.signal))) + (r.mine ? tag("Watch") : "") + `<span class="m">${esc(unent(r.set))}</span>`,
+          meta: `PSA 10 <span class="${cls(r.ten_move ?? r.psa10.move)}">${pct(r.ten_move ?? r.psa10.move)}</span> · ${r.signal === "raw" ? "raw" : ln} <span class="${cls(lag.move)}">${pct(lag.move)}</span>`,
+          val: usd(lag.now), sub: `${r.signal === "raw" ? "raw" : ln} now`, det: priceDetail(r, t) }); }).join("")
         || empty("No price signals today", "They need 4+ clean PSA 10 sales in 30 days, so thin cards stay off.", "ok");
+      const tk = N.top && N.top.key, tr0 = tk && d.signals.find((r) => kOf(r) === tk), tn = tr0 && notes[tk];
+      const topCard = tr0 && tn ? (() => { const lag = tr0[tr0.signal] || {}, ln = lagLabel(tr0.signal);
+        return `<div class="sig-top"><div class="caps">Top signal · analyst pick</div>
+          <div class="st-head">${tr0.img ? `<img class="thumb" src="${esc(thumb(tr0.img))}" alt="">` : PH}<div><div class="t">${esc(unent(tr0.name))}</div>
+            <div class="tags">${vdPill(tn)}${artTag(tr0)}${tag(sigType(tr0.signal)[1])}</div>
+            <div class="m">${esc(unent(tr0.set))} · ${ln} ${usd(lag.now)} · PSA 10 <span class="${cls(tr0.ten_move ?? tr0.psa10.move)}">${pct(tr0.ten_move ?? tr0.psa10.move)}</span></div></div>
+            <b class="st-rate" style="--h:${((tn.rating - 1) / 9).toFixed(2)}">${tn.rating}<small>/10</small></b></div>
+          ${N.top.writeup ? `<p>${esc(N.top.writeup)}</p>` : tn.why ? `<p>${esc(tn.why)}</p>` : ""}
+          <div class="btns"><button class="pri" data-goto="${esc(tk)}">Open signal ›</button>${btn(ebaySold(unent(tr0.name) + " " + unent(tr0.set) + (tr0.signal === "raw" ? "" : " " + ln)), `eBay sold (${tr0.signal === "raw" ? "raw" : ln})`)}</div>
+          ${N.summary ? `<p class="ex">${esc(N.summary)}</p>` : ""}</div>`; })() : "";
+      topHtml = topCard;
     } else {
       const R = d.record || { signals: [] }, rows = R.signals; n = rows.length;
       const sc = await loadJson("signal_record.json"), T = sc && sc.days.at(-1);
@@ -673,7 +701,7 @@ async function renderSignals() {
         return `<li class="group"><span class="caps">${gl}</span><span class="meta">${rs.length}</span></li>` + rs.map(({ e, done }) => {
           const mv = e.lag_now && e.lag_at ? e.lag_now / e.lag_at - 1 : null, img = sigImg[e.id] || byId[e.id]?.img;
           const lagName = e.signal === "raw" ? "Raw" : "PSA " + e.signal.slice(3);
-          return row({ key: e.key || e.id + e.fired, img: img ? thumb(img) : "", title: esc(e.name), tags: tag(SIG_TYPES[e.signal][1]), meta: `Fired ${fmtDay(e.fired)} at ${usd(+e.lag_at)} · now ${usd(+e.lag_now)}`,
+          return row({ key: e.key || e.id + e.fired, img: img ? thumb(img) : "", title: esc(e.name), tags: tag(sigType(e.signal)[1]), meta: `Fired ${fmtDay(e.fired)} at ${usd(+e.lag_at)} · now ${usd(+e.lag_now)}`,
             val: pct(mv), valCls: cls(mv), sub: "since fired", det: `<div class="kv">
               <div><small>Fired</small><b>${fmtDay(e.fired)}</b><em>${lagName} at ${usd(+e.lag_at)}</em></div>
               <div><small>${lagName} now</small><b>${usd(+e.lag_now)}</b><em class="${cls(mv)}">${pct(mv)} since fired</em></div>
@@ -723,6 +751,12 @@ async function renderSignals() {
   chipsEl.querySelectorAll("button").forEach((b) => b.onclick = () => { sigState.k = b.dataset.k; renderSignals(); });
   top.innerHTML = topHtml; top.hidden = !topHtml;
   list.innerHTML = html;
+  top.querySelectorAll("[data-goto]").forEach((b) => b.onclick = async () => {
+    const k = b.dataset.goto, find = () => [...list.querySelectorAll("li.row")].find((li) => li.dataset.key === k);
+    if (!find()) { sigState.k = "all"; await renderSignals(); }
+    const li = find(); if (!li) return;
+    list.querySelectorAll(":scope > .row.open").forEach((x) => x.classList.remove("open"));
+    li.classList.add("open"); li.scrollIntoView({ behavior: "smooth", block: "start" }); });
 }
 
 // ---------- TCGplayer activity ----------

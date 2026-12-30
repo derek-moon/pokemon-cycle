@@ -1,0 +1,7722 @@
+{
+ "today": "2026-12-30",
+ "sections": [
+  {
+   "id": "mid",
+   "title": "Buy list",
+   "blurb": "Mid-era, mid-grade Mimikyu: the cards you named first, then cheap raw (under ~$20) before pricier ones."
+  },
+  {
+   "id": "fullart",
+   "title": "Full arts worth a look",
+   "blurb": "Full arts, secrets, gallery cards and the big Gengar & Mimikyu GX. Lower priority; ranked the same way."
+  },
+  {
+   "id": "completist",
+   "title": "Completist",
+   "blurb": "Penny commons (raw under $1). Pick up in bulk or with another order; low priority."
+  },
+  {
+   "id": "japanese",
+   "title": "Japanese",
+   "blurb": "Japanese Mimikyu we have PriceCharting sales for. Raw prices are eBay sales."
+  }
+ ],
+ "cards": {
+  "mid": [
+   {
+    "key": "cec-96-reverse",
+    "name": "Mimikyu",
+    "set": "Cosmic Eclipse",
+    "group": "SM - Cosmic Eclipse",
+    "number": "96/236",
+    "printing": "Reverse Holo",
+    "year": 2019,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/201271_400w.jpg",
+    "tcg": {
+     "market": 17.02,
+     "low": 21.06,
+     "url": "https://www.tcgplayer.com/product/201271/pokemon-sm-cosmic-eclipse-mimikyu-96"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 96 Cosmic Eclipse reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+96+Cosmic+Eclipse+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+96+Cosmic+Eclipse+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+96+Cosmic+Eclipse+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 17.02,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "fav": 42,
+     "price": 20,
+     "era": 10,
+     "reverse": 4
+    },
+    "score": 76,
+    "note": "The one you named first. No PriceCharting page for the reverse is cached, so graded prices come from the hunt. Raw: TCGplayer market $17.02, low $21.06.",
+    "section": "mid",
+    "rank": 1
+   },
+   {
+    "key": "teu-112-reverse",
+    "name": "Mimikyu",
+    "set": "Team Up",
+    "group": "SM - Team Up",
+    "number": "112/181",
+    "printing": "Reverse Holo",
+    "year": 2019,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/183896_400w.jpg",
+    "tcg": {
+     "market": 22.29,
+     "low": 20.24,
+     "url": "https://www.tcgplayer.com/product/183896/pokemon-sm-team-up-mimikyu"
+    },
+    "pc_path": "pokemon-team-up/mimikyu-reverse-holo-112",
+    "sales": {
+     "raw": {
+      "n": 22,
+      "days": 90,
+      "last": "2026-10-25",
+      "last_price": 19.99,
+      "total": 60,
+      "dropped": 0,
+      "median": 18.98,
+      "low": 11.0,
+      "high": 26.3,
+      "recent": [
+       [
+        "2026-10-25",
+        19.99,
+        "ebay-407299737352"
+       ],
+       [
+        "2026-10-25",
+        21.99,
+        "ebay-336825396026"
+       ],
+       [
+        "2026-10-21",
+        16.41,
+        "tcgplayer-1Y5agQbpq1cx"
+       ],
+       [
+        "2026-10-19",
+        20.0,
+        "ebay-860051988486"
+       ],
+       [
+        "2026-10-19",
+        19.95,
+        "ebay-840026487812"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-03-14",
+      "last_price": 69.0,
+      "total": 4,
+      "thin": true,
+      "recent": [
+       [
+        "2026-03-14",
+        69.0,
+        "ebay-306820561181"
+       ],
+       [
+        "2026-01-26",
+        26.0,
+        "ebay-306706927788"
+       ],
+       [
+        "2025-03-29",
+        29.99,
+        "ebay-297108332199"
+       ],
+       [
+        "2025-02-24",
+        19.99,
+        "ebay-156730827966"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-02-05",
+      "last_price": 750.0,
+      "total": 1,
+      "thin": true,
+      "recent": [
+       [
+        "2026-02-05",
+        750.0,
+        "ebay-297946659909"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-team-up/mimikyu-reverse-holo-112",
+    "query": "Mimikyu 112 Team Up reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+112+Team+Up+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+112+Team+Up+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+112+Team+Up+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 18.98,
+    "raw_src": "sales",
+    "score_parts": {
+     "fav": 41,
+     "price": 20,
+     "era": 10,
+     "reverse": 4
+    },
+    "score": 75,
+    "note": "You named Team Up 112 in both printings. Raw $18.98 (median of 22 sales, 90 days); TCGplayer market $22.29, low $20.24. PSA 9 thin: last sale $69.00 on 2026-03-14. PSA 10 thin: last sale $750 on 2026-02-05.",
+    "section": "mid",
+    "rank": 2
+   },
+   {
+    "key": "gri-58-holo",
+    "name": "Mimikyu",
+    "set": "Guardians Rising",
+    "group": "SM - Guardians Rising",
+    "number": "58/145",
+    "printing": "Holo",
+    "year": 2017,
+    "badges": [
+     "Holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/130966_400w.jpg",
+    "tcg": {
+     "market": 12.71,
+     "low": 6.95,
+     "url": "https://www.tcgplayer.com/product/130966/pokemon-sm-guardians-rising-mimikyu"
+    },
+    "pc_path": "pokemon-guardians-rising/mimikyu-58",
+    "sales": {
+     "raw": {
+      "n": 42,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 20.0,
+      "total": 60,
+      "dropped": 3,
+      "median": 10.0,
+      "low": 4.49,
+      "high": 20.0,
+      "recent": [
+       [
+        "2026-12-11",
+        20.0,
+        "ebay-198685055811"
+       ],
+       [
+        "2026-12-11",
+        12.99,
+        "ebay-147461543166"
+       ],
+       [
+        "2026-12-11",
+        7.65,
+        "ebay-147713377208"
+       ],
+       [
+        "2026-12-09",
+        9.95,
+        "ebay-820437169233"
+       ],
+       [
+        "2026-12-09",
+        11.93,
+        "ebay-366838834173"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 3,
+      "days": 365,
+      "last": "2026-12-03",
+      "last_price": 200.0,
+      "total": 11,
+      "dropped": 1,
+      "median": 67.0,
+      "low": 50.0,
+      "high": 90.0,
+      "recent": [
+       [
+        "2026-12-03",
+        200.0,
+        "ebay-307284299406"
+       ],
+       [
+        "2026-06-14",
+        50.0,
+        "ebay-377260027533"
+       ],
+       [
+        "2026-05-16",
+        90.0,
+        "ebay-366366057661"
+       ],
+       [
+        "2026-01-31",
+        67.0,
+        "ebay-227149350625"
+       ],
+       [
+        "2024-07-04",
+        29.99,
+        "ebay-155712778253"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-10-01",
+      "last_price": 3850.0,
+      "total": 4,
+      "thin": true,
+      "recent": [
+       [
+        "2026-10-01",
+        3850.0,
+        "ebay-407238112741"
+       ],
+       [
+        "2026-05-11",
+        551.44,
+        "goldin-2017-pokemon-sun-moon-guardians-rising-holo-58-mimikyu-psa-gem-mt-10nrkfk"
+       ],
+       [
+        "2023-05-11",
+        99.99,
+        "ebay-266253693758"
+       ],
+       [
+        "2021-05-14",
+        150.0,
+        "ebay-303994136815"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-guardians-rising/mimikyu-58",
+    "query": "Mimikyu 58 Guardians Rising",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Guardians+Rising+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Guardians+Rising+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Guardians+Rising+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 10.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "fav": 39,
+     "price": 20,
+     "era": 10,
+     "psa9": 3
+    },
+    "score": 72,
+    "note": "Mimikyu's first English set. Raw $10.00 (median of 42 sales, 90 days); TCGplayer market $12.71, low $6.95. PSA 9 $67.00 (median of 3 sales, 365 days). PSA 10 thin: last sale $3,850 on 2026-10-01.",
+    "section": "mid",
+    "rank": 3
+   },
+   {
+    "key": "gri-58-reverse",
+    "name": "Mimikyu",
+    "set": "Guardians Rising",
+    "group": "SM - Guardians Rising",
+    "number": "58/145",
+    "printing": "Reverse Holo",
+    "year": 2017,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/130966_400w.jpg",
+    "tcg": {
+     "market": 12.7,
+     "low": 7.11,
+     "url": "https://www.tcgplayer.com/product/130966/pokemon-sm-guardians-rising-mimikyu"
+    },
+    "pc_path": "pokemon-guardians-rising/mimikyu-reverse-holo-58",
+    "sales": {
+     "raw": {
+      "n": 34,
+      "days": 90,
+      "last": "2026-10-25",
+      "last_price": 12.49,
+      "total": 60,
+      "dropped": 2,
+      "median": 10.0,
+      "low": 5.95,
+      "high": 15.0,
+      "recent": [
+       [
+        "2026-10-25",
+        12.49,
+        "ebay-189018674672"
+       ],
+       [
+        "2026-10-23",
+        11.99,
+        "ebay-860073336228"
+       ],
+       [
+        "2026-10-22",
+        9.0,
+        "ebay-336853087475"
+       ],
+       [
+        "2026-10-22",
+        10.0,
+        "ebay-178335954678"
+       ],
+       [
+        "2026-10-21",
+        15.0,
+        "ebay-318889336324"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-05-31",
+      "last_price": 15.5,
+      "total": 7,
+      "thin": true,
+      "recent": [
+       [
+        "2026-05-31",
+        15.5,
+        "ebay-287344902909"
+       ],
+       [
+        "2025-07-31",
+        16.0,
+        "ebay-127265055106"
+       ],
+       [
+        "2025-07-13",
+        167.5,
+        "ebay-127219421608"
+       ],
+       [
+        "2025-07-07",
+        15.5,
+        "ebay-376377100590"
+       ],
+       [
+        "2024-10-02",
+        15.0,
+        "ebay-226367525533"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-07-14",
+      "last_price": 279.0,
+      "total": 5,
+      "thin": true,
+      "recent": [
+       [
+        "2026-07-14",
+        279.0,
+        "ebay-127965081570"
+       ],
+       [
+        "2026-06-28",
+        665.0,
+        "ebay-127936260625"
+       ],
+       [
+        "2024-02-07",
+        30.0,
+        "ebay-335233954692"
+       ],
+       [
+        "2022-05-02",
+        36.0,
+        "ebay-185399268814"
+       ],
+       [
+        "2022-03-17",
+        27.25,
+        "ebay-234459759396"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-guardians-rising/mimikyu-reverse-holo-58",
+    "query": "Mimikyu 58 Guardians Rising reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Guardians+Rising+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Guardians+Rising+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Guardians+Rising+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 10.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "fav": 38,
+     "price": 20,
+     "era": 10,
+     "reverse": 4
+    },
+    "score": 72,
+    "note": "Mimikyu's first English set, reverse holo. Raw $10.00 (median of 34 sales, 90 days); TCGplayer market $12.70, low $7.11. PSA 9 thin: last sale $15.50 on 2026-05-31. PSA 10 thin: last sale $279 on 2026-07-14.",
+    "section": "mid",
+    "rank": 4
+   },
+   {
+    "key": "cel-swsh136",
+    "name": "Mimikyu",
+    "set": "Celebrations",
+    "group": "SWSH: Sword & Shield Promo Cards",
+    "number": "SWSH136",
+    "printing": "Holo (Delta Species)",
+    "year": 2021,
+    "badges": [
+     "Promo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/251092_400w.jpg",
+    "tcg": {
+     "market": 17.19,
+     "low": 10.0,
+     "url": "https://www.tcgplayer.com/product/251092/pokemon-swsh-sword-and-shield-promo-cards-mimikyu-delta-species-swsh136"
+    },
+    "pc_path": "pokemon-celebrations/mimikyu-swsh136",
+    "sales": {
+     "raw": {
+      "n": 60,
+      "days": 90,
+      "last": "2026-12-28",
+      "last_price": 15.99,
+      "total": 60,
+      "dropped": 0,
+      "median": 15.96,
+      "low": 11.01,
+      "high": 34.99,
+      "recent": [
+       [
+        "2026-12-28",
+        15.99,
+        "ebay-366889450889"
+       ],
+       [
+        "2026-12-27",
+        17.87,
+        "ebay-407429536999"
+       ],
+       [
+        "2026-12-27",
+        15.94,
+        "tcgplayer-ir1BvowVQskP"
+       ],
+       [
+        "2026-12-26",
+        18.97,
+        "ebay-860267610716"
+       ],
+       [
+        "2026-12-26",
+        16.4,
+        "tcgplayer-cwB47pTFtI7r"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 25,
+      "days": 90,
+      "last": "2026-12-22",
+      "last_price": 59.99,
+      "total": 25,
+      "dropped": 0,
+      "median": 51.0,
+      "low": 38.0,
+      "high": 102.5,
+      "recent": [
+       [
+        "2026-12-22",
+        59.99,
+        "ebay-168905439919"
+       ],
+       [
+        "2026-12-22",
+        49.99,
+        "ebay-960333573428"
+       ],
+       [
+        "2026-12-20",
+        47.26,
+        "ebay-267865248891"
+       ],
+       [
+        "2026-12-14",
+        46.74,
+        "ebay-920241976476"
+       ],
+       [
+        "2026-12-13",
+        50.99,
+        "ebay-960259324281"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 30,
+      "days": 90,
+      "last": "2026-12-26",
+      "last_price": 379.99,
+      "total": 30,
+      "dropped": 0,
+      "median": 370.77,
+      "low": 305.0,
+      "high": 483.52,
+      "recent": [
+       [
+        "2026-12-26",
+        379.99,
+        "ebay-147742911695"
+       ],
+       [
+        "2026-12-25",
+        350.0,
+        "ebay-336959218353"
+       ],
+       [
+        "2026-12-24",
+        391.2,
+        "ebay-237255747192"
+       ],
+       [
+        "2026-12-16",
+        400.0,
+        "ebay-820463457309"
+       ],
+       [
+        "2026-12-15",
+        399.99,
+        "ebay-198852091766"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-celebrations/mimikyu-swsh136",
+    "query": "Mimikyu SWSH136 Celebrations",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SWSH136+Celebrations+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SWSH136+Celebrations+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SWSH136+Celebrations+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "pop": {
+     "psa10": 2222,
+     "psa9": 4049,
+     "total": 8070,
+     "at": "2026-12-26"
+    },
+    "raw_ref": 15.96,
+    "raw_src": "sales",
+    "score_parts": {
+     "fav": 33,
+     "price": 20,
+     "era": 10,
+     "promo": 3,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 72,
+    "note": "The Delta Species promo; PriceCharting files it under Celebrations. Raw $15.96 (median of 60 sales, 90 days); TCGplayer market $17.19, low $10.00. PSA 9 $51.00 (median of 25 sales, 90 days). PSA 10 $371 (median of 30 sales, 90 days). PSA pop 2,222 tens, 4,049 nines of 8,070 graded (2026-12-26).",
+    "section": "mid",
+    "rank": 5
+   },
+   {
+    "key": "teu-112-normal",
+    "name": "Mimikyu",
+    "set": "Team Up",
+    "group": "SM - Team Up",
+    "number": "112/181",
+    "printing": "Normal",
+    "year": 2019,
+    "badges": [],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/183896_400w.jpg",
+    "tcg": {
+     "market": 17.76,
+     "low": 10.7,
+     "url": "https://www.tcgplayer.com/product/183896/pokemon-sm-team-up-mimikyu"
+    },
+    "pc_path": "pokemon-team-up/mimikyu-112",
+    "sales": {
+     "raw": {
+      "n": 21,
+      "days": 90,
+      "last": "2026-10-24",
+      "last_price": 14.95,
+      "total": 60,
+      "dropped": 1,
+      "median": 14.98,
+      "low": 9.8,
+      "high": 19.92,
+      "recent": [
+       [
+        "2026-10-24",
+        14.95,
+        "ebay-237010791774"
+       ],
+       [
+        "2026-10-24",
+        19.92,
+        "tcgplayer-sww3JRUdyJ4P"
+       ],
+       [
+        "2026-10-23",
+        13.63,
+        "tcgplayer-n0jN6p82DL06"
+       ],
+       [
+        "2026-10-22",
+        12.0,
+        "ebay-840046002871"
+       ],
+       [
+        "2026-10-21",
+        14.99,
+        "ebay-257797744859"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 0,
+      "days": 365,
+      "last": "2025-09-29",
+      "last_price": 21.5,
+      "total": 1,
+      "thin": true,
+      "recent": [
+       [
+        "2025-09-29",
+        21.5,
+        "ebay-306508219461"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 0
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-team-up/mimikyu-112",
+    "query": "Mimikyu 112 Team Up",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+112+Team+Up+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+112+Team+Up+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+112+Team+Up+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 14.98,
+    "raw_src": "sales",
+    "score_parts": {
+     "fav": 40,
+     "price": 20,
+     "era": 10
+    },
+    "score": 70,
+    "note": "You named Team Up 112 in both printings. Raw $14.98 (median of 21 sales, 90 days); TCGplayer market $17.76, low $10.70. PSA 9 thin: last sale $21.50 on 2025-09-29.",
+    "section": "mid",
+    "rank": 6
+   },
+   {
+    "key": "smp-sm29",
+    "name": "Mimikyu",
+    "set": "SM Black Star Promo",
+    "group": "SM Promos",
+    "number": "SM29",
+    "printing": "Holo",
+    "year": 2017,
+    "badges": [
+     "Promo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/129894_400w.jpg",
+    "tcg": {
+     "market": 34.92,
+     "low": 41.92,
+     "url": "https://www.tcgplayer.com/product/129894/pokemon-sm-promos-mimikyu-sm29"
+    },
+    "pc_path": "pokemon-promo/mimikyu-sm29",
+    "sales": {
+     "raw": {
+      "n": 37,
+      "days": 90,
+      "last": "2026-11-14",
+      "last_price": 4.99,
+      "total": 60,
+      "dropped": 3,
+      "median": 19.99,
+      "low": 8.0,
+      "high": 39.97,
+      "recent": [
+       [
+        "2026-11-14",
+        4.99,
+        "ebay-137922242908"
+       ],
+       [
+        "2026-11-14",
+        18.0,
+        "ebay-407359302151"
+       ],
+       [
+        "2026-11-14",
+        23.5,
+        "ebay-940070243516"
+       ],
+       [
+        "2026-11-13",
+        10.99,
+        "ebay-168852435472"
+       ],
+       [
+        "2026-11-13",
+        13.99,
+        "ebay-860122613679"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-09-26",
+      "last_price": 150.0,
+      "total": 13,
+      "dropped": 1,
+      "thin": true,
+      "recent": [
+       [
+        "2026-09-26",
+        150.0,
+        "ebay-257763542821"
+       ],
+       [
+        "2026-08-31",
+        179.99,
+        "ebay-298544735847"
+       ],
+       [
+        "2026-05-14",
+        59.0,
+        "ebay-257503638804"
+       ],
+       [
+        "2025-09-27",
+        39.99,
+        "ebay-365887937149"
+       ],
+       [
+        "2025-07-28",
+        30.0,
+        "ebay-306392945262"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 0
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-promo/mimikyu-sm29",
+    "query": "Mimikyu SM29 SM Black Star Promo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SM29+SM+Black+Star+Promo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SM29+SM+Black+Star+Promo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SM29+SM+Black+Star+Promo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 19.99,
+    "raw_src": "sales",
+    "score_parts": {
+     "fav": 35,
+     "price": 20,
+     "era": 10,
+     "promo": 3
+    },
+    "score": 68,
+    "note": "The first Mimikyu promo (Guardians Rising era blister). Raw $19.99 (median of 37 sales, 90 days); TCGplayer market $34.92, low $41.92. PSA 9 thin: last sale $150 on 2026-09-26.",
+    "section": "mid",
+    "rank": 7
+   },
+   {
+    "key": "mcd26-005",
+    "name": "Mimikyu",
+    "set": "McDonald's 2026",
+    "group": "McDonald's Promos 2026",
+    "number": "005/015",
+    "printing": "Holo",
+    "year": 2026,
+    "badges": [
+     "Promo",
+     "McDonald's"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/730420_400w.jpg",
+    "tcg": {
+     "market": 6.16,
+     "low": 4.13,
+     "url": "https://www.tcgplayer.com/product/730420/pokemon-mcdonalds-promos-2026-mimikyu"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 005 McDonald's 2026",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+005+McDonald%27s+2026+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+005+McDonald%27s+2026+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+005+McDonald%27s+2026+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 6.16,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "fav": 37,
+     "price": 20,
+     "promo": 3
+    },
+    "score": 60,
+    "note": "The newest McDonald's promo. No PriceCharting page cached yet. Raw: TCGplayer market $6.16, low $4.13.",
+    "section": "mid",
+    "rank": 8
+   },
+   {
+    "key": "svp-075",
+    "name": "Mimikyu",
+    "set": "SV Black Star Promo",
+    "group": "SV: Scarlet & Violet Promo Cards",
+    "number": "075",
+    "printing": "Holo",
+    "year": 2023,
+    "badges": [
+     "Promo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/535952_400w.jpg",
+    "tcg": {
+     "market": 16.27,
+     "low": 12.0,
+     "url": "https://www.tcgplayer.com/product/535952/pokemon-sv-scarlet-and-violet-promo-cards-mimikyu-075"
+    },
+    "pc_path": "pokemon-promo/mimikyu-75",
+    "sales": {
+     "raw": {
+      "n": 52,
+      "days": 90,
+      "last": "2026-12-28",
+      "last_price": 12.19,
+      "total": 60,
+      "dropped": 0,
+      "median": 15.93,
+      "low": 8.49,
+      "high": 30.01,
+      "recent": [
+       [
+        "2026-12-28",
+        12.19,
+        "ebay-840221786365"
+       ],
+       [
+        "2026-12-27",
+        14.5,
+        "ebay-147737702876"
+       ],
+       [
+        "2026-12-27",
+        16.08,
+        "ebay-227676759332"
+       ],
+       [
+        "2026-12-27",
+        10.71,
+        "ebay-920276740389"
+       ],
+       [
+        "2026-12-27",
+        19.95,
+        "ebay-960325494253"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 24,
+      "days": 90,
+      "last": "2026-12-25",
+      "last_price": 45.99,
+      "total": 24,
+      "dropped": 0,
+      "median": 45.49,
+      "low": 30.0,
+      "high": 66.68,
+      "recent": [
+       [
+        "2026-12-25",
+        45.99,
+        "ebay-407430021951"
+       ],
+       [
+        "2026-12-24",
+        61.2,
+        "ebay-801076385073"
+       ],
+       [
+        "2026-12-22",
+        55.0,
+        "pwcc-2480cdac-9493-411f-a6c4-78a604f3c0e5"
+       ],
+       [
+        "2026-12-22",
+        55.0,
+        "pwcc-dae42cb5-8d07-4aa0-824c-7070cfce7454"
+       ],
+       [
+        "2026-12-22",
+        49.0,
+        "pwcc-ec3f27d4-6c61-4db3-bb4b-38f6e0cb47a6"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 30,
+      "days": 90,
+      "last": "2026-12-26",
+      "last_price": 174.99,
+      "total": 30,
+      "dropped": 0,
+      "median": 177.31,
+      "low": 144.99,
+      "high": 350.0,
+      "recent": [
+       [
+        "2026-12-26",
+        174.99,
+        "ebay-407354107325"
+       ],
+       [
+        "2026-12-24",
+        151.0,
+        "pwcc-4427dcb4-ccbb-4475-b862-e7d092410429"
+       ],
+       [
+        "2026-12-22",
+        159.5,
+        "ebay-407434071513"
+       ],
+       [
+        "2026-12-21",
+        153.0,
+        "pwcc-4fb5f57f-a05d-4c76-ab93-4eee23c3503a"
+       ],
+       [
+        "2026-12-20",
+        184.08,
+        "ebay-227655410390"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-promo/mimikyu-75",
+    "query": "Mimikyu 075 SV Black Star Promo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+075+SV+Black+Star+Promo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+075+SV+Black+Star+Promo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+075+SV+Black+Star+Promo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 15.93,
+    "raw_src": "sales",
+    "score_parts": {
+     "fav": 31,
+     "price": 20,
+     "promo": 3,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 60,
+    "note": "Paldean Fates ETB promo. PriceCharting's 075 page doesn't split the Pokemon Center copy, so these are mixed sales. Raw $15.93 (median of 52 sales, 90 days); TCGplayer market $16.27, low $12.00. PSA 9 $45.49 (median of 24 sales, 90 days). PSA 10 $177 (median of 30 sales, 90 days).",
+    "section": "mid",
+    "rank": 9
+   },
+   {
+    "key": "smp-sm99",
+    "name": "Mimikyu",
+    "set": "SM Black Star Promo",
+    "group": "SM Promos",
+    "number": "SM99",
+    "printing": "Holo",
+    "year": 2017,
+    "badges": [
+     "Promo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/166412_400w.jpg",
+    "tcg": {
+     "market": 29.14,
+     "low": 23.89,
+     "url": "https://www.tcgplayer.com/product/166412/pokemon-sm-promos-mimikyu-sm99"
+    },
+    "pc_path": "pokemon-promo/mimikyu-sm99",
+    "sales": {
+     "raw": {
+      "n": 40,
+      "days": 90,
+      "last": "2026-11-12",
+      "last_price": 8.0,
+      "total": 60,
+      "dropped": 1,
+      "median": 30.0,
+      "low": 15.0,
+      "high": 60.61,
+      "recent": [
+       [
+        "2026-11-12",
+        8.0,
+        "ebay-920133193942"
+       ],
+       [
+        "2026-11-12",
+        30.0,
+        "ebay-206682709659"
+       ],
+       [
+        "2026-11-12",
+        29.47,
+        "tcgplayer-dkkFPnfiBBSv"
+       ],
+       [
+        "2026-11-11",
+        44.99,
+        "ebay-820262989184"
+       ],
+       [
+        "2026-11-09",
+        25.0,
+        "ebay-820293752572"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 3,
+      "days": 365,
+      "last": "2026-10-12",
+      "last_price": 160.0,
+      "total": 12,
+      "dropped": 0,
+      "median": 160.0,
+      "low": 78.0,
+      "high": 325.0,
+      "recent": [
+       [
+        "2026-10-12",
+        160.0,
+        "ebay-237120328170"
+       ],
+       [
+        "2026-09-29",
+        325.0,
+        "ebay-117231766771"
+       ],
+       [
+        "2026-02-05",
+        78.0,
+        "ebay-306734892418"
+       ],
+       [
+        "2025-03-28",
+        40.0,
+        "ebay-256219269499"
+       ],
+       [
+        "2025-03-22",
+        30.0,
+        "ebay-186947610916"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-09-30",
+      "last_price": 4925.0,
+      "total": 4,
+      "dropped": 1,
+      "thin": true,
+      "recent": [
+       [
+        "2026-09-30",
+        4925.0,
+        "ebay-407238083266"
+       ],
+       [
+        "2026-09-02",
+        1950.0,
+        "ebay-178438189454"
+       ],
+       [
+        "2026-05-03",
+        1075.0,
+        "ebay-287289914846"
+       ],
+       [
+        "2021-08-27",
+        332.45,
+        "ebay-284416780522"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-promo/mimikyu-sm99",
+    "query": "Mimikyu SM99 SM Black Star Promo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SM99+SM+Black+Star+Promo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SM99+SM+Black+Star+Promo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SM99+SM+Black+Star+Promo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 30.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "fav": 34,
+     "price": 8,
+     "era": 10,
+     "promo": 3,
+     "psa9": 3
+    },
+    "score": 58,
+    "note": "From the Mimikyu Sidekick Collection. Raw $30.00 (median of 40 sales, 90 days); TCGplayer market $29.14, low $23.89. PSA 9 $160 (median of 3 sales, 365 days). PSA 10 thin: last sale $4,925 on 2026-09-30.",
+    "section": "mid",
+    "rank": 10
+   },
+   {
+    "key": "smp-sm163",
+    "name": "Mimikyu",
+    "set": "SM Black Star Promo",
+    "group": "SM Promos",
+    "number": "SM163",
+    "printing": "Holo",
+    "year": 2017,
+    "badges": [
+     "Promo",
+     "Team Up blister"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/184487_400w.jpg",
+    "tcg": {
+     "market": 65.48,
+     "low": 46.99,
+     "url": "https://www.tcgplayer.com/product/184487/pokemon-sm-promos-mimikyu-sm163"
+    },
+    "pc_path": "pokemon-promo/mimikyu-sm163",
+    "sales": {
+     "raw": {
+      "n": 57,
+      "days": 90,
+      "last": "2026-12-26",
+      "last_price": 21.5,
+      "total": 59,
+      "dropped": 2,
+      "median": 59.99,
+      "low": 40.0,
+      "high": 80.63,
+      "recent": [
+       [
+        "2026-12-26",
+        21.5,
+        "ebay-377746604116"
+       ],
+       [
+        "2026-12-25",
+        80.63,
+        "ebay-860258838258"
+       ],
+       [
+        "2026-12-25",
+        59.99,
+        "ebay-318443233861"
+       ],
+       [
+        "2026-12-25",
+        64.49,
+        "tcgplayer-VB1epqdNWDL0"
+       ],
+       [
+        "2026-12-24",
+        80.0,
+        "ebay-257912013266"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 26,
+      "days": 90,
+      "last": "2026-12-26",
+      "last_price": 189.5,
+      "total": 26,
+      "dropped": 0,
+      "median": 171.25,
+      "low": 137.5,
+      "high": 199.99,
+      "recent": [
+       [
+        "2026-12-26",
+        189.5,
+        "ebay-900178060312"
+       ],
+       [
+        "2026-12-25",
+        180.0,
+        "ebay-407453179543"
+       ],
+       [
+        "2026-12-23",
+        185.0,
+        "ebay-820487117075"
+       ],
+       [
+        "2026-12-23",
+        165.0,
+        "ebay-920256927143"
+       ],
+       [
+        "2026-12-22",
+        179.99,
+        "ebay-237250570792"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 24,
+      "days": 90,
+      "last": "2026-12-21",
+      "last_price": 1550.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 1449.99,
+      "low": 1200.0,
+      "high": 1767.91,
+      "recent": [
+       [
+        "2026-12-21",
+        1550.0,
+        "ebay-307331745213"
+       ],
+       [
+        "2026-12-20",
+        1450.0,
+        "ebay-117572934649"
+       ],
+       [
+        "2026-12-13",
+        1375.0,
+        "ebay-407429306312"
+       ],
+       [
+        "2026-12-09",
+        1550.0,
+        "ebay-820447245386"
+       ],
+       [
+        "2026-12-04",
+        1498.0,
+        "pwcc-1f6490f7-2648-4dd1-8ecf-f6e497912ec4"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-promo/mimikyu-sm163",
+    "query": "Mimikyu SM163 SM Black Star Promo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SM163+SM+Black+Star+Promo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SM163+SM+Black+Star+Promo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+SM163+SM+Black+Star+Promo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "pop": {
+     "psa10": 905,
+     "psa9": 2298,
+     "total": 4942,
+     "at": "2026-12-13"
+    },
+    "raw_ref": 59.99,
+    "raw_src": "sales",
+    "score_parts": {
+     "fav": 36,
+     "era": 10,
+     "promo": 3,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 55,
+    "note": "From the Team Up single-pack blister. Raw $59.99 (median of 57 sales, 90 days); TCGplayer market $65.48, low $46.99. PSA 9 $171 (median of 26 sales, 90 days). PSA 10 $1,450 (median of 24 sales, 90 days). PSA pop 905 tens, 2,298 nines of 4,942 graded (2026-12-13).",
+    "section": "mid",
+    "rank": 11
+   },
+   {
+    "key": "bst-62-v",
+    "name": "Mimikyu V",
+    "set": "Battle Styles",
+    "group": "SWSH05: Battle Styles",
+    "number": "062/163",
+    "printing": "Holo V",
+    "year": 2021,
+    "badges": [
+     "V"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/234234_400w.jpg",
+    "tcg": {
+     "market": 3.4,
+     "low": 2.25,
+     "url": "https://www.tcgplayer.com/product/234234/pokemon-swsh05-battle-styles-mimikyu-v"
+    },
+    "pc_path": "pokemon-battle-styles/mimikyu-v-62",
+    "sales": {
+     "raw": {
+      "n": 37,
+      "days": 90,
+      "last": "2026-10-24",
+      "last_price": 4.75,
+      "total": 60,
+      "dropped": 2,
+      "median": 3.52,
+      "low": 1.99,
+      "high": 8.42,
+      "recent": [
+       [
+        "2026-10-24",
+        4.75,
+        "ebay-820234811576"
+       ],
+       [
+        "2026-10-23",
+        4.49,
+        "ebay-147617824169"
+       ],
+       [
+        "2026-10-23",
+        8.42,
+        "ebay-840010550632"
+       ],
+       [
+        "2026-10-22",
+        3.69,
+        "ebay-168808353856"
+       ],
+       [
+        "2026-10-22",
+        1.99,
+        "tcgplayer-y5ogzUk5A0P8"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 6,
+      "days": 365,
+      "last": "2026-10-13",
+      "last_price": 50.4,
+      "total": 19,
+      "dropped": 1,
+      "median": 20.0,
+      "low": 18.0,
+      "high": 24.97,
+      "recent": [
+       [
+        "2026-10-13",
+        50.4,
+        "ebay-327314013521"
+       ],
+       [
+        "2026-06-27",
+        23.0,
+        "ebay-358606549597"
+       ],
+       [
+        "2026-04-26",
+        24.97,
+        "ebay-306888398705"
+       ],
+       [
+        "2026-04-14",
+        19.05,
+        "ebay-168296056508"
+       ],
+       [
+        "2026-02-20",
+        20.0,
+        "ebay-326984474282"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 12,
+      "days": 365,
+      "last": "2026-10-21",
+      "last_price": 350.0,
+      "total": 29,
+      "dropped": 1,
+      "median": 120.0,
+      "low": 53.0,
+      "high": 161.5,
+      "recent": [
+       [
+        "2026-10-21",
+        350.0,
+        "ebay-227572641368"
+       ],
+       [
+        "2026-09-07",
+        161.5,
+        "ebay-117385312066"
+       ],
+       [
+        "2026-08-11",
+        128.75,
+        "ebay-206425983074"
+       ],
+       [
+        "2026-07-24",
+        132.99,
+        "ebay-398170649574"
+       ],
+       [
+        "2026-06-19",
+        110.0,
+        "ebay-398084346313"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-battle-styles/mimikyu-v-62",
+    "query": "Mimikyu V 062 Battle Styles",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+062+Battle+Styles+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+062+Battle+Styles+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+062+Battle+Styles+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 3.52,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 36,
+    "note": "Raw $3.52 (median of 37 sales, 90 days); TCGplayer market $3.40, low $2.25. PSA 9 $20.00 (median of 6 sales, 365 days). PSA 10 $120 (median of 12 sales, 365 days).",
+    "section": "mid",
+    "rank": 12
+   },
+   {
+    "key": "cec-97-normal",
+    "name": "Mimikyu",
+    "set": "Cosmic Eclipse",
+    "group": "SM - Cosmic Eclipse",
+    "number": "97/236",
+    "printing": "Normal",
+    "year": 2019,
+    "badges": [],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/201272_400w.jpg",
+    "tcg": {
+     "market": 15.11,
+     "low": 11.97,
+     "url": "https://www.tcgplayer.com/product/201272/pokemon-sm-cosmic-eclipse-mimikyu-97"
+    },
+    "pc_path": "pokemon-cosmic-eclipse/mimikyu-97",
+    "sales": {
+     "raw": {
+      "n": 26,
+      "days": 90,
+      "last": "2026-10-25",
+      "last_price": 15.92,
+      "total": 60,
+      "dropped": 1,
+      "median": 13.66,
+      "low": 10.5,
+      "high": 19.99,
+      "recent": [
+       [
+        "2026-10-25",
+        15.92,
+        "ebay-227552164955"
+       ],
+       [
+        "2026-10-25",
+        13.65,
+        "tcgplayer-JBfl0pmwKkbu"
+       ],
+       [
+        "2026-10-24",
+        13.65,
+        "tcgplayer-S32W3d3bRFCi"
+       ],
+       [
+        "2026-10-24",
+        15.99,
+        "ebay-237068097145"
+       ],
+       [
+        "2026-10-24",
+        15.99,
+        "ebay-237068097144"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 3,
+      "days": 365,
+      "last": "2026-08-09",
+      "last_price": 27.01,
+      "total": 4,
+      "dropped": 0,
+      "median": 33.0,
+      "low": 27.01,
+      "high": 44.0,
+      "recent": [
+       [
+        "2026-08-09",
+        27.01,
+        "ebay-366585759488"
+       ],
+       [
+        "2026-07-08",
+        33.0,
+        "ebay-307033425308"
+       ],
+       [
+        "2026-05-04",
+        44.0,
+        "ebay-306895461203"
+       ],
+       [
+        "2022-06-05",
+        10.5,
+        "ebay-284829521900"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 3,
+      "days": 365,
+      "last": "2026-10-13",
+      "last_price": 350.0,
+      "total": 6,
+      "dropped": 0,
+      "median": 325.0,
+      "low": 199.0,
+      "high": 350.0,
+      "recent": [
+       [
+        "2026-10-13",
+        350.0,
+        "ebay-168790409356"
+       ],
+       [
+        "2026-08-29",
+        325.0,
+        "ebay-188832042684"
+       ],
+       [
+        "2026-07-27",
+        199.0,
+        "ebay-336711770463"
+       ],
+       [
+        "2023-07-22",
+        64.21,
+        "ebay-385724179403"
+       ],
+       [
+        "2023-05-20",
+        35.2,
+        "ebay-225576169949"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-cosmic-eclipse/mimikyu-97",
+    "query": "Mimikyu 97 Cosmic Eclipse",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+97+Cosmic+Eclipse+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+97+Cosmic+Eclipse+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+97+Cosmic+Eclipse+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 13.66,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 36,
+    "note": "Raw $13.66 (median of 26 sales, 90 days); TCGplayer market $15.11, low $11.97. PSA 9 $33.00 (median of 3 sales, 365 days). PSA 10 $325 (median of 3 sales, 365 days).",
+    "section": "mid",
+    "rank": 13
+   },
+   {
+    "key": "svp-075-pc",
+    "name": "Mimikyu",
+    "set": "SV Black Star Promo",
+    "group": "SV: Scarlet & Violet Promo Cards",
+    "number": "075",
+    "printing": "Holo (Pokemon Center exclusive)",
+    "year": 2023,
+    "badges": [
+     "Promo",
+     "Pokemon Center"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/535953_400w.jpg",
+    "tcg": {
+     "market": 61.23,
+     "low": 58.66,
+     "url": "https://www.tcgplayer.com/product/535953/pokemon-sv-scarlet-and-violet-promo-cards-mimikyu-075-pokemon-center-exclusive"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 075 SV Black Star Promo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+075+SV+Black+Star+Promo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+075+SV+Black+Star+Promo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+075+SV+Black+Star+Promo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 61.23,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "fav": 32,
+     "promo": 3
+    },
+    "score": 35,
+    "note": "Pokemon Center ETB version. No separate PriceCharting page; graded prices need the hunt. Raw: TCGplayer market $61.23, low $58.66.",
+    "section": "mid",
+    "rank": 14
+   },
+   {
+    "key": "daa-81-reverse",
+    "name": "Mimikyu",
+    "set": "Darkness Ablaze",
+    "group": "SWSH03: Darkness Ablaze",
+    "number": "081/189",
+    "printing": "Reverse Holo",
+    "year": 2020,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/219467_400w.jpg",
+    "tcg": {
+     "market": 1.56,
+     "low": 0.35,
+     "url": "https://www.tcgplayer.com/product/219467/pokemon-swsh03-darkness-ablaze-mimikyu"
+    },
+    "pc_path": "pokemon-darkness-ablaze/mimikyu-reverse-holo-81",
+    "sales": {
+     "raw": {
+      "n": 22,
+      "days": 90,
+      "last": "2026-10-21",
+      "last_price": 1.25,
+      "total": 60,
+      "dropped": 1,
+      "median": 1.81,
+      "low": 0.9,
+      "high": 3.49,
+      "recent": [
+       [
+        "2026-10-21",
+        1.25,
+        "tcgplayer-NnyLMREAR9BO"
+       ],
+       [
+        "2026-10-20",
+        1.23,
+        "tcgplayer-Kxv9bs8rO8iB"
+       ],
+       [
+        "2026-10-19",
+        2.99,
+        "ebay-377580555224"
+       ],
+       [
+        "2026-10-19",
+        0.9,
+        "tcgplayer-OqVRgBQzhUg8"
+       ],
+       [
+        "2026-10-17",
+        1.62,
+        "tcgplayer-PNErrvJB7vPR"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-09-27",
+      "last_price": 45.0,
+      "total": 5,
+      "thin": true,
+      "recent": [
+       [
+        "2026-09-27",
+        45.0,
+        "ebay-227149348856"
+       ],
+       [
+        "2022-09-26",
+        12.99,
+        "ebay-255733534180"
+       ],
+       [
+        "2022-08-15",
+        5.5,
+        "ebay-144673815774"
+       ],
+       [
+        "2022-08-09",
+        7.99,
+        "ebay-144673815760"
+       ],
+       [
+        "2022-04-25",
+        20.5,
+        "ebay-374030671874"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-10-18",
+      "last_price": 780.0,
+      "total": 2,
+      "thin": true,
+      "recent": [
+       [
+        "2026-10-18",
+        780.0,
+        "ebay-840008785252"
+       ],
+       [
+        "2022-02-28",
+        47.0,
+        "ebay-363736717724"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-darkness-ablaze/mimikyu-reverse-holo-81",
+    "query": "Mimikyu 081 Darkness Ablaze reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Darkness+Ablaze+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Darkness+Ablaze+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Darkness+Ablaze+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 1.81,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "era": 10,
+     "reverse": 4
+    },
+    "score": 34,
+    "note": "Raw $1.81 (median of 22 sales, 90 days); TCGplayer market $1.56, low $0.35. PSA 9 thin: last sale $45.00 on 2026-09-27. PSA 10 thin: last sale $780 on 2026-10-18.",
+    "section": "mid",
+    "rank": 15
+   },
+   {
+    "key": "lor-80-reverse",
+    "name": "Mimikyu",
+    "set": "Lost Origin",
+    "group": "SWSH11: Lost Origin",
+    "number": "080/196",
+    "printing": "Reverse Holo",
+    "year": 2022,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/283961_400w.jpg",
+    "tcg": {
+     "market": 2.19,
+     "low": 0.89,
+     "url": "https://www.tcgplayer.com/product/283961/pokemon-swsh11-lost-origin-mimikyu"
+    },
+    "pc_path": "pokemon-lost-origin/mimikyu-reverse-holo-80",
+    "sales": {
+     "raw": {
+      "n": 36,
+      "days": 90,
+      "last": "2026-10-23",
+      "last_price": 3.0,
+      "total": 60,
+      "dropped": 1,
+      "median": 2.25,
+      "low": 1.19,
+      "high": 4.49,
+      "recent": [
+       [
+        "2026-10-23",
+        3.0,
+        "ebay-407309460601"
+       ],
+       [
+        "2026-10-23",
+        1.96,
+        "ebay-287658982372"
+       ],
+       [
+        "2026-10-21",
+        1.96,
+        "ebay-287658982371"
+       ],
+       [
+        "2026-10-21",
+        1.99,
+        "ebay-377532877566"
+       ],
+       [
+        "2026-10-20",
+        2.1,
+        "ebay-128141450591"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 0,
+      "days": 365,
+      "last": "2024-03-28",
+      "last_price": 10.5,
+      "total": 1,
+      "thin": true,
+      "recent": [
+       [
+        "2024-03-28",
+        10.5,
+        "ebay-186356295838"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-10-16",
+      "last_price": 533.08,
+      "total": 1,
+      "thin": true,
+      "recent": [
+       [
+        "2026-10-16",
+        533.08,
+        "ebay-336847774087"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-lost-origin/mimikyu-reverse-holo-80",
+    "query": "Mimikyu 080 Lost Origin reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+080+Lost+Origin+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+080+Lost+Origin+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+080+Lost+Origin+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 2.25,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "era": 10,
+     "reverse": 4
+    },
+    "score": 34,
+    "note": "Raw $2.25 (median of 36 sales, 90 days); TCGplayer market $2.19, low $0.89. PSA 9 thin: last sale $10.50 on 2024-03-28. PSA 10 thin: last sale $533 on 2026-10-16.",
+    "section": "mid",
+    "rank": 16
+   },
+   {
+    "key": "lor-80-normal",
+    "name": "Mimikyu",
+    "set": "Lost Origin",
+    "group": "SWSH11: Lost Origin",
+    "number": "080/196",
+    "printing": "Normal",
+    "year": 2022,
+    "badges": [],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/283961_400w.jpg",
+    "tcg": {
+     "market": 1.09,
+     "low": 0.5,
+     "url": "https://www.tcgplayer.com/product/283961/pokemon-swsh11-lost-origin-mimikyu"
+    },
+    "pc_path": "pokemon-lost-origin/mimikyu-80",
+    "sales": {
+     "raw": {
+      "n": 42,
+      "days": 90,
+      "last": "2026-12-12",
+      "last_price": 2.19,
+      "total": 60,
+      "dropped": 8,
+      "median": 1.99,
+      "low": 0.8,
+      "high": 3.49,
+      "recent": [
+       [
+        "2026-12-12",
+        2.19,
+        "tcgplayer-PMKtbbqGe2jB"
+       ],
+       [
+        "2026-12-11",
+        1.99,
+        "ebay-267770516885"
+       ],
+       [
+        "2026-12-11",
+        2.49,
+        "ebay-318774656546"
+       ],
+       [
+        "2026-12-11",
+        1.99,
+        "ebay-227651570911"
+       ],
+       [
+        "2026-12-11",
+        1.78,
+        "ebay-168907656868"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-10-23",
+      "last_price": 132.5,
+      "total": 2,
+      "thin": true,
+      "recent": [
+       [
+        "2026-10-23",
+        132.5,
+        "ebay-900013653906"
+       ],
+       [
+        "2024-06-17",
+        12.0,
+        "ebay-276489224064"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 3,
+      "days": 365,
+      "last": "2026-12-11",
+      "last_price": 936.0,
+      "total": 5,
+      "dropped": 0,
+      "median": 669.55,
+      "low": 405.0,
+      "high": 936.0,
+      "recent": [
+       [
+        "2026-12-11",
+        936.0,
+        "ebay-327482964976"
+       ],
+       [
+        "2026-11-01",
+        669.55,
+        "ebay-227588236668"
+       ],
+       [
+        "2026-10-14",
+        405.0,
+        "ebay-298735130924"
+       ],
+       [
+        "2024-07-14",
+        20.49,
+        "ebay-315528175240"
+       ],
+       [
+        "2024-03-28",
+        21.5,
+        "ebay-186356290237"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-lost-origin/mimikyu-80",
+    "query": "Mimikyu 080 Lost Origin",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+080+Lost+Origin+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+080+Lost+Origin+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+080+Lost+Origin+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 1.99,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "era": 10,
+     "psa10": 3
+    },
+    "score": 33,
+    "note": "Raw $1.99 (median of 42 sales, 90 days); TCGplayer market $1.09, low $0.50. PSA 9 thin: last sale $132 on 2026-10-23. PSA 10 $670 (median of 3 sales, 365 days).",
+    "section": "mid",
+    "rank": 17
+   },
+   {
+    "key": "tot22-81-holo",
+    "name": "Mimikyu",
+    "set": "Trick or Trade 2022",
+    "group": "Trick or Trade BOOster Bundle",
+    "number": "081/189",
+    "printing": "Holo (Trick or Trade)",
+    "year": 2022,
+    "badges": [
+     "Holo",
+     "Stamped"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/283798_400w.jpg",
+    "tcg": {
+     "market": 0.61,
+     "low": 0.05,
+     "url": "https://www.tcgplayer.com/product/283798/pokemon-trick-or-trade-booster-bundle-mimikyu"
+    },
+    "pc_path": "pokemon-darkness-ablaze/mimikyu-holo-81",
+    "sales": {
+     "raw": {
+      "n": 21,
+      "days": 90,
+      "last": "2026-10-27",
+      "last_price": 2.15,
+      "total": 60,
+      "dropped": 3,
+      "median": 2.15,
+      "low": 0.99,
+      "high": 5.61,
+      "recent": [
+       [
+        "2026-10-27",
+        2.15,
+        "tcgplayer-Kao36v8VRtBy"
+       ],
+       [
+        "2026-10-22",
+        1.06,
+        "ebay-126479238082"
+       ],
+       [
+        "2026-10-22",
+        3.0,
+        "tcgplayer-Ev7Y&#43;p&#43;n97BY"
+       ],
+       [
+        "2026-10-22",
+        3.0,
+        "ebay-920062578482"
+       ],
+       [
+        "2026-10-21",
+        1.93,
+        "tcgplayer-Sk8kljQdBS7Q"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 4,
+      "days": 365,
+      "last": "2026-10-24",
+      "last_price": 36.0,
+      "total": 28,
+      "dropped": 0,
+      "median": 37.02,
+      "low": 34.5,
+      "high": 40.0,
+      "recent": [
+       [
+        "2026-10-24",
+        36.0,
+        "ebay-117467540803"
+       ],
+       [
+        "2026-10-16",
+        34.5,
+        "ebay-398125782271"
+       ],
+       [
+        "2026-08-27",
+        38.05,
+        "ebay-117372476620"
+       ],
+       [
+        "2026-07-25",
+        40.0,
+        "ebay-227319693703"
+       ],
+       [
+        "2025-11-15",
+        21.38,
+        "ebay-116865084235"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-10-12",
+      "last_price": 349.0,
+      "total": 10,
+      "thin": true,
+      "recent": [
+       [
+        "2026-10-12",
+        349.0,
+        "ebay-298706823734"
+       ],
+       [
+        "2026-08-04",
+        99.0,
+        "ebay-117329120762"
+       ],
+       [
+        "2025-12-25",
+        60.0,
+        "ebay-116931250779"
+       ],
+       [
+        "2025-10-10",
+        70.0,
+        "ebay-306345772605"
+       ],
+       [
+        "2025-08-04",
+        35.0,
+        "ebay-388773261741"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-darkness-ablaze/mimikyu-holo-81",
+    "query": "Mimikyu 081 Trick or Trade 2022",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Trick+or+Trade+2022+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Trick+or+Trade+2022+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Trick+or+Trade+2022+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 2.15,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "era": 10,
+     "psa9": 3
+    },
+    "score": 33,
+    "note": "Trick or Trade 2022 holo (pumpkin stamp); PriceCharting's 81 Holo page. Raw $2.15 (median of 21 sales, 90 days); TCGplayer market $0.61, low $0.05. PSA 9 $37.02 (median of 4 sales, 365 days). PSA 10 thin: last sale $349 on 2026-10-12. Raw sales ($2.15) and TCGplayer ($0.61) disagree; check the listing photos.",
+    "section": "mid",
+    "rank": 18
+   },
+   {
+    "key": "daa-81-cosmos",
+    "name": "Mimikyu",
+    "set": "Darkness Ablaze",
+    "group": "Miscellaneous Cards & Products",
+    "number": "081/189",
+    "printing": "Cosmos Holo (blister)",
+    "year": 2020,
+    "badges": [
+     "Cosmos holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/247469_400w.jpg",
+    "tcg": {
+     "market": 2.49,
+     "low": 0.55,
+     "url": "https://www.tcgplayer.com/product/247469/pokemon-miscellaneous-cards-and-products-mimikyu-081-189-cosmos-holo"
+    },
+    "pc_path": "pokemon-darkness-ablaze/mimikyu-cosmos-holo-81",
+    "sales": {
+     "raw": {
+      "n": 47,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 2.99,
+      "total": 60,
+      "dropped": 4,
+      "median": 2.95,
+      "low": 1.19,
+      "high": 5.99,
+      "recent": [
+       [
+        "2026-12-11",
+        2.99,
+        "ebay-237238098909"
+       ],
+       [
+        "2026-12-10",
+        2.66,
+        "tcgplayer-ZPVQcBXA8pKl"
+       ],
+       [
+        "2026-12-09",
+        1.09,
+        "tcgplayer-ERH209&#43;DZ9YV"
+       ],
+       [
+        "2026-12-09",
+        4.55,
+        "ebay-377713911351"
+       ],
+       [
+        "2026-12-09",
+        4.95,
+        "ebay-198855032907"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 14,
+      "days": 365,
+      "last": "2026-11-26",
+      "last_price": 67.97,
+      "total": 17,
+      "dropped": 0,
+      "median": 32.99,
+      "low": 18.5,
+      "high": 67.97,
+      "recent": [
+       [
+        "2026-11-26",
+        67.97,
+        "ebay-940102628318"
+       ],
+       [
+        "2026-10-14",
+        62.99,
+        "ebay-940004426219"
+       ],
+       [
+        "2026-10-07",
+        62.5,
+        "ebay-307209331427"
+       ],
+       [
+        "2026-09-02",
+        49.0,
+        "ebay-307068383503"
+       ],
+       [
+        "2026-07-17",
+        36.0,
+        "ebay-117292286760"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-09-01",
+      "last_price": 750.0,
+      "total": 3,
+      "thin": true,
+      "recent": [
+       [
+        "2026-09-01",
+        750.0,
+        "ebay-226994349304"
+       ],
+       [
+        "2025-09-01",
+        175.0,
+        "ebay-257082893056"
+       ],
+       [
+        "2025-07-13",
+        249.99,
+        "ebay-136011086898"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-darkness-ablaze/mimikyu-cosmos-holo-81",
+    "query": "Mimikyu 081 Darkness Ablaze cosmos holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Darkness+Ablaze+cosmos+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Darkness+Ablaze+cosmos+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Darkness+Ablaze+cosmos+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 2.95,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "era": 10,
+     "psa9": 3
+    },
+    "score": 33,
+    "note": "Raw $2.95 (median of 47 sales, 90 days); TCGplayer market $2.49, low $0.55. PSA 9 $32.99 (median of 14 sales, 365 days). PSA 10 thin: last sale $750 on 2026-09-01.",
+    "section": "mid",
+    "rank": 19
+   },
+   {
+    "key": "cec-96-normal",
+    "name": "Mimikyu",
+    "set": "Cosmic Eclipse",
+    "group": "SM - Cosmic Eclipse",
+    "number": "96/236",
+    "printing": "Normal",
+    "year": 2019,
+    "badges": [],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/201271_400w.jpg",
+    "tcg": {
+     "market": 3.05,
+     "low": 1.99,
+     "url": "https://www.tcgplayer.com/product/201271/pokemon-sm-cosmic-eclipse-mimikyu-96"
+    },
+    "pc_path": "pokemon-cosmic-eclipse/mimikyu-96",
+    "sales": {
+     "raw": {
+      "n": 29,
+      "days": 90,
+      "last": "2026-10-25",
+      "last_price": 3.99,
+      "total": 60,
+      "dropped": 1,
+      "median": 3.0,
+      "low": 1.49,
+      "high": 4.97,
+      "recent": [
+       [
+        "2026-10-25",
+        3.99,
+        "ebay-226917597698"
+       ],
+       [
+        "2026-10-24",
+        3.99,
+        "ebay-407276163295"
+       ],
+       [
+        "2026-10-24",
+        4.02,
+        "ebay-880018789486"
+       ],
+       [
+        "2026-10-23",
+        4.68,
+        "ebay-237138262162"
+       ],
+       [
+        "2026-10-23",
+        3.0,
+        "ebay-336834246005"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 4,
+      "days": 365,
+      "last": "2026-10-26",
+      "last_price": 62.97,
+      "total": 11,
+      "dropped": 2,
+      "median": 18.75,
+      "low": 8.01,
+      "high": 20.5,
+      "recent": [
+       [
+        "2026-10-26",
+        62.97,
+        "ebay-198491993695"
+       ],
+       [
+        "2026-08-21",
+        20.5,
+        "ebay-158185537162"
+       ],
+       [
+        "2026-07-11",
+        62.97,
+        "ebay-197886023942"
+       ],
+       [
+        "2026-05-28",
+        18.0,
+        "ebay-257516425718"
+       ],
+       [
+        "2026-05-23",
+        8.01,
+        "ebay-137313978429"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-09-13",
+      "last_price": 350.0,
+      "total": 5,
+      "thin": true,
+      "recent": [
+       [
+        "2026-09-13",
+        350.0,
+        "ebay-188832038767"
+       ],
+       [
+        "2026-03-13",
+        98.0,
+        "ebay-306803800334"
+       ],
+       [
+        "2025-03-25",
+        149.99,
+        "ebay-197143362082"
+       ],
+       [
+        "2024-03-11",
+        133.5,
+        "ebay-186321518515"
+       ],
+       [
+        "2022-08-31",
+        75.0,
+        "ebay-204057550037"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-cosmic-eclipse/mimikyu-96",
+    "query": "Mimikyu 96 Cosmic Eclipse",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+96+Cosmic+Eclipse+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+96+Cosmic+Eclipse+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+96+Cosmic+Eclipse+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 3.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "era": 10,
+     "psa9": 3
+    },
+    "score": 33,
+    "note": "Raw $3.00 (median of 29 sales, 90 days); TCGplayer market $3.05, low $1.99. PSA 9 $18.75 (median of 4 sales, 365 days). PSA 10 thin: last sale $350 on 2026-09-13.",
+    "section": "mid",
+    "rank": 20
+   },
+   {
+    "key": "daa-81-normal",
+    "name": "Mimikyu",
+    "set": "Darkness Ablaze",
+    "group": "SWSH03: Darkness Ablaze",
+    "number": "081/189",
+    "printing": "Normal",
+    "year": 2020,
+    "badges": [],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/219467_400w.jpg",
+    "tcg": {
+     "market": 0.54,
+     "low": 0.13,
+     "url": "https://www.tcgplayer.com/product/219467/pokemon-swsh03-darkness-ablaze-mimikyu"
+    },
+    "pc_path": "pokemon-darkness-ablaze/mimikyu-81",
+    "sales": {
+     "raw": {
+      "n": 38,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 2.49,
+      "total": 60,
+      "dropped": 14,
+      "median": 1.88,
+      "low": 0.68,
+      "high": 2.79,
+      "recent": [
+       [
+        "2026-12-11",
+        2.49,
+        "ebay-117370238845"
+       ],
+       [
+        "2026-12-09",
+        1.59,
+        "tcgplayer-AxvDXRA7Apt9"
+       ],
+       [
+        "2026-12-09",
+        1.99,
+        "ebay-860072879931"
+       ],
+       [
+        "2026-12-09",
+        1.99,
+        "ebay-307323761103"
+       ],
+       [
+        "2026-12-08",
+        1.95,
+        "ebay-147213074466"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-06-08",
+      "last_price": 25.0,
+      "total": 4,
+      "thin": true,
+      "recent": [
+       [
+        "2026-06-08",
+        25.0,
+        "ebay-377173506430"
+       ],
+       [
+        "2025-02-11",
+        13.5,
+        "ebay-306071148451"
+       ],
+       [
+        "2022-09-11",
+        6.5,
+        "ebay-284955425975"
+       ],
+       [
+        "2022-06-05",
+        6.5,
+        "ebay-284829514335"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-09-25",
+      "last_price": 900.0,
+      "total": 4,
+      "thin": true,
+      "recent": [
+       [
+        "2026-09-25",
+        900.0,
+        "ebay-188832062267"
+       ],
+       [
+        "2025-04-20",
+        43.99,
+        "ebay-116568428927"
+       ],
+       [
+        "2025-02-17",
+        39.0,
+        "ebay-326425235157"
+       ],
+       [
+        "2022-02-12",
+        81.0,
+        "ebay-255370325341"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-darkness-ablaze/mimikyu-81",
+    "query": "Mimikyu 081 Darkness Ablaze",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Darkness+Ablaze+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Darkness+Ablaze+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Darkness+Ablaze+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 1.88,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "era": 10
+    },
+    "score": 30,
+    "note": "Raw $1.88 (median of 38 sales, 90 days); TCGplayer market $0.54, low $0.13. PSA 9 thin: last sale $25.00 on 2026-06-08. PSA 10 thin: last sale $900 on 2026-09-25. Raw sales ($1.88) and TCGplayer ($0.54) disagree; check the listing photos.",
+    "section": "mid",
+    "rank": 21
+   },
+   {
+    "key": "brs-68-v",
+    "name": "Mimikyu V",
+    "set": "Brilliant Stars",
+    "group": "SWSH09: Brilliant Stars",
+    "number": "068/172",
+    "printing": "Holo V",
+    "year": 2022,
+    "badges": [
+     "V"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/263784_400w.jpg",
+    "tcg": {
+     "market": 4.48,
+     "low": 3.37,
+     "url": "https://www.tcgplayer.com/product/263784/pokemon-swsh09-brilliant-stars-mimikyu-v"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu V 068 Brilliant Stars",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+068+Brilliant+Stars+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+068+Brilliant+Stars+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+068+Brilliant+Stars+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 4.48,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20,
+     "era": 10
+    },
+    "score": 30,
+    "note": "Raw: TCGplayer market $4.48, low $3.37.",
+    "section": "mid",
+    "rank": 22
+   },
+   {
+    "key": "gri-58-deck",
+    "name": "Mimikyu",
+    "set": "Guardians Rising theme deck",
+    "group": "Deck Exclusives",
+    "number": "58/145",
+    "printing": "Non-holo (theme deck)",
+    "year": 2017,
+    "badges": [
+     "Deck exclusive"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/131298_400w.jpg",
+    "tcg": {
+     "market": 7.74,
+     "low": 4.25,
+     "url": "https://www.tcgplayer.com/product/131298/pokemon-deck-exclusives-mimikyu-58-145-sm-guardians-rising"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 58 Guardians Rising theme deck",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Guardians+Rising+theme+deck+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Guardians+Rising+theme+deck+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Guardians+Rising+theme+deck+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 7.74,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20,
+     "era": 10
+    },
+    "score": 30,
+    "note": "The non-holo 58 from the Guardians Rising theme deck. Raw: TCGplayer market $7.74, low $4.25.",
+    "section": "mid",
+    "rank": 23
+   },
+   {
+    "key": "brs-69-vmax",
+    "name": "Mimikyu VMAX",
+    "set": "Brilliant Stars",
+    "group": "SWSH09: Brilliant Stars",
+    "number": "069/172",
+    "printing": "Holo VMAX",
+    "year": 2022,
+    "badges": [
+     "VMAX"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/263785_400w.jpg",
+    "tcg": {
+     "market": 14.76,
+     "low": 10.0,
+     "url": "https://www.tcgplayer.com/product/263785/pokemon-swsh09-brilliant-stars-mimikyu-vmax"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu VMAX 069 Brilliant Stars",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+VMAX+069+Brilliant+Stars+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+VMAX+069+Brilliant+Stars+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+VMAX+069+Brilliant+Stars+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 14.76,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20,
+     "era": 10
+    },
+    "score": 30,
+    "note": "Raw: TCGplayer market $14.76, low $10.00.",
+    "section": "mid",
+    "rank": 24
+   },
+   {
+    "key": "svp-004-ex",
+    "name": "Mimikyu ex",
+    "set": "SV Black Star Promo",
+    "group": "SV: Scarlet & Violet Promo Cards",
+    "number": "004",
+    "printing": "Holo ex",
+    "year": 2023,
+    "badges": [
+     "Promo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/487435_400w.jpg",
+    "tcg": {
+     "market": 1.74,
+     "low": 0.7,
+     "url": "https://www.tcgplayer.com/product/487435/pokemon-sv-scarlet-and-violet-promo-cards-mimikyu-ex-004"
+    },
+    "pc_path": "pokemon-promo/mimikyu-ex-4",
+    "sales": {
+     "raw": {
+      "n": 42,
+      "days": 90,
+      "last": "2026-11-12",
+      "last_price": 1.0,
+      "total": 60,
+      "dropped": 2,
+      "median": 1.99,
+      "low": 0.8,
+      "high": 4.29,
+      "recent": [
+       [
+        "2026-11-12",
+        1.0,
+        "ebay-800904011091"
+       ],
+       [
+        "2026-11-11",
+        1.61,
+        "tcgplayer-8AKJzyTtTVTu"
+       ],
+       [
+        "2026-11-11",
+        1.99,
+        "ebay-227606865567"
+       ],
+       [
+        "2026-11-10",
+        2.26,
+        "tcgplayer-hZ2Pb10FbxJh"
+       ],
+       [
+        "2026-11-08",
+        2.08,
+        "ebay-820328478431"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-10-04",
+      "last_price": 23.5,
+      "total": 1,
+      "thin": true,
+      "recent": [
+       [
+        "2026-10-04",
+        23.5,
+        "ebay-298705205928"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 12,
+      "days": 365,
+      "last": "2026-10-22",
+      "last_price": 191.98,
+      "total": 29,
+      "dropped": 0,
+      "median": 155.0,
+      "low": 65.0,
+      "high": 199.99,
+      "recent": [
+       [
+        "2026-10-22",
+        191.98,
+        "ebay-880008560019"
+       ],
+       [
+        "2026-10-18",
+        199.99,
+        "ebay-306945227883"
+       ],
+       [
+        "2026-10-16",
+        160.0,
+        "ebay-389123322441"
+       ],
+       [
+        "2026-10-13",
+        180.0,
+        "ebay-287644580628"
+       ],
+       [
+        "2026-09-15",
+        102.5,
+        "ebay-327348375222"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-promo/mimikyu-ex-4",
+    "query": "Mimikyu ex 004 SV Black Star Promo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+004+SV+Black+Star+Promo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+004+SV+Black+Star+Promo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+004+SV+Black+Star+Promo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 1.99,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "promo": 3,
+     "psa10": 3
+    },
+    "score": 26,
+    "note": "Raw $1.99 (median of 42 sales, 90 days); TCGplayer market $1.74, low $0.70. PSA 9 thin: last sale $23.50 on 2026-10-04. PSA 10 $155 (median of 12 sales, 365 days).",
+    "section": "mid",
+    "rank": 25
+   },
+   {
+    "key": "jtg-69-stamped",
+    "name": "Mimikyu ex",
+    "set": "Journey Together",
+    "group": "Miscellaneous Cards & Products",
+    "number": "069/159",
+    "printing": "Holo ex (stamped)",
+    "year": 2025,
+    "badges": [
+     "ex",
+     "Stamped"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/660074_400w.jpg",
+    "tcg": {
+     "market": 5.74,
+     "low": 4.27,
+     "url": "https://www.tcgplayer.com/product/660074/pokemon-miscellaneous-cards-and-products-mimikyu-ex-journey-together-stamped"
+    },
+    "pc_path": "pokemon-journey-together/mimikyu-stamped-69",
+    "sales": {
+     "raw": {
+      "n": 25,
+      "days": 90,
+      "last": "2026-10-25",
+      "last_price": 4.22,
+      "total": 60,
+      "dropped": 0,
+      "median": 4.99,
+      "low": 3.25,
+      "high": 7.25,
+      "recent": [
+       [
+        "2026-10-25",
+        4.22,
+        "tcgplayer-WHiuglwfwkJt"
+       ],
+       [
+        "2026-10-24",
+        5.19,
+        "ebay-227577205911"
+       ],
+       [
+        "2026-10-24",
+        4.99,
+        "ebay-960108676493"
+       ],
+       [
+        "2026-10-24",
+        5.34,
+        "tcgplayer-ig2p7Y/TyS3o"
+       ],
+       [
+        "2026-10-24",
+        6.24,
+        "ebay-407307783294"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 3,
+      "days": 365,
+      "last": "2026-10-20",
+      "last_price": 66.0,
+      "total": 3,
+      "dropped": 0,
+      "median": 36.0,
+      "low": 34.95,
+      "high": 66.0,
+      "recent": [
+       [
+        "2026-10-20",
+        66.0,
+        "ebay-327315756486"
+       ],
+       [
+        "2026-10-09",
+        36.0,
+        "ebay-158371210983"
+       ],
+       [
+        "2026-08-27",
+        34.95,
+        "ebay-178436681168"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 18,
+      "days": 365,
+      "last": "2026-09-30",
+      "last_price": 135.0,
+      "total": 18,
+      "dropped": 0,
+      "median": 134.5,
+      "low": 69.0,
+      "high": 179.98,
+      "recent": [
+       [
+        "2026-09-30",
+        135.0,
+        "ebay-227543795355"
+       ],
+       [
+        "2026-09-30",
+        149.99,
+        "ebay-267528223634"
+       ],
+       [
+        "2026-09-23",
+        160.0,
+        "ebay-327332987294"
+       ],
+       [
+        "2026-09-11",
+        170.0,
+        "ebay-307094041794"
+       ],
+       [
+        "2026-09-02",
+        145.0,
+        "ebay-257666552227"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-journey-together/mimikyu-stamped-69",
+    "query": "Mimikyu ex 069 Journey Together",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+069+Journey+Together+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+069+Journey+Together+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+069+Journey+Together+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 4.99,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 26,
+    "note": "Raw $4.99 (median of 25 sales, 90 days); TCGplayer market $5.74, low $4.27. PSA 9 $36.00 (median of 3 sales, 365 days). PSA 10 $134 (median of 18 sales, 365 days).",
+    "section": "mid",
+    "rank": 26
+   },
+   {
+    "key": "asc-97-rocket",
+    "name": "Team Rocket's Mimikyu",
+    "set": "Ascended Heroes",
+    "group": "ME: Ascended Heroes",
+    "number": "097/217",
+    "printing": "Reverse Holo (Team Rocket)",
+    "year": 2026,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/676929_400w.jpg",
+    "tcg": {
+     "market": 1.09,
+     "low": 0.45,
+     "url": "https://www.tcgplayer.com/product/676929/pokemon-me-ascended-heroes-team-rockets-mimikyu-097-217-team-rocket"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Team Rocket's Mimikyu 097 Ascended Heroes reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 1.09,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20,
+     "reverse": 4
+    },
+    "score": 24,
+    "note": "Raw: TCGplayer market $1.09, low $0.45.",
+    "section": "mid",
+    "rank": 27
+   },
+   {
+    "key": "pfl-42-reverse",
+    "name": "Mimikyu",
+    "set": "Phantasmal Flames",
+    "group": "ME02: Phantasmal Flames",
+    "number": "042/094",
+    "printing": "Reverse Holo",
+    "year": 2025,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/662197_400w.jpg",
+    "tcg": {
+     "market": 0.34,
+     "low": 0.04,
+     "url": "https://www.tcgplayer.com/product/662197/pokemon-me02-phantasmal-flames-mimikyu"
+    },
+    "pc_path": "pokemon-phantasmal-flames/mimikyu-reverse-holo-42",
+    "sales": {
+     "raw": {
+      "n": 29,
+      "days": 90,
+      "last": "2026-10-27",
+      "last_price": 0.4,
+      "total": 60,
+      "dropped": 10,
+      "median": 1.49,
+      "low": 0.66,
+      "high": 2.64,
+      "recent": [
+       [
+        "2026-10-27",
+        0.4,
+        "tcgplayer-m5TahWJQgvcK"
+       ],
+       [
+        "2026-10-25",
+        1.99,
+        "ebay-358420458591"
+       ],
+       [
+        "2026-10-25",
+        1.0,
+        "ebay-366757266676"
+       ],
+       [
+        "2026-10-23",
+        1.89,
+        "ebay-188952494014"
+       ],
+       [
+        "2026-10-22",
+        0.99,
+        "ebay-237130812438"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-07-26",
+      "last_price": 32.0,
+      "total": 2,
+      "thin": true,
+      "recent": [
+       [
+        "2026-07-26",
+        32.0,
+        "ebay-206424436549"
+       ],
+       [
+        "2026-04-26",
+        14.5,
+        "ebay-306876370700"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-07-21",
+      "last_price": 299.0,
+      "total": 1,
+      "thin": true,
+      "recent": [
+       [
+        "2026-07-21",
+        299.0,
+        "ebay-800234811422"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-phantasmal-flames/mimikyu-reverse-holo-42",
+    "query": "Mimikyu 042 Phantasmal Flames reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+042+Phantasmal+Flames+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+042+Phantasmal+Flames+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+042+Phantasmal+Flames+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 1.49,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "reverse": 4
+    },
+    "score": 24,
+    "note": "Raw $1.49 (median of 29 sales, 90 days); TCGplayer market $0.34, low $0.04. PSA 9 thin: last sale $32.00 on 2026-07-26. PSA 10 thin: last sale $299 on 2026-07-21. Raw sales ($1.49) and TCGplayer ($0.34) disagree; check the listing photos.",
+    "section": "mid",
+    "rank": 28
+   },
+   {
+    "key": "dri-87-prerelease",
+    "name": "Team Rocket's Mimikyu",
+    "set": "Destined Rivals",
+    "group": "Miscellaneous Cards & Products",
+    "number": "087/182",
+    "printing": "Holo (Prerelease)",
+    "year": 2025,
+    "badges": [
+     "Promo",
+     "Stamped"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/633112_400w.jpg",
+    "tcg": {
+     "market": 12.09,
+     "low": 11.63,
+     "url": "https://www.tcgplayer.com/product/633112/pokemon-miscellaneous-cards-and-products-team-rockets-mimikyu-prerelease"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Team Rocket's Mimikyu 087 Destined Rivals prerelease",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+prerelease+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+prerelease+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+prerelease+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 12.09,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20,
+     "promo": 3
+    },
+    "score": 23,
+    "note": "Raw: TCGplayer market $12.09, low $11.63.",
+    "section": "mid",
+    "rank": 29
+   },
+   {
+    "key": "cec-97-reverse",
+    "name": "Mimikyu",
+    "set": "Cosmic Eclipse",
+    "group": "SM - Cosmic Eclipse",
+    "number": "97/236",
+    "printing": "Reverse Holo",
+    "year": 2019,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/201272_400w.jpg",
+    "tcg": {
+     "market": 31.21,
+     "low": 27.99,
+     "url": "https://www.tcgplayer.com/product/201272/pokemon-sm-cosmic-eclipse-mimikyu-97"
+    },
+    "pc_path": "pokemon-cosmic-eclipse/mimikyu-reverse-holo-97",
+    "sales": {
+     "raw": {
+      "n": 19,
+      "days": 90,
+      "last": "2026-10-27",
+      "last_price": 25.99,
+      "total": 60,
+      "dropped": 0,
+      "median": 28.95,
+      "low": 24.12,
+      "high": 39.99,
+      "recent": [
+       [
+        "2026-10-27",
+        25.99,
+        "tcgplayer-xbp/2BadYAY9"
+       ],
+       [
+        "2026-10-25",
+        24.12,
+        "tcgplayer-5hrlcjxV&#43;dZE"
+       ],
+       [
+        "2026-10-24",
+        27.0,
+        "ebay-336858265647"
+       ],
+       [
+        "2026-10-21",
+        30.0,
+        "ebay-880000572137"
+       ],
+       [
+        "2026-10-21",
+        28.95,
+        "ebay-820237720103"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-06-29",
+      "last_price": 99.99,
+      "total": 2,
+      "thin": true,
+      "recent": [
+       [
+        "2026-06-29",
+        99.99,
+        "ebay-407018069974"
+       ],
+       [
+        "2025-09-10",
+        100.0,
+        "ebay-297566244942"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-08-03",
+      "last_price": 14.98,
+      "total": 3,
+      "thin": true,
+      "recent": [
+       [
+        "2026-08-03",
+        14.98,
+        "ebay-366509953837"
+       ],
+       [
+        "2025-09-10",
+        125.0,
+        "ebay-177401566253"
+       ],
+       [
+        "2022-08-10",
+        49.0,
+        "ebay-334527974622"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-cosmic-eclipse/mimikyu-reverse-holo-97",
+    "query": "Mimikyu 97 Cosmic Eclipse reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+97+Cosmic+Eclipse+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+97+Cosmic+Eclipse+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+97+Cosmic+Eclipse+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 28.95,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 8,
+     "era": 10,
+     "reverse": 4
+    },
+    "score": 22,
+    "note": "Raw $28.95 (median of 19 sales, 90 days); TCGplayer market $31.21, low $27.99. PSA 9 thin: last sale $99.99 on 2026-06-29. PSA 10 thin: last sale $14.98 on 2026-08-03.",
+    "section": "mid",
+    "rank": 30
+   },
+   {
+    "key": "jtg-69-ex",
+    "name": "Mimikyu ex",
+    "set": "Journey Together",
+    "group": "SV09: Journey Together",
+    "number": "069/159",
+    "printing": "Holo ex",
+    "year": 2025,
+    "badges": [
+     "ex"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/623496_400w.jpg",
+    "tcg": {
+     "market": 1.24,
+     "low": 0.55,
+     "url": "https://www.tcgplayer.com/product/623496/pokemon-sv09-journey-together-mimikyu-ex"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu ex 069 Journey Together",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+069+Journey+Together+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+069+Journey+Together+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+069+Journey+Together+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 1.24,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $1.24, low $0.55.",
+    "section": "mid",
+    "rank": 31
+   },
+   {
+    "key": "pp-97-normal",
+    "name": "Mimikyu",
+    "set": "Prize Pack",
+    "group": "Prize Pack Series Cards",
+    "number": "097/193",
+    "printing": "Prize Pack",
+    "year": 2023,
+    "badges": [
+     "Stamped"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/538734_400w.jpg",
+    "tcg": {
+     "market": 4.18,
+     "low": 3.0,
+     "url": "https://www.tcgplayer.com/product/538734/pokemon-prize-pack-series-cards-mimikyu-097-193"
+    },
+    "pc_path": "pokemon-paldea-evolved/mimikyu-prize-pack-97",
+    "sales": {
+     "raw": {
+      "n": 13,
+      "days": 90,
+      "last": "2026-10-25",
+      "last_price": 3.68,
+      "total": 32,
+      "dropped": 0,
+      "median": 3.52,
+      "low": 3.0,
+      "high": 3.99,
+      "recent": [
+       [
+        "2026-10-25",
+        3.68,
+        "tcgplayer-gJfT74z2dgM/"
+       ],
+       [
+        "2026-10-24",
+        3.68,
+        "tcgplayer-Z0ctaU6dLXro"
+       ],
+       [
+        "2026-10-21",
+        3.61,
+        "tcgplayer-ZFzVWCquADdM"
+       ],
+       [
+        "2026-10-18",
+        3.5,
+        "tcgplayer-1HO5l0RGQwrd"
+       ],
+       [
+        "2026-10-17",
+        3.5,
+        "tcgplayer-v96SygGkWD6U"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 0
+     },
+     "psa10": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-06-07",
+      "last_price": 213.0,
+      "total": 2,
+      "thin": true,
+      "recent": [
+       [
+        "2026-06-07",
+        213.0,
+        "ebay-117184046661"
+       ],
+       [
+        "2026-04-26",
+        75.0,
+        "ebay-318126529176"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-paldea-evolved/mimikyu-prize-pack-97",
+    "query": "Mimikyu 097 Prize Pack",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Prize+Pack+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Prize+Pack+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Prize+Pack+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 3.52,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw $3.52 (median of 13 sales, 90 days); TCGplayer market $4.18, low $3.00. PSA 10 thin: last sale $213 on 2026-06-07.",
+    "section": "mid",
+    "rank": 32
+   },
+   {
+    "key": "pp-004-ex",
+    "name": "Mimikyu ex",
+    "set": "Prize Pack",
+    "group": "Prize Pack Series Cards",
+    "number": "004",
+    "printing": "Holo ex (Prize Pack)",
+    "year": 2023,
+    "badges": [
+     "Promo",
+     "Stamped"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/513798_400w.jpg",
+    "tcg": {
+     "market": 92.49,
+     "low": 81.4,
+     "url": "https://www.tcgplayer.com/product/513798/pokemon-prize-pack-series-cards-mimikyu-ex-004"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu ex 004 Prize Pack",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+004+Prize+Pack+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+004+Prize+Pack+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+ex+004+Prize+Pack+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 92.49,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "promo": 3
+    },
+    "score": 3,
+    "note": "Raw: TCGplayer market $92.49, low $81.40.",
+    "section": "mid",
+    "rank": 33
+   },
+   {
+    "key": "dri-87-staff",
+    "name": "Team Rocket's Mimikyu",
+    "set": "Destined Rivals",
+    "group": "Miscellaneous Cards & Products",
+    "number": "087/182",
+    "printing": "Holo (Prerelease Staff)",
+    "year": 2025,
+    "badges": [
+     "Promo",
+     "Staff"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/634333_400w.jpg",
+    "tcg": {
+     "market": 138.3,
+     "low": 124.85,
+     "url": "https://www.tcgplayer.com/product/634333/pokemon-miscellaneous-cards-and-products-team-rockets-mimikyu-prerelease-staff"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Team Rocket's Mimikyu 087 Destined Rivals prerelease staff",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+prerelease+staff+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+prerelease+staff+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+prerelease+staff+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 138.3,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": -10,
+     "promo": 3
+    },
+    "score": -7,
+    "note": "Prerelease Staff stamp: a small print run. Raw: TCGplayer market $138, low $125.",
+    "section": "mid",
+    "rank": 34
+   }
+  ],
+  "fullart": [
+   {
+    "key": "asc-238-ir",
+    "name": "Team Rocket's Mimikyu",
+    "set": "Ascended Heroes",
+    "group": "ME: Ascended Heroes",
+    "number": "238/217",
+    "printing": "Illustration Rare",
+    "year": 2026,
+    "badges": [
+     "IR"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/676050_400w.jpg",
+    "tcg": {
+     "market": 15.78,
+     "low": 14.0,
+     "url": "https://www.tcgplayer.com/product/676050/pokemon-me-ascended-heroes-team-rockets-mimikyu-238-217"
+    },
+    "pc_path": "pokemon-ascended-heroes/team-rocket%27s-mimikyu-238",
+    "sales": {
+     "raw": {
+      "n": 35,
+      "days": 90,
+      "last": "2026-10-27",
+      "last_price": 12.5,
+      "total": 60,
+      "dropped": 1,
+      "median": 16.0,
+      "low": 9.19,
+      "high": 21.4,
+      "recent": [
+       [
+        "2026-10-27",
+        12.5,
+        "ebay-287661855462"
+       ],
+       [
+        "2026-10-27",
+        17.5,
+        "ebay-377586912364"
+       ],
+       [
+        "2026-10-26",
+        13.81,
+        "tcgplayer-8FA4po9uyNjh"
+       ],
+       [
+        "2026-10-26",
+        9.19,
+        "ebay-377585029227"
+       ],
+       [
+        "2026-10-25",
+        15.0,
+        "ebay-860080839257"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 27,
+      "days": 90,
+      "last": "2026-10-28",
+      "last_price": 43.0,
+      "total": 27,
+      "dropped": 0,
+      "median": 29.0,
+      "low": 20.5,
+      "high": 50.0,
+      "recent": [
+       [
+        "2026-10-28",
+        43.0,
+        "ebay-117475981125"
+       ],
+       [
+        "2026-10-27",
+        45.0,
+        "ebay-307229475353"
+       ],
+       [
+        "2026-10-26",
+        28.0,
+        "pwcc-fad8d713-12a4-43c5-a17a-adb1c05675d4"
+       ],
+       [
+        "2026-10-26",
+        28.0,
+        "ebay-960075577347"
+       ],
+       [
+        "2026-10-26",
+        30.0,
+        "ebay-960075577336"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 30,
+      "days": 90,
+      "last": "2026-10-28",
+      "last_price": 128.5,
+      "total": 30,
+      "dropped": 0,
+      "median": 98.0,
+      "low": 85.0,
+      "high": 129.99,
+      "recent": [
+       [
+        "2026-10-28",
+        128.5,
+        "ebay-900026480552"
+       ],
+       [
+        "2026-10-28",
+        127.5,
+        "ebay-900025626165"
+       ],
+       [
+        "2026-10-27",
+        129.99,
+        "ebay-117489111349"
+       ],
+       [
+        "2026-10-27",
+        118.5,
+        "ebay-257807269391"
+       ],
+       [
+        "2026-10-26",
+        122.5,
+        "ebay-287659453975"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-ascended-heroes/team-rocket%27s-mimikyu-238",
+    "query": "Team Rocket's Mimikyu 238 Ascended Heroes",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+238+Ascended+Heroes+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+238+Ascended+Heroes+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+238+Ascended+Heroes+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 16.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 26,
+    "note": "Raw $16.00 (median of 35 sales, 90 days); TCGplayer market $15.78, low $14.00. PSA 9 $29.00 (median of 27 sales, 90 days). PSA 10 $98.00 (median of 30 sales, 90 days).",
+    "section": "fullart",
+    "rank": 1
+   },
+   {
+    "key": "lot-149-gx",
+    "name": "Mimikyu GX",
+    "set": "Lost Thunder",
+    "group": "SM - Lost Thunder",
+    "number": "149/214",
+    "printing": "Holo GX",
+    "year": 2018,
+    "badges": [
+     "GX"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/178968_400w.jpg",
+    "tcg": {
+     "market": 52.67,
+     "low": 33.0,
+     "url": "https://www.tcgplayer.com/product/178968/pokemon-sm-lost-thunder-mimikyu-gx"
+    },
+    "pc_path": "pokemon-lost-thunder/mimikyu-gx-149",
+    "sales": {
+     "raw": {
+      "n": 34,
+      "days": 90,
+      "last": "2026-10-25",
+      "last_price": 43.62,
+      "total": 54,
+      "dropped": 0,
+      "median": 46.48,
+      "low": 27.89,
+      "high": 70.01,
+      "recent": [
+       [
+        "2026-10-25",
+        43.62,
+        "ebay-227572787026"
+       ],
+       [
+        "2026-10-25",
+        63.94,
+        "tcgplayer-6&#43;Cuchc38H4&#43;"
+       ],
+       [
+        "2026-10-24",
+        44.0,
+        "ebay-377514188241"
+       ],
+       [
+        "2026-10-23",
+        49.99,
+        "ebay-960102855693"
+       ],
+       [
+        "2026-10-22",
+        44.99,
+        "tcgplayer-C3jvWBRxaaT2"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 13,
+      "days": 365,
+      "last": "2026-10-23",
+      "last_price": 147.5,
+      "total": 26,
+      "dropped": 1,
+      "median": 39.99,
+      "low": 22.0,
+      "high": 125.0,
+      "recent": [
+       [
+        "2026-10-23",
+        147.5,
+        "ebay-117466764983"
+       ],
+       [
+        "2026-10-22",
+        118.6,
+        "ebay-117456117703"
+       ],
+       [
+        "2026-10-08",
+        125.0,
+        "ebay-117394233494"
+       ],
+       [
+        "2026-09-04",
+        109.0,
+        "ebay-257655168175"
+       ],
+       [
+        "2026-07-15",
+        76.0,
+        "ebay-307045956680"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 4,
+      "days": 90,
+      "last": "2026-10-22",
+      "last_price": 1500.0,
+      "total": 28,
+      "dropped": 1,
+      "median": 538.5,
+      "low": 511.0,
+      "high": 600.0,
+      "recent": [
+       [
+        "2026-10-22",
+        1500.0,
+        "ebay-860041995631"
+       ],
+       [
+        "2026-10-21",
+        600.0,
+        "ebay-287643913541"
+       ],
+       [
+        "2026-10-06",
+        525.0,
+        "ebay-298734395240"
+       ],
+       [
+        "2026-10-05",
+        552.0,
+        "ebay-278409070606"
+       ],
+       [
+        "2026-10-05",
+        511.0,
+        "ebay-278408978230"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-lost-thunder/mimikyu-gx-149",
+    "query": "Mimikyu GX 149 Lost Thunder",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+149+Lost+Thunder+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+149+Lost+Thunder+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+149+Lost+Thunder+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 46.48,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 8,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 24,
+    "note": "Raw $46.48 (median of 34 sales, 90 days); TCGplayer market $52.67, low $33.00. PSA 9 $39.99 (median of 13 sales, 365 days). PSA 10 $538 (median of 4 sales, 90 days).",
+    "section": "fullart",
+    "rank": 2
+   },
+   {
+    "key": "bst-148-fullart",
+    "name": "Mimikyu V",
+    "set": "Battle Styles",
+    "group": "SWSH05: Battle Styles",
+    "number": "148/163",
+    "printing": "Full Art",
+    "year": 2021,
+    "badges": [
+     "Full art"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/234045_400w.jpg",
+    "tcg": {
+     "market": 61.37,
+     "low": 47.1,
+     "url": "https://www.tcgplayer.com/product/234045/pokemon-swsh05-battle-styles-mimikyu-v-full-art"
+    },
+    "pc_path": "pokemon-battle-styles/mimikyu-v-148",
+    "sales": {
+     "raw": {
+      "n": 60,
+      "days": 90,
+      "last": "2026-12-27",
+      "last_price": 44.99,
+      "total": 60,
+      "dropped": 0,
+      "median": 50.0,
+      "low": 31.0,
+      "high": 81.0,
+      "recent": [
+       [
+        "2026-12-27",
+        44.99,
+        "ebay-820528200323"
+       ],
+       [
+        "2026-12-27",
+        60.0,
+        "ebay-147739198254"
+       ],
+       [
+        "2026-12-27",
+        50.0,
+        "ebay-227673530871"
+       ],
+       [
+        "2026-12-24",
+        63.25,
+        "tcgplayer-Um51es6pQW0k"
+       ],
+       [
+        "2026-12-24",
+        59.9,
+        "ebay-128246447585"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 6,
+      "days": 90,
+      "last": "2026-12-22",
+      "last_price": 95.0,
+      "total": 25,
+      "dropped": 0,
+      "median": 88.0,
+      "low": 55.66,
+      "high": 95.0,
+      "recent": [
+       [
+        "2026-12-22",
+        95.0,
+        "pwcc-772342cf-1b56-4620-8256-847c80c958a2"
+       ],
+       [
+        "2026-12-14",
+        95.0,
+        "ebay-137992128700"
+       ],
+       [
+        "2026-12-07",
+        75.0,
+        "pwcc-c331c710-0604-40c3-a737-9df3edf5cb9e"
+       ],
+       [
+        "2026-12-03",
+        90.0,
+        "ebay-840129514381"
+       ],
+       [
+        "2026-11-16",
+        55.66,
+        "ebay-117510162705"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 25,
+      "days": 90,
+      "last": "2026-12-26",
+      "last_price": 549.99,
+      "total": 30,
+      "dropped": 0,
+      "median": 418.69,
+      "low": 275.0,
+      "high": 550.0,
+      "recent": [
+       [
+        "2026-12-26",
+        549.99,
+        "ebay-840152549380"
+       ],
+       [
+        "2026-12-22",
+        549.99,
+        "ebay-407438391513"
+       ],
+       [
+        "2026-12-22",
+        500.0,
+        "pwcc-c86f4641-dfa8-4863-9b00-ed26ab5b1cc8"
+       ],
+       [
+        "2026-12-20",
+        550.0,
+        "ebay-137924741751"
+       ],
+       [
+        "2026-12-20",
+        495.0,
+        "ebay-960323392902"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-battle-styles/mimikyu-v-148",
+    "query": "Mimikyu V 148 Battle Styles",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+148+Battle+Styles+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+148+Battle+Styles+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+148+Battle+Styles+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 50.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 8,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 24,
+    "note": "Raw $50.00 (median of 60 sales, 90 days); TCGplayer market $61.37, low $47.10. PSA 9 $88.00 (median of 6 sales, 90 days). PSA 10 $419 (median of 25 sales, 90 days).",
+    "section": "fullart",
+    "rank": 3
+   },
+   {
+    "key": "brs-tg17",
+    "name": "Mimikyu VMAX",
+    "set": "Brilliant Stars",
+    "group": "SWSH09: Brilliant Stars Trainer Gallery",
+    "number": "TG17/TG30",
+    "printing": "Trainer Gallery",
+    "year": 2022,
+    "badges": [
+     "Gallery"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/264222_400w.jpg",
+    "tcg": {
+     "market": 70.25,
+     "low": 65.51,
+     "url": "https://www.tcgplayer.com/product/264222/pokemon-swsh09-brilliant-stars-trainer-gallery-mimikyu-vmax"
+    },
+    "pc_path": "pokemon-brilliant-stars/mimikyu-vmax-tg17",
+    "sales": {
+     "raw": {
+      "n": 60,
+      "days": 90,
+      "last": "2026-12-05",
+      "last_price": 61.0,
+      "total": 60,
+      "dropped": 0,
+      "median": 64.88,
+      "low": 40.0,
+      "high": 82.9,
+      "recent": [
+       [
+        "2026-12-05",
+        61.0,
+        "ebay-168891101507"
+       ],
+       [
+        "2026-12-04",
+        54.0,
+        "ebay-820106589597"
+       ],
+       [
+        "2026-12-04",
+        50.0,
+        "ebay-920211989337"
+       ],
+       [
+        "2026-12-03",
+        53.0,
+        "ebay-407384254189"
+       ],
+       [
+        "2026-12-03",
+        58.0,
+        "ebay-900138251556"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 9,
+      "days": 90,
+      "last": "2026-12-04",
+      "last_price": 118.2,
+      "total": 21,
+      "dropped": 0,
+      "median": 70.0,
+      "low": 50.54,
+      "high": 118.2,
+      "recent": [
+       [
+        "2026-12-04",
+        118.2,
+        "ebay-306905709026"
+       ],
+       [
+        "2026-11-23",
+        57.0,
+        "ebay-307278530362"
+       ],
+       [
+        "2026-11-22",
+        50.54,
+        "ebay-137943981475"
+       ],
+       [
+        "2026-11-13",
+        70.0,
+        "ebay-900086852034"
+       ],
+       [
+        "2026-10-24",
+        83.0,
+        "ebay-117467155310"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 30,
+      "days": 90,
+      "last": "2026-12-03",
+      "last_price": 190.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 193.0,
+      "low": 155.55,
+      "high": 224.64,
+      "recent": [
+       [
+        "2026-12-03",
+        190.0,
+        "ebay-117540725560"
+       ],
+       [
+        "2026-12-03",
+        175.0,
+        "ebay-128216924236"
+       ],
+       [
+        "2026-12-02",
+        223.64,
+        "ebay-117554422905"
+       ],
+       [
+        "2026-12-02",
+        181.61,
+        "ebay-407397909737"
+       ],
+       [
+        "2026-12-02",
+        200.0,
+        "ebay-147678092024"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-brilliant-stars/mimikyu-vmax-tg17",
+    "query": "Mimikyu VMAX TG17 Brilliant Stars",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+VMAX+TG17+Brilliant+Stars+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+VMAX+TG17+Brilliant+Stars+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+VMAX+TG17+Brilliant+Stars+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 64.88,
+    "raw_src": "sales",
+    "score_parts": {
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 16,
+    "note": "Raw $64.88 (median of 60 sales, 90 days); TCGplayer market $70.25, low $65.51. PSA 9 $70.00 (median of 9 sales, 90 days). PSA 10 $193 (median of 30 sales, 90 days).",
+    "section": "fullart",
+    "rank": 4
+   },
+   {
+    "key": "cec-245-secret",
+    "name": "Mimikyu",
+    "set": "Cosmic Eclipse",
+    "group": "SM - Cosmic Eclipse",
+    "number": "245/236",
+    "printing": "Secret Rare",
+    "year": 2019,
+    "badges": [
+     "Secret"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/201356_400w.jpg",
+    "tcg": {
+     "market": 73.92,
+     "low": 55.0,
+     "url": "https://www.tcgplayer.com/product/201356/pokemon-sm-cosmic-eclipse-mimikyu-secret"
+    },
+    "pc_path": "pokemon-cosmic-eclipse/mimikyu-245",
+    "sales": {
+     "raw": {
+      "n": 50,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 78.99,
+      "total": 57,
+      "dropped": 0,
+      "median": 69.0,
+      "low": 45.0,
+      "high": 82.99,
+      "recent": [
+       [
+        "2026-12-11",
+        78.99,
+        "tcgplayer-NJgmLnAOrcDO"
+       ],
+       [
+        "2026-12-11",
+        64.3,
+        "ebay-960277281824"
+       ],
+       [
+        "2026-12-10",
+        69.0,
+        "tcgplayer-ZwSciOuH/fCK"
+       ],
+       [
+        "2026-12-09",
+        60.0,
+        "ebay-920235032828"
+       ],
+       [
+        "2026-12-09",
+        79.99,
+        "ebay-267868197279"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 20,
+      "days": 90,
+      "last": "2026-12-06",
+      "last_price": 199.99,
+      "total": 21,
+      "dropped": 1,
+      "median": 175.0,
+      "low": 111.0,
+      "high": 305.0,
+      "recent": [
+       [
+        "2026-12-06",
+        199.99,
+        "ebay-137975977587"
+       ],
+       [
+        "2026-12-06",
+        144.85,
+        "ebay-860192870722"
+       ],
+       [
+        "2026-11-29",
+        199.99,
+        "ebay-198716706591"
+       ],
+       [
+        "2026-11-29",
+        125.5,
+        "ebay-117531553026"
+       ],
+       [
+        "2026-11-27",
+        174.99,
+        "ebay-920170241339"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 25,
+      "days": 90,
+      "last": "2026-12-05",
+      "last_price": 1395.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 999.0,
+      "low": 720.0,
+      "high": 1395.0,
+      "recent": [
+       [
+        "2026-12-05",
+        1395.0,
+        "ebay-900075227175"
+       ],
+       [
+        "2026-11-29",
+        720.0,
+        "ebay-227637468655"
+       ],
+       [
+        "2026-11-26",
+        890.0,
+        "ebay-257864944235"
+       ],
+       [
+        "2026-11-26",
+        919.0,
+        "ebay-900120011714"
+       ],
+       [
+        "2026-11-20",
+        999.0,
+        "pwcc-28d8cabb-2387-4960-a023-42c7b570788e"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-cosmic-eclipse/mimikyu-245",
+    "query": "Mimikyu 245 Cosmic Eclipse",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+245+Cosmic+Eclipse+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+245+Cosmic+Eclipse+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+245+Cosmic+Eclipse+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 69.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 16,
+    "note": "Raw $69.00 (median of 50 sales, 90 days); TCGplayer market $73.92, low $55.00. PSA 9 $175 (median of 20 sales, 90 days). PSA 10 $999 (median of 25 sales, 90 days).",
+    "section": "fullart",
+    "rank": 5
+   },
+   {
+    "key": "brs-tg16",
+    "name": "Mimikyu V",
+    "set": "Brilliant Stars",
+    "group": "SWSH09: Brilliant Stars Trainer Gallery",
+    "number": "TG16/TG30",
+    "printing": "Trainer Gallery",
+    "year": 2022,
+    "badges": [
+     "Gallery"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/264221_400w.jpg",
+    "tcg": {
+     "market": 99.03,
+     "low": 72.35,
+     "url": "https://www.tcgplayer.com/product/264221/pokemon-swsh09-brilliant-stars-trainer-gallery-mimikyu-v"
+    },
+    "pc_path": "pokemon-brilliant-stars/mimikyu-v-tg16",
+    "sales": {
+     "raw": {
+      "n": 60,
+      "days": 90,
+      "last": "2026-12-27",
+      "last_price": 88.13,
+      "total": 60,
+      "dropped": 0,
+      "median": 83.15,
+      "low": 51.1,
+      "high": 104.99,
+      "recent": [
+       [
+        "2026-12-27",
+        88.13,
+        "ebay-960230423761"
+       ],
+       [
+        "2026-12-27",
+        85.48,
+        "ebay-198858578166"
+       ],
+       [
+        "2026-12-27",
+        51.1,
+        "ebay-377582472094"
+       ],
+       [
+        "2026-12-27",
+        89.99,
+        "ebay-318922126176"
+       ],
+       [
+        "2026-12-27",
+        64.07,
+        "ebay-206778202528"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 24,
+      "days": 90,
+      "last": "2026-12-27",
+      "last_price": 113.71,
+      "total": 24,
+      "dropped": 0,
+      "median": 107.25,
+      "low": 95.33,
+      "high": 150.0,
+      "recent": [
+       [
+        "2026-12-27",
+        113.71,
+        "ebay-237056043433"
+       ],
+       [
+        "2026-12-27",
+        105.5,
+        "ebay-920292987635"
+       ],
+       [
+        "2026-12-26",
+        103.56,
+        "ebay-227657568483"
+       ],
+       [
+        "2026-12-25",
+        115.5,
+        "ebay-801072181754"
+       ],
+       [
+        "2026-12-25",
+        119.97,
+        "ebay-147740466154"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 30,
+      "days": 90,
+      "last": "2026-12-27",
+      "last_price": 351.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 385.0,
+      "low": 333.0,
+      "high": 454.93,
+      "recent": [
+       [
+        "2026-12-27",
+        351.0,
+        "ebay-117569221128"
+       ],
+       [
+        "2026-12-24",
+        400.0,
+        "ebay-227630896540"
+       ],
+       [
+        "2026-12-23",
+        389.99,
+        "ebay-407358610902"
+       ],
+       [
+        "2026-12-23",
+        389.95,
+        "ebay-117578621405"
+       ],
+       [
+        "2026-12-20",
+        390.41,
+        "ebay-137996215622"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-brilliant-stars/mimikyu-v-tg16",
+    "query": "Mimikyu V TG16 Brilliant Stars",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+TG16+Brilliant+Stars+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+TG16+Brilliant+Stars+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+TG16+Brilliant+Stars+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 83.15,
+    "raw_src": "sales",
+    "score_parts": {
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 16,
+    "note": "Raw $83.15 (median of 60 sales, 90 days); TCGplayer market $99.03, low $72.35. PSA 9 $107 (median of 24 sales, 90 days). PSA 10 $385 (median of 30 sales, 90 days).",
+    "section": "fullart",
+    "rank": 6
+   },
+   {
+    "key": "paf-160-shiny",
+    "name": "Mimikyu",
+    "set": "Paldean Fates",
+    "group": "SV: Paldean Fates",
+    "number": "160/091",
+    "printing": "Shiny Rare",
+    "year": 2024,
+    "badges": [
+     "Shiny"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/534683_400w.jpg",
+    "tcg": {
+     "market": 49.31,
+     "low": 44.5,
+     "url": "https://www.tcgplayer.com/product/534683/pokemon-sv-paldean-fates-mimikyu-160-091"
+    },
+    "pc_path": "pokemon-paldean-fates/mimikyu-160",
+    "sales": {
+     "raw": {
+      "n": 60,
+      "days": 90,
+      "last": "2026-12-27",
+      "last_price": 51.87,
+      "total": 60,
+      "dropped": 0,
+      "median": 49.99,
+      "low": 40.82,
+      "high": 77.99,
+      "recent": [
+       [
+        "2026-12-27",
+        51.87,
+        "ebay-960246351286"
+       ],
+       [
+        "2026-12-27",
+        45.0,
+        "ebay-407458670806"
+       ],
+       [
+        "2026-12-26",
+        60.58,
+        "ebay-168902045121"
+       ],
+       [
+        "2026-12-26",
+        59.13,
+        "tcgplayer-JUCQXZJ5N0NR"
+       ],
+       [
+        "2026-12-26",
+        50.0,
+        "ebay-137472259602"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 12,
+      "days": 90,
+      "last": "2026-12-28",
+      "last_price": 81.0,
+      "total": 27,
+      "dropped": 0,
+      "median": 100.0,
+      "low": 74.86,
+      "high": 169.78,
+      "recent": [
+       [
+        "2026-12-28",
+        81.0,
+        "ebay-900185980094"
+       ],
+       [
+        "2026-12-24",
+        100.0,
+        "ebay-860253879981"
+       ],
+       [
+        "2026-12-10",
+        81.0,
+        "ebay-900137863118"
+       ],
+       [
+        "2026-12-06",
+        169.78,
+        "ebay-307317515868"
+       ],
+       [
+        "2026-12-04",
+        110.0,
+        "ebay-128187644276"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 10,
+      "days": 90,
+      "last": "2026-12-16",
+      "last_price": 600.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 600.0,
+      "low": 414.0,
+      "high": 667.2,
+      "recent": [
+       [
+        "2026-12-16",
+        600.0,
+        "ebay-117564380794"
+       ],
+       [
+        "2026-12-10",
+        610.0,
+        "ebay-128231473748"
+       ],
+       [
+        "2026-11-29",
+        414.0,
+        "ebay-128223724410"
+       ],
+       [
+        "2026-11-24",
+        600.0,
+        "ebay-920146163505"
+       ],
+       [
+        "2026-11-22",
+        595.0,
+        "ebay-168859830576"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-paldean-fates/mimikyu-160",
+    "query": "Mimikyu 160 Paldean Fates",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+160+Paldean+Fates+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+160+Paldean+Fates+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+160+Paldean+Fates+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 49.99,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 8,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 14,
+    "note": "Raw $49.99 (median of 60 sales, 90 days); TCGplayer market $49.31, low $44.50. PSA 9 $100 (median of 12 sales, 90 days). PSA 10 $600 (median of 10 sales, 90 days).",
+    "section": "fullart",
+    "rank": 7
+   },
+   {
+    "key": "lot-206-fullart",
+    "name": "Mimikyu GX",
+    "set": "Lost Thunder",
+    "group": "SM - Lost Thunder",
+    "number": "206/214",
+    "printing": "Full Art",
+    "year": 2018,
+    "badges": [
+     "Full art"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/178969_400w.jpg",
+    "tcg": {
+     "market": 143.75,
+     "low": 299.99,
+     "url": "https://www.tcgplayer.com/product/178969/pokemon-sm-lost-thunder-mimikyu-gx-full-art"
+    },
+    "pc_path": "pokemon-lost-thunder/mimikyu-gx-206",
+    "sales": {
+     "raw": {
+      "n": 41,
+      "days": 90,
+      "last": "2026-12-10",
+      "last_price": 99.0,
+      "total": 60,
+      "dropped": 2,
+      "median": 150.0,
+      "low": 71.0,
+      "high": 295.0,
+      "recent": [
+       [
+        "2026-12-10",
+        99.0,
+        "ebay-840192818533"
+       ],
+       [
+        "2026-12-09",
+        206.58,
+        "ebay-801018849783"
+       ],
+       [
+        "2026-12-05",
+        85.0,
+        "ebay-128234405580"
+       ],
+       [
+        "2026-12-04",
+        149.99,
+        "ebay-377635132169"
+       ],
+       [
+        "2026-12-02",
+        110.0,
+        "ebay-880163638705"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 9,
+      "days": 90,
+      "last": "2026-12-10",
+      "last_price": 1000.0,
+      "total": 28,
+      "dropped": 1,
+      "median": 360.0,
+      "low": 289.99,
+      "high": 500.0,
+      "recent": [
+       [
+        "2026-12-10",
+        1000.0,
+        "ebay-117550964666"
+       ],
+       [
+        "2026-12-09",
+        435.0,
+        "ebay-128239426678"
+       ],
+       [
+        "2026-12-09",
+        500.0,
+        "ebay-267867447929"
+       ],
+       [
+        "2026-12-07",
+        360.0,
+        "ebay-900151488351"
+       ],
+       [
+        "2026-11-09",
+        480.0,
+        "ebay-366793272516"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 11,
+      "days": 90,
+      "last": "2026-12-04",
+      "last_price": 3965.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 4050.0,
+      "low": 2901.0,
+      "high": 6100.0,
+      "recent": [
+       [
+        "2026-12-04",
+        3965.0,
+        "ebay-128135676071"
+       ],
+       [
+        "2026-12-01",
+        2901.0,
+        "ebay-117533556239"
+       ],
+       [
+        "2026-11-23",
+        3250.0,
+        "ebay-287727359123"
+       ],
+       [
+        "2026-11-16",
+        4200.0,
+        "ebay-900039163635"
+       ],
+       [
+        "2026-11-02",
+        3350.0,
+        "ebay-137867203116"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-lost-thunder/mimikyu-gx-206",
+    "query": "Mimikyu GX 206 Lost Thunder",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+206+Lost+Thunder+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+206+Lost+Thunder+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+206+Lost+Thunder+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 150.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": -10,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 6,
+    "note": "Raw $150 (median of 41 sales, 90 days); TCGplayer market $144, low $300. PSA 9 $360 (median of 9 sales, 90 days). PSA 10 $4,050 (median of 11 sales, 90 days).",
+    "section": "fullart",
+    "rank": 8
+   },
+   {
+    "key": "lot-226-secret",
+    "name": "Mimikyu GX",
+    "set": "Lost Thunder",
+    "group": "SM - Lost Thunder",
+    "number": "226/214",
+    "printing": "Secret Rare",
+    "year": 2018,
+    "badges": [
+     "Secret"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/178970_400w.jpg",
+    "tcg": {
+     "market": 346.9,
+     "low": 419.99,
+     "url": "https://www.tcgplayer.com/product/178970/pokemon-sm-lost-thunder-mimikyu-gx-secret"
+    },
+    "pc_path": "pokemon-lost-thunder/mimikyu-gx-226",
+    "sales": {
+     "raw": {
+      "n": 18,
+      "days": 90,
+      "last": "2026-11-13",
+      "last_price": 424.99,
+      "total": 60,
+      "dropped": 2,
+      "median": 335.0,
+      "low": 142.53,
+      "high": 560.0,
+      "recent": [
+       [
+        "2026-11-13",
+        424.99,
+        "tcgplayer-ag7poP/lL2CX"
+       ],
+       [
+        "2026-11-05",
+        429.99,
+        "ebay-206666731414"
+       ],
+       [
+        "2026-10-29",
+        280.0,
+        "ebay-920084746571"
+       ],
+       [
+        "2026-10-29",
+        465.0,
+        "ebay-137880190839"
+       ],
+       [
+        "2026-10-27",
+        100.0,
+        "ebay-198737409908"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 5,
+      "days": 90,
+      "last": "2026-12-04",
+      "last_price": 465.0,
+      "total": 22,
+      "dropped": 0,
+      "median": 393.21,
+      "low": 350.0,
+      "high": 550.0,
+      "recent": [
+       [
+        "2026-12-04",
+        465.0,
+        "ebay-137984434522"
+       ],
+       [
+        "2026-11-26",
+        393.21,
+        "ebay-227633489595"
+       ],
+       [
+        "2026-11-21",
+        385.0,
+        "ebay-128196387130"
+       ],
+       [
+        "2026-10-18",
+        350.0,
+        "ebay-168801474258"
+       ],
+       [
+        "2026-10-12",
+        550.0,
+        "ebay-189010918496"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 9,
+      "days": 90,
+      "last": "2026-11-30",
+      "last_price": 3000.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 3199.0,
+      "low": 2225.0,
+      "high": 3605.0,
+      "recent": [
+       [
+        "2026-11-30",
+        3000.0,
+        "ebay-198828279240"
+       ],
+       [
+        "2026-11-02",
+        2225.0,
+        "ebay-820300979941"
+       ],
+       [
+        "2026-10-28",
+        3199.0,
+        "pwcc-b94ac044-5715-4ba1-8577-cf3e7db0de84"
+       ],
+       [
+        "2026-10-13",
+        3199.0,
+        "pwcc-e91545b7-a156-41f2-82f9-ad1d15765731"
+       ],
+       [
+        "2026-10-12",
+        2550.0,
+        "pwcc-481debb2-56a2-4c43-8931-0ec697d86d9b"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-lost-thunder/mimikyu-gx-226",
+    "query": "Mimikyu GX 226 Lost Thunder",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+226+Lost+Thunder+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+226+Lost+Thunder+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+226+Lost+Thunder+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 335.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": -10,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 6,
+    "note": "Raw $335 (median of 18 sales, 90 days); TCGplayer market $347, low $420. PSA 9 $393 (median of 5 sales, 90 days). PSA 10 $3,199 (median of 9 sales, 90 days).",
+    "section": "fullart",
+    "rank": 9
+   },
+   {
+    "key": "teu-164-fullart",
+    "name": "Gengar & Mimikyu GX",
+    "set": "Team Up",
+    "group": "SM - Team Up",
+    "number": "164/181",
+    "printing": "Full Art",
+    "year": 2019,
+    "badges": [
+     "Full art"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/183829_400w.jpg",
+    "tcg": {
+     "market": 436.97,
+     "low": 449.99,
+     "url": "https://www.tcgplayer.com/product/183829/pokemon-sm-team-up-gengar-and-mimikyu-gx-full-art"
+    },
+    "pc_path": "pokemon-team-up/gengar-&-mimikyu-gx-164",
+    "sales": {
+     "raw": {
+      "n": 23,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 260.0,
+      "total": 43,
+      "dropped": 1,
+      "median": 350.0,
+      "low": 199.99,
+      "high": 507.44,
+      "recent": [
+       [
+        "2026-12-11",
+        260.0,
+        "ebay-840203454283"
+       ],
+       [
+        "2026-12-09",
+        458.37,
+        "tcgplayer-yrESRrzYA/0i"
+       ],
+       [
+        "2026-12-08",
+        300.0,
+        "ebay-940134471533"
+       ],
+       [
+        "2026-12-04",
+        350.0,
+        "ebay-147714284487"
+       ],
+       [
+        "2026-12-04",
+        440.0,
+        "ebay-307308811068"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 22,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 380.11,
+      "total": 28,
+      "dropped": 0,
+      "median": 491.5,
+      "low": 349.0,
+      "high": 640.0,
+      "recent": [
+       [
+        "2026-12-11",
+        380.11,
+        "ebay-960265182449"
+       ],
+       [
+        "2026-12-10",
+        415.0,
+        "ebay-801013314248"
+       ],
+       [
+        "2026-12-10",
+        420.0,
+        "ebay-900136060631"
+       ],
+       [
+        "2026-12-06",
+        405.0,
+        "ebay-287763463675"
+       ],
+       [
+        "2026-11-25",
+        525.88,
+        "ebay-307285696180"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 27,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 1450.0,
+      "total": 29,
+      "dropped": 0,
+      "median": 1780.0,
+      "low": 1282.22,
+      "high": 2500.0,
+      "recent": [
+       [
+        "2026-12-11",
+        1450.0,
+        "ebay-117563800940"
+       ],
+       [
+        "2026-12-07",
+        1500.0,
+        "ebay-860198491992"
+       ],
+       [
+        "2026-11-30",
+        1282.22,
+        "goldin-2019-pokemon-sun-moon-team-up-full-art-164-gengar-mimikyu-gx-psa-gem-m4ax91"
+       ],
+       [
+        "2026-11-30",
+        1450.0,
+        "ebay-377673546868"
+       ],
+       [
+        "2026-11-27",
+        1500.0,
+        "ebay-307303743304"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-team-up/gengar-&-mimikyu-gx-164",
+    "query": "Gengar & Mimikyu GX 164 Team Up",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+164+Team+Up+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+164+Team+Up+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+164+Team+Up+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 350.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": -10,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 6,
+    "note": "Raw $350 (median of 23 sales, 90 days); TCGplayer market $437, low $450. PSA 9 $492 (median of 22 sales, 90 days). PSA 10 $1,780 (median of 27 sales, 90 days).",
+    "section": "fullart",
+    "rank": 10
+   },
+   {
+    "key": "teu-53-gx",
+    "name": "Gengar & Mimikyu GX",
+    "set": "Team Up",
+    "group": "SM - Team Up",
+    "number": "53/181",
+    "printing": "Holo GX",
+    "year": 2019,
+    "badges": [
+     "Tag Team GX"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/183828_400w.jpg",
+    "tcg": {
+     "market": 371.63,
+     "low": 242.77,
+     "url": "https://www.tcgplayer.com/product/183828/pokemon-sm-team-up-gengar-and-mimikyu-gx"
+    },
+    "pc_path": "pokemon-team-up/gengar-&-mimikyu-gx-53",
+    "sales": {
+     "raw": {
+      "n": 32,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 300.0,
+      "total": 40,
+      "dropped": 0,
+      "median": 368.63,
+      "low": 180.0,
+      "high": 498.95,
+      "recent": [
+       [
+        "2026-12-11",
+        300.0,
+        "ebay-307327369171"
+       ],
+       [
+        "2026-12-10",
+        222.59,
+        "ebay-206677221314"
+       ],
+       [
+        "2026-12-09",
+        315.0,
+        "ebay-840203454281"
+       ],
+       [
+        "2026-12-09",
+        180.0,
+        "ebay-206752127903"
+       ],
+       [
+        "2026-12-09",
+        379.99,
+        "tcgplayer-5rjmHbyygdMF"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 26,
+      "days": 90,
+      "last": "2026-12-10",
+      "last_price": 525.0,
+      "total": 26,
+      "dropped": 0,
+      "median": 447.77,
+      "low": 300.0,
+      "high": 600.0,
+      "recent": [
+       [
+        "2026-12-10",
+        525.0,
+        "ebay-298731431001"
+       ],
+       [
+        "2026-12-10",
+        401.0,
+        "ebay-900137205509"
+       ],
+       [
+        "2026-12-08",
+        427.31,
+        "ebay-800986623970"
+       ],
+       [
+        "2026-12-08",
+        436.0,
+        "ebay-366842975383"
+       ],
+       [
+        "2026-12-07",
+        410.97,
+        "ebay-287763463635"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 25,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 2500.0,
+      "total": 29,
+      "dropped": 4,
+      "median": 2099.95,
+      "low": 1800.0,
+      "high": 2900.0,
+      "recent": [
+       [
+        "2026-12-11",
+        2500.0,
+        "ebay-377701345673"
+       ],
+       [
+        "2026-12-10",
+        2395.83,
+        "ebay-366717886780"
+       ],
+       [
+        "2026-12-09",
+        2900.0,
+        "ebay-298721320034"
+       ],
+       [
+        "2026-12-09",
+        2399.0,
+        "ebay-237225352652"
+       ],
+       [
+        "2026-12-09",
+        2350.0,
+        "ebay-960212684958"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-team-up/gengar-&-mimikyu-gx-53",
+    "query": "Gengar & Mimikyu GX 53 Team Up",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+53+Team+Up+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+53+Team+Up+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+53+Team+Up+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 368.63,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": -10,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 6,
+    "note": "Raw $369 (median of 32 sales, 90 days); TCGplayer market $372, low $243. PSA 9 $448 (median of 26 sales, 90 days). PSA 10 $2,100 (median of 25 sales, 90 days).",
+    "section": "fullart",
+    "rank": 11
+   },
+   {
+    "key": "teu-186-secret",
+    "name": "Gengar & Mimikyu GX",
+    "set": "Team Up",
+    "group": "SM - Team Up",
+    "number": "186/181",
+    "printing": "Secret Rare",
+    "year": 2019,
+    "badges": [
+     "Secret"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/183831_400w.jpg",
+    "tcg": {
+     "market": 582.18,
+     "low": 261.39,
+     "url": "https://www.tcgplayer.com/product/183831/pokemon-sm-team-up-gengar-and-mimikyu-gx-secret"
+    },
+    "pc_path": "pokemon-team-up/gengar-&-mimikyu-gx-186",
+    "sales": {
+     "raw": {
+      "n": 24,
+      "days": 90,
+      "last": "2026-12-10",
+      "last_price": 361.0,
+      "total": 47,
+      "dropped": 3,
+      "median": 395.83,
+      "low": 177.5,
+      "high": 699.99,
+      "recent": [
+       [
+        "2026-12-10",
+        361.0,
+        "ebay-128222453628"
+       ],
+       [
+        "2026-12-07",
+        130.0,
+        "ebay-900147113905"
+       ],
+       [
+        "2026-12-06",
+        177.5,
+        "ebay-960254534595"
+       ],
+       [
+        "2026-12-05",
+        620.0,
+        "ebay-820411025445"
+       ],
+       [
+        "2026-11-29",
+        566.18,
+        "tcgplayer-WwBOr46M2dgX"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 19,
+      "days": 90,
+      "last": "2026-12-09",
+      "last_price": 559.56,
+      "total": 29,
+      "dropped": 0,
+      "median": 700.0,
+      "low": 519.0,
+      "high": 1000.0,
+      "recent": [
+       [
+        "2026-12-09",
+        559.56,
+        "ebay-336925346011"
+       ],
+       [
+        "2026-12-07",
+        590.0,
+        "ebay-860207981686"
+       ],
+       [
+        "2026-11-28",
+        519.0,
+        "ebay-366833516142"
+       ],
+       [
+        "2026-11-26",
+        730.0,
+        "ebay-377662759642"
+       ],
+       [
+        "2026-11-18",
+        750.0,
+        "ebay-147685208859"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 24,
+      "days": 90,
+      "last": "2026-12-11",
+      "last_price": 2200.0,
+      "total": 29,
+      "dropped": 0,
+      "median": 2575.0,
+      "low": 1955.0,
+      "high": 3888.0,
+      "recent": [
+       [
+        "2026-12-11",
+        2200.0,
+        "ebay-900150652734"
+       ],
+       [
+        "2026-12-01",
+        1955.0,
+        "ebay-307296390965"
+       ],
+       [
+        "2026-11-21",
+        2475.0,
+        "pwcc-6ff0a755-9f50-417d-97a1-a70a6f140e38"
+       ],
+       [
+        "2026-11-17",
+        2475.0,
+        "ebay-366797057331"
+       ],
+       [
+        "2026-11-13",
+        2675.0,
+        "ebay-117516539280"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-team-up/gengar-&-mimikyu-gx-186",
+    "query": "Gengar & Mimikyu GX 186 Team Up",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+186+Team+Up+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+186+Team+Up+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+186+Team+Up+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 395.83,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": -10,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 6,
+    "note": "Raw $396 (median of 24 sales, 90 days); TCGplayer market $582, low $261. PSA 9 $700 (median of 19 sales, 90 days). PSA 10 $2,575 (median of 24 sales, 90 days).",
+    "section": "fullart",
+    "rank": 12
+   },
+   {
+    "key": "teu-165-altart",
+    "name": "Gengar & Mimikyu GX",
+    "set": "Team Up",
+    "group": "SM - Team Up",
+    "number": "165/181",
+    "printing": "Alternate Full Art",
+    "year": 2019,
+    "badges": [
+     "Alt art"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/183830_400w.jpg",
+    "tcg": {
+     "market": 2808.5,
+     "low": 2238.79,
+     "url": "https://www.tcgplayer.com/product/183830/pokemon-sm-team-up-gengar-and-mimikyu-gx-alternate-full-art"
+    },
+    "pc_path": "pokemon-team-up/gengar-&-mimikyu-gx-165",
+    "sales": {
+     "raw": {
+      "n": 18,
+      "days": 90,
+      "last": "2026-12-28",
+      "last_price": 3099.56,
+      "total": 41,
+      "dropped": 3,
+      "median": 2199.99,
+      "low": 900.0,
+      "high": 3099.56,
+      "recent": [
+       [
+        "2026-12-28",
+        3099.56,
+        "ebay-377742273464"
+       ],
+       [
+        "2026-12-27",
+        992.34,
+        "ebay-960319898011"
+       ],
+       [
+        "2026-12-24",
+        2200.0,
+        "ebay-920289930012"
+       ],
+       [
+        "2026-12-23",
+        2450.0,
+        "ebay-206774388200"
+       ],
+       [
+        "2026-12-19",
+        2800.0,
+        "ebay-206779836088"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 26,
+      "days": 90,
+      "last": "2026-12-24",
+      "last_price": 2225.0,
+      "total": 27,
+      "dropped": 1,
+      "median": 2237.5,
+      "low": 1825.0,
+      "high": 2900.0,
+      "recent": [
+       [
+        "2026-12-24",
+        2225.0,
+        "ebay-267874722616"
+       ],
+       [
+        "2026-12-21",
+        2705.0,
+        "ebay-287793902760"
+       ],
+       [
+        "2026-12-19",
+        2175.0,
+        "ebay-801032170347"
+       ],
+       [
+        "2026-12-15",
+        2250.0,
+        "ebay-336891245365"
+       ],
+       [
+        "2026-12-14",
+        2376.0,
+        "ebay-377700869472"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 29,
+      "days": 90,
+      "last": "2026-12-26",
+      "last_price": 6084.0,
+      "total": 29,
+      "dropped": 0,
+      "median": 5800.0,
+      "low": 4234.62,
+      "high": 6084.0,
+      "recent": [
+       [
+        "2026-12-26",
+        6084.0,
+        "ebay-407430943696"
+       ],
+       [
+        "2026-12-24",
+        5995.0,
+        "ebay-407451414696"
+       ],
+       [
+        "2026-12-23",
+        5900.0,
+        "ebay-920259650260"
+       ],
+       [
+        "2026-12-23",
+        5778.0,
+        "ebay-307334471127"
+       ],
+       [
+        "2026-12-21",
+        5400.0,
+        "ebay-801047612316"
+       ]
+      ]
+     }
+    },
+    "lang": "EN",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-team-up/gengar-&-mimikyu-gx-165",
+    "query": "Gengar & Mimikyu GX 165 Team Up",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+165+Team+Up+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+165+Team+Up+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+165+Team+Up+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "pop": {
+     "psa10": 2137,
+     "psa9": 1467,
+     "total": 4649,
+     "at": "2026-12-26"
+    },
+    "raw_ref": 2199.99,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": -10,
+     "era": 10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 6,
+    "note": "The grail of the line: Gengar & Mimikyu alternate full art. Raw $2,200 (median of 18 sales, 90 days); TCGplayer market $2,808, low $2,239. PSA 9 $2,238 (median of 26 sales, 90 days). PSA 10 $5,800 (median of 29 sales, 90 days). PSA pop 2,137 tens, 1,467 nines of 4,649 graded (2026-12-26).",
+    "section": "fullart",
+    "rank": 13
+   }
+  ],
+  "completist": [
+   {
+    "key": "paf-37-reverse",
+    "name": "Mimikyu",
+    "set": "Paldean Fates",
+    "group": "SV: Paldean Fates",
+    "number": "037/091",
+    "printing": "Reverse Holo",
+    "year": 2024,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/534183_400w.jpg",
+    "tcg": {
+     "market": 0.33,
+     "low": 0.1,
+     "url": "https://www.tcgplayer.com/product/534183/pokemon-sv-paldean-fates-mimikyu-037-091"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 037 Paldean Fates reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+037+Paldean+Fates+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+037+Paldean+Fates+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+037+Paldean+Fates+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.33,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20,
+     "reverse": 4
+    },
+    "score": 24,
+    "note": "Raw: TCGplayer market $0.33, low $0.10.",
+    "section": "completist",
+    "rank": 1
+   },
+   {
+    "key": "dri-87-reverse",
+    "name": "Team Rocket's Mimikyu",
+    "set": "Destined Rivals",
+    "group": "SV10: Destined Rivals",
+    "number": "087/182",
+    "printing": "Reverse Holo",
+    "year": 2025,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/630821_400w.jpg",
+    "tcg": {
+     "market": 0.35,
+     "low": 0.15,
+     "url": "https://www.tcgplayer.com/product/630821/pokemon-sv10-destined-rivals-team-rockets-mimikyu"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Team Rocket's Mimikyu 087 Destined Rivals reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.35,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20,
+     "reverse": 4
+    },
+    "score": 24,
+    "note": "Raw: TCGplayer market $0.35, low $0.15.",
+    "section": "completist",
+    "rank": 2
+   },
+   {
+    "key": "asc-97-energy",
+    "name": "Team Rocket's Mimikyu",
+    "set": "Ascended Heroes",
+    "group": "ME: Ascended Heroes",
+    "number": "097/217",
+    "printing": "Reverse Holo (Energy pattern)",
+    "year": 2026,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/677069_400w.jpg",
+    "tcg": {
+     "market": 0.43,
+     "low": 0.15,
+     "url": "https://www.tcgplayer.com/product/677069/pokemon-me-ascended-heroes-team-rockets-mimikyu-097-217-energy-symbol-pattern"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Team Rocket's Mimikyu 097 Ascended Heroes reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.43,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20,
+     "reverse": 4
+    },
+    "score": 24,
+    "note": "Raw: TCGplayer market $0.43, low $0.15.",
+    "section": "completist",
+    "rank": 3
+   },
+   {
+    "key": "pal-97-reverse",
+    "name": "Mimikyu",
+    "set": "Paldea Evolved",
+    "group": "SV02: Paldea Evolved",
+    "number": "097/193",
+    "printing": "Reverse Holo",
+    "year": 2023,
+    "badges": [
+     "Reverse holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/497512_400w.jpg",
+    "tcg": {
+     "market": 0.46,
+     "low": 0.08,
+     "url": "https://www.tcgplayer.com/product/497512/pokemon-sv02-paldea-evolved-mimikyu"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 097 Paldea Evolved reverse holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Paldea+Evolved+reverse+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Paldea+Evolved+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Paldea+Evolved+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.46,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20,
+     "reverse": 4
+    },
+    "score": 24,
+    "note": "Raw: TCGplayer market $0.46, low $0.08.",
+    "section": "completist",
+    "rank": 4
+   },
+   {
+    "key": "asc-97-normal",
+    "name": "Team Rocket's Mimikyu",
+    "set": "Ascended Heroes",
+    "group": "ME: Ascended Heroes",
+    "number": "097/217",
+    "printing": "Normal",
+    "year": 2026,
+    "badges": [],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/675909_400w.jpg",
+    "tcg": {
+     "market": 0.19,
+     "low": 0.01,
+     "url": "https://www.tcgplayer.com/product/675909/pokemon-me-ascended-heroes-team-rockets-mimikyu-097-217"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Team Rocket's Mimikyu 097 Ascended Heroes",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.19,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $0.19, low $0.01.",
+    "section": "completist",
+    "rank": 5
+   },
+   {
+    "key": "dri-87-normal",
+    "name": "Team Rocket's Mimikyu",
+    "set": "Destined Rivals",
+    "group": "SV10: Destined Rivals",
+    "number": "087/182",
+    "printing": "Normal",
+    "year": 2025,
+    "badges": [],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/630821_400w.jpg",
+    "tcg": {
+     "market": 0.21,
+     "low": 0.01,
+     "url": "https://www.tcgplayer.com/product/630821/pokemon-sv10-destined-rivals-team-rockets-mimikyu"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Team Rocket's Mimikyu 087 Destined Rivals",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+087+Destined+Rivals+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.21,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $0.21, low $0.01.",
+    "section": "completist",
+    "rank": 6
+   },
+   {
+    "key": "pfl-42-normal",
+    "name": "Mimikyu",
+    "set": "Phantasmal Flames",
+    "group": "ME02: Phantasmal Flames",
+    "number": "042/094",
+    "printing": "Normal",
+    "year": 2025,
+    "badges": [],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/662197_400w.jpg",
+    "tcg": {
+     "market": 0.24,
+     "low": 0.01,
+     "url": "https://www.tcgplayer.com/product/662197/pokemon-me02-phantasmal-flames-mimikyu"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 042 Phantasmal Flames",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+042+Phantasmal+Flames+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+042+Phantasmal+Flames+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+042+Phantasmal+Flames+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.24,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $0.24, low $0.01.",
+    "section": "completist",
+    "rank": 7
+   },
+   {
+    "key": "tot23-97-normal",
+    "name": "Mimikyu",
+    "set": "Trick or Trade 2023",
+    "group": "Trick or Trade BOOster Bundle 2023",
+    "number": "097/193",
+    "printing": "Normal (Trick or Trade)",
+    "year": 2023,
+    "badges": [
+     "Stamped"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/515672_400w.jpg",
+    "tcg": {
+     "market": 0.29,
+     "low": 0.1,
+     "url": "https://www.tcgplayer.com/product/515672/pokemon-trick-or-trade-booster-bundle-2023-mimikyu"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 097 Trick or Trade 2023",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Trick+or+Trade+2023+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Trick+or+Trade+2023+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Trick+or+Trade+2023+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.29,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $0.29, low $0.10.",
+    "section": "completist",
+    "rank": 8
+   },
+   {
+    "key": "paf-37-holo",
+    "name": "Mimikyu",
+    "set": "Paldean Fates",
+    "group": "SV: Paldean Fates",
+    "number": "037/091",
+    "printing": "Holo",
+    "year": 2024,
+    "badges": [
+     "Holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/534183_400w.jpg",
+    "tcg": {
+     "market": 0.29,
+     "low": 0.03,
+     "url": "https://www.tcgplayer.com/product/534183/pokemon-sv-paldean-fates-mimikyu-037-091"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 037 Paldean Fates",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+037+Paldean+Fates+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+037+Paldean+Fates+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+037+Paldean+Fates+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.29,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $0.29, low $0.03.",
+    "section": "completist",
+    "rank": 9
+   },
+   {
+    "key": "tot23-97-holo",
+    "name": "Mimikyu",
+    "set": "Trick or Trade 2023",
+    "group": "Trick or Trade BOOster Bundle 2023",
+    "number": "097/193",
+    "printing": "Holo (Trick or Trade)",
+    "year": 2023,
+    "badges": [
+     "Holo",
+     "Stamped"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/515672_400w.jpg",
+    "tcg": {
+     "market": 0.33,
+     "low": 0.05,
+     "url": "https://www.tcgplayer.com/product/515672/pokemon-trick-or-trade-booster-bundle-2023-mimikyu"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 097 Trick or Trade 2023",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Trick+or+Trade+2023+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Trick+or+Trade+2023+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Trick+or+Trade+2023+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.33,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $0.33, low $0.05.",
+    "section": "completist",
+    "rank": 10
+   },
+   {
+    "key": "pal-97-holo",
+    "name": "Mimikyu",
+    "set": "Paldea Evolved",
+    "group": "SV02: Paldea Evolved",
+    "number": "097/193",
+    "printing": "Holo",
+    "year": 2023,
+    "badges": [
+     "Holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/497512_400w.jpg",
+    "tcg": {
+     "market": 0.36,
+     "low": 0.1,
+     "url": "https://www.tcgplayer.com/product/497512/pokemon-sv02-paldea-evolved-mimikyu"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 097 Paldea Evolved",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Paldea+Evolved+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Paldea+Evolved+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Paldea+Evolved+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.36,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $0.36, low $0.10.",
+    "section": "completist",
+    "rank": 11
+   },
+   {
+    "key": "asc-97-cosmos",
+    "name": "Team Rocket's Mimikyu",
+    "set": "Ascended Heroes",
+    "group": "Blister Exclusives",
+    "number": "097/217",
+    "printing": "Cosmos Holo (blister)",
+    "year": 2026,
+    "badges": [
+     "Cosmos holo"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/714066_400w.jpg",
+    "tcg": {
+     "market": 0.68,
+     "low": 0.25,
+     "url": "https://www.tcgplayer.com/product/714066/pokemon-blister-exclusives-team-rockets-mimikyu-097-217-cosmos-holo"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Team Rocket's Mimikyu 097 Ascended Heroes cosmos holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+cosmos+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+cosmos+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Team+Rocket%27s+Mimikyu+097+Ascended+Heroes+cosmos+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.68,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $0.68, low $0.25.",
+    "section": "completist",
+    "rank": 12
+   },
+   {
+    "key": "tot24-37-cosmos",
+    "name": "Mimikyu",
+    "set": "Trick or Trade 2024",
+    "group": "Trick or Trade BOOster Bundle 2024",
+    "number": "037/091",
+    "printing": "Cosmos Holo (Trick or Trade)",
+    "year": 2024,
+    "badges": [
+     "Cosmos holo",
+     "Stamped"
+    ],
+    "img": "https://tcgplayer-cdn.tcgplayer.com/product/569227_400w.jpg",
+    "tcg": {
+     "market": 0.87,
+     "low": 0.25,
+     "url": "https://www.tcgplayer.com/product/569227/pokemon-trick-or-trade-booster-bundle-2024-mimikyu-037-091-cosmos-holo"
+    },
+    "pc_path": null,
+    "sales": {},
+    "lang": "EN",
+    "query": "Mimikyu 037 Trick or Trade 2024 cosmos holo",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+037+Trick+or+Trade+2024+cosmos+holo+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+037+Trick+or+Trade+2024+cosmos+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+037+Trick+or+Trade+2024+cosmos+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 0.87,
+    "raw_src": "tcgplayer",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw: TCGplayer market $0.87, low $0.25.",
+    "section": "completist",
+    "rank": 13
+   }
+  ],
+  "japanese": [
+   {
+    "key": "jp-shiny-treasure-ex-mimikyu-265",
+    "name": "Mimikyu",
+    "set": "Japanese Shiny Treasure ex",
+    "group": "Japanese Shiny Treasure ex",
+    "number": "265",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/3oso2dlnjvkoawsv/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-shiny-treasure-ex/mimikyu-265",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-shiny-treasure-ex/mimikyu-265",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 14,
+      "days": 90,
+      "last": "2026-10-29",
+      "last_price": 19.9,
+      "total": 30,
+      "dropped": 0,
+      "median": 19.89,
+      "low": 15.0,
+      "high": 28.49,
+      "recent": [
+       [
+        "2026-10-29",
+        19.9,
+        "ebay-117488836453"
+       ],
+       [
+        "2026-10-29",
+        15.0,
+        "ebay-137871711574"
+       ],
+       [
+        "2026-10-22",
+        27.95,
+        "ebay-257724270956"
+       ],
+       [
+        "2026-10-22",
+        18.59,
+        "ebay-377539432049"
+       ],
+       [
+        "2026-10-16",
+        18.99,
+        "ebay-168785051984"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 10,
+      "days": 365,
+      "last": "2026-11-08",
+      "last_price": 20.0,
+      "total": 16,
+      "dropped": 0,
+      "median": 23.25,
+      "low": 12.0,
+      "high": 36.9,
+      "recent": [
+       [
+        "2026-11-08",
+        20.0,
+        "ebay-287712938250"
+       ],
+       [
+        "2026-10-28",
+        35.0,
+        "ebay-307252102204"
+       ],
+       [
+        "2026-06-07",
+        20.5,
+        "ebay-366451037336"
+       ],
+       [
+        "2026-05-28",
+        36.9,
+        "ebay-168193511422"
+       ],
+       [
+        "2026-05-02",
+        31.0,
+        "ebay-137259278499"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 11,
+      "days": 90,
+      "last": "2026-11-10",
+      "last_price": 120.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 100.0,
+      "low": 79.2,
+      "high": 162.08,
+      "recent": [
+       [
+        "2026-11-10",
+        120.0,
+        "ebay-800843425133"
+       ],
+       [
+        "2026-11-05",
+        162.08,
+        "ebay-336869949027"
+       ],
+       [
+        "2026-11-05",
+        127.9,
+        "ebay-920052508547"
+       ],
+       [
+        "2026-11-05",
+        89.99,
+        "ebay-900049244390"
+       ],
+       [
+        "2026-11-04",
+        79.2,
+        "ebay-800845100471"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu 265 Shiny Treasure ex Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+265+Shiny+Treasure+ex+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+265+Shiny+Treasure+ex+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+265+Shiny+Treasure+ex+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 19.89,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 26,
+    "note": "Raw $19.89 (median of 14 sales, 90 days). PSA 9 $23.25 (median of 10 sales, 365 days). PSA 10 $100 (median of 11 sales, 90 days).",
+    "section": "japanese",
+    "rank": 1
+   },
+   {
+    "key": "jp-alolan-moonlight-mimikyu-20",
+    "name": "Mimikyu",
+    "set": "Japanese Alolan Moonlight",
+    "group": "Japanese Alolan Moonlight",
+    "number": "20",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/lqmojeou7auzkp3b/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-alolan-moonlight/mimikyu-20",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-alolan-moonlight/mimikyu-20",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 8,
+      "days": 90,
+      "last": "2026-11-11",
+      "last_price": 4.38,
+      "total": 30,
+      "dropped": 4,
+      "median": 19.95,
+      "low": 10.99,
+      "high": 23.99,
+      "recent": [
+       [
+        "2026-11-11",
+        4.38,
+        "ebay-178416960261"
+       ],
+       [
+        "2026-11-05",
+        1.75,
+        "ebay-800853285510"
+       ],
+       [
+        "2026-11-04",
+        19.95,
+        "ebay-257782239583"
+       ],
+       [
+        "2026-11-03",
+        19.95,
+        "ebay-257782239585"
+       ],
+       [
+        "2026-10-31",
+        19.95,
+        "ebay-257782240199"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 5,
+      "days": 90,
+      "last": "2026-11-02",
+      "last_price": 36.0,
+      "total": 13,
+      "dropped": 1,
+      "median": 36.0,
+      "low": 21.0,
+      "high": 39.99,
+      "recent": [
+       [
+        "2026-11-02",
+        36.0,
+        "ebay-900028180104"
+       ],
+       [
+        "2026-10-26",
+        36.51,
+        "ebay-117462947790"
+       ],
+       [
+        "2026-10-24",
+        159.95,
+        "ebay-117398094709"
+       ],
+       [
+        "2026-10-19",
+        29.76,
+        "ebay-117456733429"
+       ],
+       [
+        "2026-10-14",
+        39.99,
+        "ebay-117462508886"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 12,
+      "days": 90,
+      "last": "2026-11-11",
+      "last_price": 250.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 321.49,
+      "low": 250.0,
+      "high": 368.77,
+      "recent": [
+       [
+        "2026-11-11",
+        250.0,
+        "ebay-366800859233"
+       ],
+       [
+        "2026-11-05",
+        317.99,
+        "ebay-820259782255"
+       ],
+       [
+        "2026-11-01",
+        349.99,
+        "ebay-117491937502"
+       ],
+       [
+        "2026-10-28",
+        349.99,
+        "ebay-900042096421"
+       ],
+       [
+        "2026-10-21",
+        350.0,
+        "ebay-298729519196"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu 20 Alolan Moonlight Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+20+Alolan+Moonlight+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+20+Alolan+Moonlight+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+20+Alolan+Moonlight+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 19.95,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 26,
+    "note": "Raw $19.95 (median of 8 sales, 90 days). PSA 9 $36.00 (median of 5 sales, 90 days). PSA 10 $321 (median of 12 sales, 90 days).",
+    "section": "japanese",
+    "rank": 2
+   },
+   {
+    "key": "jp-promo-mimikyu-156sv-p",
+    "name": "Mimikyu",
+    "set": "Japanese Promo",
+    "group": "Japanese Promo",
+    "number": "156/SV-P",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/qji4tw7wwcje7p7e/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-promo/mimikyu-156sv-p",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-promo/mimikyu-156sv-p",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 6,
+      "days": 90,
+      "last": "2026-11-07",
+      "last_price": 11.95,
+      "total": 30,
+      "dropped": 0,
+      "median": 11.27,
+      "low": 9.99,
+      "high": 14.99,
+      "recent": [
+       [
+        "2026-11-07",
+        11.95,
+        "ebay-267822407348"
+       ],
+       [
+        "2026-11-04",
+        11.95,
+        "ebay-267822407347"
+       ],
+       [
+        "2026-10-29",
+        9.99,
+        "ebay-227575153444"
+       ],
+       [
+        "2026-10-21",
+        14.99,
+        "ebay-267793920655"
+       ],
+       [
+        "2026-10-16",
+        9.99,
+        "ebay-358827512293"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 0
+     },
+     "psa10": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-07-29",
+      "last_price": 150.0,
+      "total": 2,
+      "thin": true,
+      "recent": [
+       [
+        "2026-07-29",
+        150.0,
+        "ebay-318495039300"
+       ],
+       [
+        "2026-05-07",
+        101.65,
+        "ebay-157470081697"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu 156/SV-P Promo Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+156%2FSV-P+Promo+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+156%2FSV-P+Promo+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+156%2FSV-P+Promo+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 11.27,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 20
+    },
+    "score": 20,
+    "note": "Raw $11.27 (median of 6 sales, 90 days). PSA 10 thin: last sale $150 on 2026-07-29.",
+    "section": "japanese",
+    "rank": 3
+   },
+   {
+    "key": "jp-dream-league-mimikyu-58",
+    "name": "Mimikyu",
+    "set": "Japanese Dream League",
+    "group": "Japanese Dream League",
+    "number": "58",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/fkqcnijmcjkwo6ne/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-dream-league/mimikyu-58",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-dream-league/mimikyu-58",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 9,
+      "days": 90,
+      "last": "2026-11-09",
+      "last_price": 39.99,
+      "total": 30,
+      "dropped": 0,
+      "median": 50.0,
+      "low": 39.99,
+      "high": 67.99,
+      "recent": [
+       [
+        "2026-11-09",
+        39.99,
+        "ebay-407079666485"
+       ],
+       [
+        "2026-10-29",
+        45.0,
+        "ebay-237118030008"
+       ],
+       [
+        "2026-10-28",
+        55.0,
+        "ebay-860034685685"
+       ],
+       [
+        "2026-10-25",
+        52.69,
+        "ebay-168540042302"
+       ],
+       [
+        "2026-10-24",
+        50.0,
+        "ebay-227572958742"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 14,
+      "days": 365,
+      "last": "2026-11-11",
+      "last_price": 71.24,
+      "total": 24,
+      "dropped": 1,
+      "median": 71.24,
+      "low": 32.0,
+      "high": 128.0,
+      "recent": [
+       [
+        "2026-11-11",
+        71.24,
+        "ebay-157482766816"
+       ],
+       [
+        "2026-11-07",
+        79.99,
+        "ebay-800682462970"
+       ],
+       [
+        "2026-11-04",
+        87.09,
+        "ebay-820146581775"
+       ],
+       [
+        "2026-09-12",
+        72.09,
+        "ebay-407052964737"
+       ],
+       [
+        "2026-08-16",
+        67.97,
+        "ebay-287511099229"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 16,
+      "days": 90,
+      "last": "2026-11-12",
+      "last_price": 138.0,
+      "total": 30,
+      "dropped": 1,
+      "median": 169.47,
+      "low": 117.5,
+      "high": 201.08,
+      "recent": [
+       [
+        "2026-11-12",
+        138.0,
+        "ebay-800898167605"
+       ],
+       [
+        "2026-11-09",
+        117.5,
+        "ebay-327434276389"
+       ],
+       [
+        "2026-11-09",
+        125.0,
+        "ebay-900053919867"
+       ],
+       [
+        "2026-11-02",
+        180.0,
+        "ebay-800868281671"
+       ],
+       [
+        "2026-10-26",
+        199.0,
+        "ebay-307235040873"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu 58 Dream League Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Dream+League+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Dream+League+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+58+Dream+League+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 50.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 8,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 14,
+    "note": "Raw $50.00 (median of 9 sales, 90 days). PSA 9 $71.24 (median of 14 sales, 365 days). PSA 10 $169 (median of 16 sales, 90 days).",
+    "section": "japanese",
+    "rank": 4
+   },
+   {
+    "key": "jp-fairy-rise-mimikyu-gx-38",
+    "name": "Mimikyu GX",
+    "set": "Japanese Fairy Rise",
+    "group": "Japanese Fairy Rise",
+    "number": "38",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/bb27wiekkjpfztsz/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-fairy-rise/mimikyu-gx-38",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-fairy-rise/mimikyu-gx-38",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 8,
+      "days": 90,
+      "last": "2026-11-14",
+      "last_price": 23.5,
+      "total": 30,
+      "dropped": 0,
+      "median": 22.32,
+      "low": 14.03,
+      "high": 26.99,
+      "recent": [
+       [
+        "2026-11-14",
+        23.5,
+        "ebay-880106947346"
+       ],
+       [
+        "2026-11-12",
+        25.0,
+        "ebay-366579525158"
+       ],
+       [
+        "2026-11-08",
+        23.99,
+        "ebay-920115558305"
+       ],
+       [
+        "2026-11-04",
+        17.41,
+        "ebay-327414375359"
+       ],
+       [
+        "2026-10-11",
+        26.99,
+        "ebay-117416887249"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-06-07",
+      "last_price": 74.99,
+      "total": 4,
+      "thin": true,
+      "recent": [
+       [
+        "2026-06-07",
+        74.99,
+        "ebay-358602476638"
+       ],
+       [
+        "2026-01-05",
+        42.0,
+        "ebay-136502391658"
+       ],
+       [
+        "2025-09-06",
+        40.0,
+        "ebay-157258981404"
+       ],
+       [
+        "2024-12-16",
+        16.89,
+        "ebay-326365136203"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 6,
+      "days": 90,
+      "last": "2026-11-04",
+      "last_price": 181.73,
+      "total": 30,
+      "dropped": 0,
+      "median": 188.91,
+      "low": 140.0,
+      "high": 229.99,
+      "recent": [
+       [
+        "2026-11-04",
+        181.73,
+        "ebay-407300529654"
+       ],
+       [
+        "2026-10-30",
+        229.95,
+        "ebay-307052398758"
+       ],
+       [
+        "2026-10-27",
+        140.0,
+        "ebay-800821973817"
+       ],
+       [
+        "2026-10-06",
+        196.09,
+        "ebay-800475191985"
+       ],
+       [
+        "2026-10-05",
+        149.95,
+        "ebay-298637301271"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu GX 38 Fairy Rise Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+38+Fairy+Rise+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+38+Fairy+Rise+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+38+Fairy+Rise+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 22.32,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 8,
+     "psa10": 3
+    },
+    "score": 11,
+    "note": "Raw $22.32 (median of 8 sales, 90 days). PSA 9 thin: last sale $74.99 on 2026-06-07. PSA 10 $189 (median of 6 sales, 90 days).",
+    "section": "japanese",
+    "rank": 5
+   },
+   {
+    "key": "jp-single-strike-master-mimikyu-v-73",
+    "name": "Mimikyu V",
+    "set": "Japanese Single Strike Master",
+    "group": "Japanese Single Strike Master",
+    "number": "73",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/hwlmszmdf7jymcc3/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-single-strike-master/mimikyu-v-73",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-single-strike-master/mimikyu-v-73",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 30,
+      "days": 365,
+      "last": "2026-10-29",
+      "last_price": 34.95,
+      "total": 30,
+      "dropped": 0,
+      "median": 22.98,
+      "low": 13.5,
+      "high": 36.99,
+      "recent": [
+       [
+        "2026-10-29",
+        34.95,
+        "ebay-298502273451"
+       ],
+       [
+        "2026-09-23",
+        36.99,
+        "ebay-158233879127"
+       ],
+       [
+        "2026-08-24",
+        27.0,
+        "ebay-236638021984"
+       ],
+       [
+        "2026-08-14",
+        27.08,
+        "ebay-168573058435"
+       ],
+       [
+        "2026-08-11",
+        22.99,
+        "ebay-334019438108"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-10-16",
+      "last_price": 119.0,
+      "total": 7,
+      "thin": true,
+      "recent": [
+       [
+        "2026-10-16",
+        119.0,
+        "pwcc-24a76df6-4f7b-4668-848a-66caa27a2295"
+       ],
+       [
+        "2026-09-10",
+        124.99,
+        "ebay-117160546519"
+       ],
+       [
+        "2025-11-04",
+        44.44,
+        "ebay-236318560771"
+       ],
+       [
+        "2025-07-03",
+        25.96,
+        "ebay-388649251400"
+       ],
+       [
+        "2025-06-08",
+        48.29,
+        "ebay-388412531874"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 5,
+      "days": 90,
+      "last": "2026-10-26",
+      "last_price": 118.5,
+      "total": 30,
+      "dropped": 0,
+      "median": 150.0,
+      "low": 118.5,
+      "high": 179.0,
+      "recent": [
+       [
+        "2026-10-26",
+        118.5,
+        "ebay-800789454143"
+       ],
+       [
+        "2026-10-25",
+        179.0,
+        "pwcc-76c4844e-0285-4f27-9ad4-c6376da3bc6d"
+       ],
+       [
+        "2026-10-25",
+        150.0,
+        "ebay-267800258243"
+       ],
+       [
+        "2026-10-18",
+        179.0,
+        "pwcc-788d2ce6-b6e9-4e9c-94b7-543c7611ea27"
+       ],
+       [
+        "2026-10-06",
+        150.0,
+        "ebay-298571521062"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu V 73 Single Strike Master Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+73+Single+Strike+Master+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+73+Single+Strike+Master+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+73+Single+Strike+Master+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 22.98,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 8,
+     "psa10": 3
+    },
+    "score": 11,
+    "note": "Raw $22.98 (median of 30 sales, 365 days). PSA 9 thin: last sale $119 on 2026-10-16. PSA 10 $150 (median of 5 sales, 90 days).",
+    "section": "japanese",
+    "rank": 6
+   },
+   {
+    "key": "jp-promo-mimikyu-294sm-p",
+    "name": "Mimikyu",
+    "set": "Japanese Promo",
+    "group": "Japanese Promo",
+    "number": "294/SM-P",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/x6np74anrvfxezip/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-promo/mimikyu-294sm-p",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-promo/mimikyu-294sm-p",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 10,
+      "days": 90,
+      "last": "2026-10-31",
+      "last_price": 27.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 28.49,
+      "low": 21.04,
+      "high": 58.37,
+      "recent": [
+       [
+        "2026-10-31",
+        27.0,
+        "ebay-820289684694"
+       ],
+       [
+        "2026-10-29",
+        58.37,
+        "ebay-186048102927"
+       ],
+       [
+        "2026-10-27",
+        27.99,
+        "ebay-407317454510"
+       ],
+       [
+        "2026-10-26",
+        27.0,
+        "ebay-820184469566"
+       ],
+       [
+        "2026-10-25",
+        28.99,
+        "ebay-407277228470"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-07-20",
+      "last_price": 160.0,
+      "total": 3,
+      "thin": true,
+      "recent": [
+       [
+        "2026-07-20",
+        160.0,
+        "ebay-146818195364"
+       ],
+       [
+        "2026-01-24",
+        110.0,
+        "ebay-317767912245"
+       ],
+       [
+        "2025-03-15",
+        74.99,
+        "ebay-305826216097"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 5,
+      "days": 365,
+      "last": "2026-05-18",
+      "last_price": 375.0,
+      "total": 5,
+      "dropped": 0,
+      "median": 305.0,
+      "low": 242.5,
+      "high": 375.0,
+      "recent": [
+       [
+        "2026-05-18",
+        375.0,
+        "ebay-298223119920"
+       ],
+       [
+        "2026-03-29",
+        330.0,
+        "ebay-116980160590"
+       ],
+       [
+        "2026-03-28",
+        242.5,
+        "ebay-117096335763"
+       ],
+       [
+        "2026-03-08",
+        247.5,
+        "ebay-287167053788"
+       ],
+       [
+        "2026-02-05",
+        305.0,
+        "ebay-306733930300"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu 294/SM-P Promo Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+294%2FSM-P+Promo+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+294%2FSM-P+Promo+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+294%2FSM-P+Promo+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 28.49,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 8,
+     "psa10": 3
+    },
+    "score": 11,
+    "note": "Raw $28.49 (median of 10 sales, 90 days). PSA 9 thin: last sale $160 on 2026-07-20. PSA 10 $305 (median of 5 sales, 365 days).",
+    "section": "japanese",
+    "rank": 7
+   },
+   {
+    "key": "jp-vmax-climax-mimikyu-v-233",
+    "name": "Mimikyu V",
+    "set": "Japanese VMAX Climax",
+    "group": "Japanese VMAX Climax",
+    "number": "233",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/ddhwp3isuzepjoxz/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-vmax-climax/mimikyu-v-233",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-vmax-climax/mimikyu-v-233",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 17,
+      "days": 90,
+      "last": "2026-11-13",
+      "last_price": 60.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 58.62,
+      "low": 45.0,
+      "high": 67.5,
+      "recent": [
+       [
+        "2026-11-13",
+        60.0,
+        "ebay-960120073731"
+       ],
+       [
+        "2026-11-13",
+        49.99,
+        "ebay-327446738345"
+       ],
+       [
+        "2026-11-11",
+        59.54,
+        "ebay-407214952921"
+       ],
+       [
+        "2026-11-08",
+        54.99,
+        "ebay-406940250112"
+       ],
+       [
+        "2026-11-06",
+        54.97,
+        "ebay-147667484687"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 6,
+      "days": 90,
+      "last": "2026-11-04",
+      "last_price": 55.0,
+      "total": 24,
+      "dropped": 0,
+      "median": 62.5,
+      "low": 49.99,
+      "high": 85.0,
+      "recent": [
+       [
+        "2026-11-04",
+        55.0,
+        "ebay-307262702154"
+       ],
+       [
+        "2026-10-25",
+        74.99,
+        "ebay-278176119715"
+       ],
+       [
+        "2026-10-22",
+        85.0,
+        "ebay-157920130172"
+       ],
+       [
+        "2026-10-22",
+        70.0,
+        "ebay-398385984818"
+       ],
+       [
+        "2026-10-19",
+        49.99,
+        "ebay-117467049695"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 20,
+      "days": 90,
+      "last": "2026-11-12",
+      "last_price": 124.5,
+      "total": 29,
+      "dropped": 0,
+      "median": 159.25,
+      "low": 120.5,
+      "high": 240.0,
+      "recent": [
+       [
+        "2026-11-12",
+        124.5,
+        "ebay-307264159377"
+       ],
+       [
+        "2026-11-10",
+        171.0,
+        "ebay-287644320674"
+       ],
+       [
+        "2026-11-08",
+        160.81,
+        "ebay-227599202573"
+       ],
+       [
+        "2026-11-08",
+        157.5,
+        "ebay-117486910418"
+       ],
+       [
+        "2026-11-07",
+        202.5,
+        "ebay-377613078852"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu V 233 VMAX Climax Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+233+VMAX+Climax+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+233+VMAX+Climax+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+233+VMAX+Climax+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 58.62,
+    "raw_src": "sales",
+    "score_parts": {
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 6,
+    "note": "Raw $58.62 (median of 17 sales, 90 days). PSA 9 $62.50 (median of 6 sales, 90 days). PSA 10 $159 (median of 20 sales, 90 days).",
+    "section": "japanese",
+    "rank": 8
+   },
+   {
+    "key": "jp-fairy-rise-mimikyu-gx-54",
+    "name": "Mimikyu GX",
+    "set": "Japanese Fairy Rise",
+    "group": "Japanese Fairy Rise",
+    "number": "54",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/biss6v5zrzhhg2z5/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-fairy-rise/mimikyu-gx-54",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-fairy-rise/mimikyu-gx-54",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 11,
+      "days": 90,
+      "last": "2026-11-04",
+      "last_price": 67.45,
+      "total": 30,
+      "dropped": 0,
+      "median": 67.45,
+      "low": 48.0,
+      "high": 75.99,
+      "recent": [
+       [
+        "2026-11-04",
+        67.45,
+        "ebay-186769719477"
+       ],
+       [
+        "2026-11-04",
+        63.59,
+        "ebay-307112543806"
+       ],
+       [
+        "2026-10-30",
+        69.39,
+        "ebay-820140364461"
+       ],
+       [
+        "2026-10-28",
+        69.99,
+        "ebay-397467497859"
+       ],
+       [
+        "2026-10-26",
+        75.99,
+        "ebay-168720620142"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 7,
+      "days": 365,
+      "last": "2026-07-19",
+      "last_price": 42.9,
+      "total": 13,
+      "dropped": 0,
+      "median": 55.0,
+      "low": 42.9,
+      "high": 100.89,
+      "recent": [
+       [
+        "2026-07-19",
+        42.9,
+        "ebay-287442123689"
+       ],
+       [
+        "2026-06-20",
+        100.89,
+        "ebay-227376755815"
+       ],
+       [
+        "2026-06-14",
+        57.08,
+        "ebay-177751871553"
+       ],
+       [
+        "2026-05-25",
+        55.0,
+        "ebay-287349396982"
+       ],
+       [
+        "2026-05-15",
+        57.77,
+        "ebay-178021291920"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 12,
+      "days": 365,
+      "last": "2026-10-16",
+      "last_price": 520.95,
+      "total": 29,
+      "dropped": 3,
+      "median": 183.15,
+      "low": 107.55,
+      "high": 399.99,
+      "recent": [
+       [
+        "2026-10-16",
+        520.95,
+        "ebay-237074645815"
+       ],
+       [
+        "2026-10-14",
+        524.95,
+        "ebay-188744259771"
+       ],
+       [
+        "2026-10-06",
+        668.31,
+        "ebay-800534920053"
+       ],
+       [
+        "2026-08-31",
+        213.5,
+        "ebay-298605405577"
+       ],
+       [
+        "2026-08-01",
+        316.85,
+        "ebay-267689372011"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu GX 54 Fairy Rise Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+54+Fairy+Rise+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+54+Fairy+Rise+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+54+Fairy+Rise+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 67.45,
+    "raw_src": "sales",
+    "score_parts": {
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 6,
+    "note": "Raw $67.45 (median of 11 sales, 90 days). PSA 9 $55.00 (median of 7 sales, 365 days). PSA 10 $183 (median of 12 sales, 365 days).",
+    "section": "japanese",
+    "rank": 9
+   },
+   {
+    "key": "jp-tag-bolt-gengar-and-mimikyu-gx-38",
+    "name": "Gengar & Mimikyu GX",
+    "set": "Japanese Tag Bolt",
+    "group": "Japanese Tag Bolt",
+    "number": "38",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/71f8d042d7e363a449b0c0171253b9e232e4e05e998c8e88602aebf5fd9f0626/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-tag-bolt/gengar-&-mimikyu-gx-38",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-tag-bolt/gengar-&-mimikyu-gx-38",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 1,
+      "days": 365,
+      "last": "2026-11-06",
+      "last_price": 113.99,
+      "total": 1,
+      "thin": true,
+      "recent": [
+       [
+        "2026-11-06",
+        113.99,
+        "ebay-227585238775"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 30,
+      "days": 90,
+      "last": "2026-11-14",
+      "last_price": 150.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 131.5,
+      "low": 100.0,
+      "high": 224.46,
+      "recent": [
+       [
+        "2026-11-14",
+        150.0,
+        "ebay-117506341157"
+       ],
+       [
+        "2026-11-11",
+        126.75,
+        "ebay-198786408441"
+       ],
+       [
+        "2026-11-11",
+        100.0,
+        "pwcc-ae30ab0c-c9f5-4cf9-ae1a-e7f61afdff1b"
+       ],
+       [
+        "2026-11-09",
+        145.0,
+        "ebay-117510078044"
+       ],
+       [
+        "2026-11-08",
+        224.46,
+        "ebay-227518201833"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 29,
+      "days": 90,
+      "last": "2026-11-12",
+      "last_price": 598.0,
+      "total": 29,
+      "dropped": 0,
+      "median": 430.0,
+      "low": 285.0,
+      "high": 685.0,
+      "recent": [
+       [
+        "2026-11-12",
+        598.0,
+        "ebay-800877396622"
+       ],
+       [
+        "2026-11-12",
+        544.0,
+        "ebay-117502510312"
+       ],
+       [
+        "2026-11-11",
+        437.1,
+        "ebay-377618531231"
+       ],
+       [
+        "2026-11-11",
+        548.0,
+        "ebay-307261803761"
+       ],
+       [
+        "2026-11-10",
+        399.95,
+        "ebay-188579131098"
+       ]
+      ]
+     }
+    },
+    "query": "Gengar & Mimikyu GX 38 Tag Bolt Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+38+Tag+Bolt+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+38+Tag+Bolt+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+38+Tag+Bolt+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": null,
+    "raw_src": null,
+    "score_parts": {
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": 6,
+    "note": "Raw thin: last sale $114 on 2026-11-06. PSA 9 $132 (median of 30 sales, 90 days). PSA 10 $430 (median of 29 sales, 90 days).",
+    "section": "japanese",
+    "rank": 10
+   },
+   {
+    "key": "jp-promo-mimikyu-289sm-p",
+    "name": "Mimikyu",
+    "set": "Japanese Promo",
+    "group": "Japanese Promo",
+    "number": "289/SM-P",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/r6lwxt4acnirw7gn/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-promo/mimikyu-289sm-p",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-promo/mimikyu-289sm-p",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 17,
+      "days": 365,
+      "last": "2026-12-08",
+      "last_price": 7920.0,
+      "total": 29,
+      "dropped": 1,
+      "median": 6600.0,
+      "low": 3999.99,
+      "high": 11000.0,
+      "recent": [
+       [
+        "2026-12-08",
+        7920.0,
+        "ebay-366864472463"
+       ],
+       [
+        "2026-11-20",
+        5100.0,
+        "ebay-960191196075"
+       ],
+       [
+        "2026-11-04",
+        7000.0,
+        "ebay-206673243181"
+       ],
+       [
+        "2026-09-25",
+        7777.77,
+        "ebay-202763921100"
+       ],
+       [
+        "2026-08-13",
+        8506.04,
+        "ebay-278256763223"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 11,
+      "days": 90,
+      "last": "2026-12-22",
+      "last_price": 5510.5,
+      "total": 29,
+      "dropped": 0,
+      "median": 7242.96,
+      "low": 5510.5,
+      "high": 9000.0,
+      "recent": [
+       [
+        "2026-12-22",
+        5510.5,
+        "ebay-287798415136"
+       ],
+       [
+        "2026-12-20",
+        6313.0,
+        "ebay-137996214281"
+       ],
+       [
+        "2026-12-12",
+        7100.0,
+        "ebay-307316155751"
+       ],
+       [
+        "2026-11-28",
+        8000.0,
+        "ebay-900073121701"
+       ],
+       [
+        "2026-11-22",
+        7200.0,
+        "ebay-307281767871"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 9,
+      "days": 90,
+      "last": "2026-12-23",
+      "last_price": 18000.0,
+      "total": 30,
+      "dropped": 0,
+      "median": 18000.0,
+      "low": 8167.76,
+      "high": 22000.0,
+      "recent": [
+       [
+        "2026-12-23",
+        18000.0,
+        "ebay-920262679593"
+       ],
+       [
+        "2026-12-20",
+        18939.0,
+        "ebay-137991662986"
+       ],
+       [
+        "2026-12-17",
+        18000.0,
+        "ebay-920258947675"
+       ],
+       [
+        "2026-12-13",
+        17908.49,
+        "ebay-137978267554"
+       ],
+       [
+        "2026-12-09",
+        22000.0,
+        "ebay-801023223171"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu 289/SM-P Promo Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+289%2FSM-P+Promo+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+289%2FSM-P+Promo+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+289%2FSM-P+Promo+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "pop": {
+     "psa10": 1434,
+     "psa9": 1069,
+     "total": 2924,
+     "at": "2026-12-06"
+    },
+    "raw_ref": 6600.0,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": -10,
+     "psa9": 3,
+     "psa10": 3
+    },
+    "score": -4,
+    "note": "Munch: A Retrospective promo (The Scream). A grail, not a buy-list card. Raw $6,600 (median of 17 sales, 365 days). PSA 9 $7,243 (median of 11 sales, 90 days). PSA 10 $18,000 (median of 9 sales, 90 days). PSA pop 1,434 tens, 1,069 nines of 2,924 graded (2026-12-06).",
+    "section": "japanese",
+    "rank": 11
+   },
+   {
+    "key": "jp-promo-mimikyu-264sm-p",
+    "name": "Mimikyu",
+    "set": "Japanese Promo",
+    "group": "Japanese Promo",
+    "number": "264/SM-P",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/4qgi72rlfd4m6vxt/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-promo/mimikyu-264sm-p",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-promo/mimikyu-264sm-p",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 5,
+      "days": 365,
+      "last": "2026-08-31",
+      "last_price": 158.0,
+      "total": 5,
+      "dropped": 0,
+      "median": 150.86,
+      "low": 97.98,
+      "high": 299.0,
+      "recent": [
+       [
+        "2026-08-31",
+        158.0,
+        "ebay-820067474106"
+       ],
+       [
+        "2026-08-17",
+        114.99,
+        "ebay-406912967935"
+       ],
+       [
+        "2026-05-22",
+        97.98,
+        "ebay-168360984083"
+       ],
+       [
+        "2026-03-26",
+        150.86,
+        "ebay-146732807037"
+       ],
+       [
+        "2026-03-22",
+        299.0,
+        "ebay-263841087196"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 0
+     },
+     "psa10": {
+      "n": 6,
+      "days": 365,
+      "last": "2026-10-10",
+      "last_price": 522.9,
+      "total": 6,
+      "dropped": 0,
+      "median": 369.37,
+      "low": 183.5,
+      "high": 522.9,
+      "recent": [
+       [
+        "2026-10-10",
+        522.9,
+        "ebay-318279092712"
+       ],
+       [
+        "2026-09-16",
+        425.0,
+        "ebay-137720647613"
+       ],
+       [
+        "2026-05-09",
+        418.74,
+        "ebay-318137838311"
+       ],
+       [
+        "2026-03-11",
+        319.99,
+        "ebay-127584826577"
+       ],
+       [
+        "2026-02-25",
+        183.5,
+        "ebay-157694095696"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu 264/SM-P Promo Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+264%2FSM-P+Promo+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+264%2FSM-P+Promo+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+264%2FSM-P+Promo+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 150.86,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": -10,
+     "psa10": 3
+    },
+    "score": -7,
+    "note": "Raw $151 (median of 5 sales, 365 days). PSA 10 $369 (median of 6 sales, 365 days).",
+    "section": "japanese",
+    "rank": 12
+   }
+  ]
+ }
+}
