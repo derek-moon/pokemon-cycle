@@ -1,9 +1,9 @@
 {
- "at": "2026-12-31T13:22",
- "targets": 100,
+ "at": "2026-12-31T18:13",
+ "targets": 101,
  "scanned": 85,
  "calls": 85,
- "seconds": 298,
+ "seconds": 290,
  "stopped": "",
  "products": [
   {
@@ -170,7 +170,7 @@
    "contents": 2090.7,
    "name": "Darkness Ablaze Booster Box Case",
    "url": "https://www.tcgplayer.com/product/256971?Language=English&Condition=Unopened",
-   "listings": 7,
+   "listings": 8,
    "listing": {
     "price": 2199.89,
     "ship": 0.0,
@@ -198,18 +198,18 @@
    "url": "https://www.tcgplayer.com/product/221313?Language=English&Condition=Unopened",
    "listings": 25,
    "listing": {
-    "price": 324.89,
+    "price": 324.88,
     "ship": 0.0,
-    "total": 324.89,
+    "total": 324.88,
     "ref": 309.99,
     "basis": "30d eBay sold, 51 sales",
-    "off": 0.04806606664731117,
-    "seller": "HobbyCentralCards",
+    "off": 0.048033807542178675,
+    "seller": "Blade Style Cards",
     "rating": 100.0,
-    "sales": 2272,
+    "sales": 377,
     "qty": 1,
     "custom": false,
-    "key": "221313:533508557.0:324.89"
+    "key": "221313:516708022.0:324.88"
    },
    "deal": false,
    "notes": []
@@ -222,7 +222,7 @@
    "contents": 1967.1000000000001,
    "name": "Vivid Voltage Booster Box Case",
    "url": "https://www.tcgplayer.com/product/243051?Language=English&Condition=Unopened",
-   "listings": 10,
+   "listings": 11,
    "listing": {
     "price": 1939.99,
     "ship": 0.0,
@@ -484,18 +484,18 @@
    "url": "https://www.tcgplayer.com/product/242443?Language=English&Condition=Unopened",
    "listings": 23,
    "listing": {
-    "price": 514.93,
+    "price": 508.99,
     "ship": 0.0,
-    "total": 514.93,
+    "total": 508.99,
     "ref": 471.93,
     "basis": "30d TCG sales, 24 sold",
-    "off": 0.09111520776386306,
+    "off": 0.07852859534252965,
     "seller": "freezingtnq",
     "rating": 98.5,
     "sales": 1847,
     "qty": 1,
     "custom": false,
-    "key": "242443:943078423.0:514.93"
+    "key": "242443:943078423.0:508.99"
    },
    "deal": false,
    "notes": []
@@ -690,20 +690,20 @@
    "contents": null,
    "name": "Brilliant Stars Elite Trainer Box",
    "url": "https://www.tcgplayer.com/product/256138?Language=English&Condition=Unopened",
-   "listings": 17,
+   "listings": 18,
    "listing": {
-    "price": 200.0,
-    "ship": 1.49,
-    "total": 201.49,
+    "price": 200.99,
+    "ship": 0.0,
+    "total": 200.99,
     "ref": 174.76,
     "basis": "30d TCG sales, 52 sold",
-    "off": 0.15295262073701088,
-    "seller": "Fitz Top Picks",
+    "off": 0.1500915541313803,
+    "seller": "MGC Cards",
     "rating": 100.0,
-    "sales": 756,
-    "qty": 1,
+    "sales": 189,
+    "qty": 2,
     "custom": false,
-    "key": "256138:812566723.0:201.49"
+    "key": "256138:973335610.0:200.99"
    },
    "deal": false,
    "notes": []
@@ -794,20 +794,20 @@
    "contents": null,
    "name": "Astral Radiance Elite Trainer Box",
    "url": "https://www.tcgplayer.com/product/265527?Language=English&Condition=Unopened",
-   "listings": 17,
+   "listings": 16,
    "listing": {
-    "price": 154.97,
-    "ship": 0.0,
-    "total": 154.97,
+    "price": 170.0,
+    "ship": 7.99,
+    "total": 177.99,
     "ref": 140.0,
     "basis": "30d TCG sales, 53 sold",
-    "off": 0.10692857142857148,
-    "seller": "mnbaseball",
+    "off": 0.27135714285714285,
+    "seller": "Psyducks Psydeals",
     "rating": 100.0,
-    "sales": 3927,
+    "sales": 291,
     "qty": 1,
-    "custom": true,
-    "key": "265527:4829420.0:154.97"
+    "custom": false,
+    "key": "265527:951512043.0:177.99"
    },
    "deal": false,
    "notes": []
@@ -1057,7 +1057,7 @@
    "contents": null,
    "name": "Silver Tempest Booster Bundle",
    "url": "https://www.tcgplayer.com/product/283396?Language=English&Condition=Unopened",
-   "listings": 9,
+   "listings": 10,
    "listing": {
     "price": 120.99,
     "ship": 0.0,
@@ -1603,7 +1603,7 @@
    "contents": null,
    "name": "Destined Rivals Sleeved Booster Case",
    "url": "https://www.tcgplayer.com/product/628413?Language=English&Condition=Unopened",
-   "listings": 18,
+   "listings": 17,
    "listing": {
     "price": 1140.0,
     "ship": 0.0,
@@ -1690,7 +1690,7 @@
     "basis": "30d TCG sales, 4 sold",
     "off": 0.044059976931949185,
     "seller": "Super Games Inc PRO",
-    "rating": 99.7,
+    "rating": 99.8,
     "sales": 25000,
     "qty": 2,
     "custom": false,
@@ -1915,7 +1915,7 @@
    "contents": null,
    "name": "Lost Thunder Elite Trainer Box",
    "url": "https://www.tcgplayer.com/product/175511?Language=English&Condition=Unopened",
-   "listings": 2,
+   "listings": 3,
    "listing": {
     "price": 1999.99,
     "ship": 9.99,
@@ -1955,6 +1955,32 @@
     "qty": 1,
     "custom": false,
     "key": "181698:933845546.0:24753.99"
+   },
+   "deal": false,
+   "notes": []
+  },
+  {
+   "set": "Unbroken Bonds",
+   "kind": "Booster Box",
+   "pid": 185717,
+   "market": 3075.31,
+   "contents": null,
+   "name": "Unbroken Bonds Booster Box",
+   "url": "https://www.tcgplayer.com/product/185717?Language=English&Condition=Unopened",
+   "listings": 6,
+   "listing": {
+    "price": 4399.99,
+    "ship": 0.0,
+    "total": 4399.99,
+    "ref": 2979.02,
+    "basis": "30d TCG sales, 6 sold",
+    "off": 0.47699243375338196,
+    "seller": "The Nimbus Cloud",
+    "rating": 100.0,
+    "sales": 25000,
+    "qty": 1,
+    "custom": false,
+    "key": "185717:936268502.0:4399.99"
    },
    "deal": false,
    "notes": []
@@ -2021,18 +2047,18 @@
    "url": "https://www.tcgplayer.com/product/193052?Language=English&Condition=Unopened",
    "listings": 3,
    "listing": {
-    "price": 2999.99,
-    "ship": 4.99,
-    "total": 3004.9799999999996,
+    "price": 3000.0,
+    "ship": 0.0,
+    "total": 3000.0,
     "ref": 1619.8,
     "basis": "TCG market",
-    "off": 0.8551549574021482,
-    "seller": "ScottsdaleTCG",
-    "rating": 100.0,
-    "sales": 628,
+    "off": 0.8520805037658972,
+    "seller": "JohnnyBCardsComics",
+    "rating": 99.9,
+    "sales": 10000,
     "qty": 1,
     "custom": false,
-    "key": "193052:745959462.0:3004.98"
+    "key": "193052:937193526.0:3000.00"
    },
    "deal": false,
    "notes": []
@@ -2047,18 +2073,18 @@
    "url": "https://www.tcgplayer.com/product/199261?Language=English&Condition=Unopened",
    "listings": 13,
    "listing": {
-    "price": 5100.0,
-    "ship": 9.99,
-    "total": 5109.99,
+    "price": 5099.99,
+    "ship": 2.0,
+    "total": 5101.99,
     "ref": 4332.89,
     "basis": "TCG market",
-    "off": 0.17934911802515163,
-    "seller": "LurkCardsNJ",
+    "off": 0.17750277528393266,
+    "seller": "FrancescuttiGroupInc",
     "rating": 100.0,
-    "sales": 10000,
+    "sales": 7356,
     "qty": 1,
     "custom": false,
-    "key": "199261:963530463.0:5109.99"
+    "key": "199261:841329445.0:5101.99"
    },
    "deal": false,
    "notes": []
@@ -2175,7 +2201,7 @@
    "contents": null,
    "name": "Crown Zenith Booster Bundle",
    "url": "https://www.tcgplayer.com/product/527562?Language=English&Condition=Unopened",
-   "listings": 17,
+   "listings": 18,
    "listing": {
     "price": 229.99,
     "ship": 0.0,
@@ -2189,32 +2215,6 @@
     "qty": 1,
     "custom": false,
     "key": "527562:972988204.0:229.99"
-   },
-   "deal": false,
-   "notes": []
-  },
-  {
-   "set": "Celebrations",
-   "kind": "Elite Trainer Box",
-   "pid": 242811,
-   "market": 305.18,
-   "contents": null,
-   "name": "Celebrations Elite Trainer Box",
-   "url": "https://www.tcgplayer.com/product/242811?Language=English&Condition=Unopened",
-   "listings": 25,
-   "listing": {
-    "price": 304.99,
-    "ship": 0.0,
-    "total": 304.99,
-    "ref": 291.0,
-    "basis": "30d eBay sold, 91 sales",
-    "off": 0.048075601374570454,
-    "seller": "AtomicPC",
-    "rating": 99.8,
-    "sales": 550,
-    "qty": 1,
-    "custom": false,
-    "key": "242811:972988674.0:304.99"
    },
    "deal": false,
    "notes": []
