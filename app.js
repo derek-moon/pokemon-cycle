@@ -601,7 +601,7 @@ const unent = (s) => String(s ?? "").replace(/&amp;/g, "&").replace(/&#39;/g, "'
 // the signals analyst (pmt.signals_brain, signals_notes.json): rating 1-10 hot to cold like the Sealed Lab strength badge, BUY / WATCH / PASS
 const rateTag = (n) => n ? `<span class="tag rate" style="--h:${((n.rating - 1) / 9).toFixed(2)}" title="Analyst rating ${n.rating}/10">${n.rating}</span>` : "";
 const vdPill = (n) => n ? `<span class="vd ${n.verdict}">${n.verdict}</span>` : "";
-const ART_TAGS = { SIR: "SIR", IR: "IR", ALT: "Alt art", TG: "Gallery" };  // pmt.signals rarity codes for focus cards
+const ART_TAGS = { SIR: "SIR", IR: "IR", ALT: "Alt art", TG: "Gallery", FA: "Full art", "Secret Rare": "Secret", "Hyper Rare": "Hyper rare", "Rainbow Rare": "Rainbow" };  // pmt.signals rarity codes for focus cards
 const artTag = (r) => ART_TAGS[r.rarity || ""] ? `<span class="tag art">${ART_TAGS[r.rarity]}</span>` : "";
 const VD_ORDER = { BUY: 0, WATCH: 1, PASS: 2 };
 const badge = (k, label) => `<span class="badge ${k === "buy" ? "gold" : ""}">${esc(label)}</span>`;
@@ -616,7 +616,7 @@ async function loadJson(f) {
 }
 const HELP = {
   price: `Every Pokémon card we have PriceCharting sales for (the site's cards plus the wider cache, refreshed nightly): PSA 10 up 15%+ over 3 months while the raw or PSA 9 moved less than half as much. "Then" is the median of real sales 2–4 months ago (PriceCharting's guide value when there weren't 3), "now" the median of the last 30 days' real sales; at least 3 clean sales per grade. A PSA 10 that more than doubled on under 6 sales is held back for a hand check. Each signal is rated 1–10 with a BUY / WATCH / PASS call and the reasoning behind it by a Claude analyst that reads the same numbers (sales counts, guide vs sales, the PSA 10 / lag-grade multiple against its usual level, liquidity, past cases, gem rate) and may only quote numbers from them. Modern SIRs and IRs rate higher when their numbers hold up. Tap a signal for its prices, sales and past cases. Past cases: about 5,000 times since 2021 when a PSA 10 jumped and a grade lagged, the lagging grade rose a median of +20% over the next 6 months (all cards: +4% to +10%). In 2021–23, a falling market, it lost money; it's a pattern, not a promise.`,
-  tn: `Every modern card (Sword & Shield on) with real sales in both PSA 10 and PSA 9: at least 3 PSA 10 sales in 30 days and 4 PSA 9 sales in 90, PSA 9 $15+. Gap = the PSA 10's move minus the PSA 9's since 2–4 months ago, so a wide gap is a PSA 10 that ran while its PSA 9 sat still. × = PSA 10 price ÷ PSA 9 price now, then, and the median for cards in the same set. A multiple far over its set's usually means few copies gem (the PSA 9 is the realistic grade), not a mispriced 9. Pages refresh nightly, 300 a night.`,
+  tn: `Every modern card (Sword & Shield on), every XY and Sun & Moon full art and secret, and your watch list, with real sales in both PSA 10 and PSA 9: at least 3 PSA 10 sales in 30 days and 4 PSA 9 sales in 90, PSA 9 $15+. Gap = the PSA 10's move minus the PSA 9's since 2–4 months ago, so a wide gap is a PSA 10 that ran while its PSA 9 sat still. × = PSA 10 price ÷ PSA 9 price now, then, and the median for cards in the same set. A multiple far over its set's usually means few copies gem (the PSA 9 is the realistic grade), not a mispriced 9. Pages refresh nightly, 300 a night.`,
   gaps: `One grade cheap against the others, compared with the other cards in the same set (same print, same age), from real sales in the last 120 days. Raw gap: raw is cheap next to its PSA 9. PSA 8 gap: a PSA 8 costs a fraction of a PSA 9. PSA 9 gap: a PSA 9 costs a fraction of a PSA 10. A big gap on a card few copies grade well (low gem rate) mostly means clean copies are rare, not that raw is mispriced.`,
   movers: `Early signs a PSA 10 is moving, so you can get the PSA 9 before it catches up. Hot auction: a live eBay PSA 10 auction (2+ bids) already 1.2× or more over the card's 90-day sales. Record sale: a PSA 10 sale in the last 4 days 1.25× or more over its earlier 90-day median. Over 3× usually means a different card or a fake bid, so it's under "Check by hand". Checked every 2 hours, 8 AM–10 PM; a big auction ($1,000+) ending tonight sends a push.`,
   record: `Every price signal the day it first fired, and how the lagging grade has done since in real sales. A hit is the lagging grade up 10%+ from the day it fired, checked at 30, 90 and 180 days.`,
@@ -726,8 +726,8 @@ async function renderSignals() {
     if (!d) { list.innerHTML = empty("Couldn't load signals", "", "err"); return; }
     when = d.today;
     const all = d.ten_nine || [];
-    const TN = { wide: (r) => r.gap != null && r.gap >= 0.15, rich: (r) => r.set_mult && r.mult >= r.set_mult * 1.3, up: (r) => r.mult_then && r.mult > r.mult_then * 1.15, focus: (r) => r.focus, watch: (r) => r.watch };
-    chipsList = [["all", "All"], ["wide", "Gap 15%+"], ["up", "Multiple up"], ["rich", "Over set ×"], ["focus", "SIR / IR / Alt"], ["watch", "My watch list"]];
+    const TN = { wide: (r) => r.gap != null && r.gap >= 0.15, rich: (r) => r.set_mult && r.mult >= r.set_mult * 1.3, up: (r) => r.mult_then && r.mult > r.mult_then * 1.15, focus: (r) => r.focus, xysm: (r) => r.art && !r.modern, watch: (r) => r.watch };
+    chipsList = [["all", "All"], ["wide", "Gap 15%+"], ["up", "Multiple up"], ["rich", "Over set ×"], ["focus", "SIR / IR / Alt"], ["xysm", "XY–SM full arts"], ["watch", "My watch list"]];
     const rows = all.filter((r) => sigState.k === "all" || TN[sigState.k](r)); n = rows.length;
     const mx = (v) => v != null ? "×" + (+v).toFixed(1) : "—";
     html = limitRows(rows.map((r) => row({ key: "tn" + r.id, img: thumb(r.img), title: esc(unent(r.name)),
@@ -809,7 +809,7 @@ function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "
 function route() {
   let h = decodeURIComponent(location.hash.slice(1));
   if (h === "buylist") { h = "watch"; holoState.watch = { set: "fullart", mode: "sales", shown: 100 }; }  // direct link to the cheap full art buylist
-  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "signals", "mimikyu"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
+  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "signals", "mimikyu", "umbreon"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
   state.view = view;
   if (view !== "card") state.tab = view;  // a card page keeps the tab it was opened from lit
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
@@ -821,6 +821,7 @@ function route() {
   if (view === "watch") renderArtCycle();
   if (view === "signals") renderSignals();
   if (view === "mimikyu" && typeof renderMimikyu === "function") renderMimikyu();  // mimikyu.js
+  if (view === "umbreon" && typeof renderUmbreon === "function") renderUmbreon();  // umbreon.js
   if (view === "card") renderCard(h.slice(5));
   window.scrollTo(0, 0);
 }
