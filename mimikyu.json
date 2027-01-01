@@ -1,5 +1,5 @@
 {
- "today": "2026-12-31",
+ "today": "2027-01-01",
  "sections": [
   {
    "id": "mid",
@@ -83,13 +83,13 @@
     "pc_path": "pokemon-team-up/mimikyu-reverse-holo-112",
     "sales": {
      "raw": {
-      "n": 20,
+      "n": 19,
       "days": 90,
       "last": "2026-10-25",
       "last_price": 19.99,
       "total": 60,
       "dropped": 0,
-      "median": 18.99,
+      "median": 19.0,
       "low": 11.49,
       "high": 26.3,
       "recent": [
@@ -174,7 +174,7 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+112+Team+Up+reverse+holo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+112+Team+Up+reverse+holo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 18.99,
+    "raw_ref": 19.0,
     "raw_src": "sales",
     "score_parts": {
      "fav": 41,
@@ -183,7 +183,7 @@
      "reverse": 4
     },
     "score": 75,
-    "note": "You named Team Up 112 in both printings. Raw $18.99 (median of 20 sales, 90 days); TCGplayer market $22.29, low $20.24. PSA 9 thin: last sale $69.00 on 2026-03-14. PSA 10 thin: last sale $750 on 2026-02-05.",
+    "note": "You named Team Up 112 in both printings. Raw $19.00 (median of 19 sales, 90 days); TCGplayer market $22.29, low $20.24. PSA 9 thin: last sale $69.00 on 2026-03-14. PSA 10 thin: last sale $750 on 2026-02-05.",
     "section": "mid",
     "rank": 2
    },
@@ -917,13 +917,13 @@
     "pc_path": "pokemon-promo/mimikyu-75",
     "sales": {
      "raw": {
-      "n": 52,
+      "n": 51,
       "days": 90,
       "last": "2026-12-28",
       "last_price": 12.19,
       "total": 60,
       "dropped": 0,
-      "median": 15.93,
+      "median": 15.98,
       "low": 8.49,
       "high": 30.01,
       "recent": [
@@ -1039,7 +1039,7 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+075+SV+Black+Star+Promo+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+075+SV+Black+Star+Promo+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 15.93,
+    "raw_ref": 15.98,
     "raw_src": "sales",
     "score_parts": {
      "fav": 31,
@@ -1049,7 +1049,7 @@
      "psa10": 3
     },
     "score": 60,
-    "note": "Paldean Fates ETB promo. PriceCharting's 075 page doesn't split the Pokemon Center copy, so these are mixed sales. Raw $15.93 (median of 52 sales, 90 days); TCGplayer market $16.27, low $12.00. PSA 9 $45.49 (median of 24 sales, 90 days). PSA 10 $177 (median of 30 sales, 90 days).",
+    "note": "Paldean Fates ETB promo. PriceCharting's 075 page doesn't split the Pokemon Center copy, so these are mixed sales. Raw $15.98 (median of 51 sales, 90 days); TCGplayer market $16.27, low $12.00. PSA 9 $45.49 (median of 24 sales, 90 days). PSA 10 $177 (median of 30 sales, 90 days).",
     "section": "mid",
     "rank": 9
    },
@@ -1385,13 +1385,13 @@
     "pc_path": "pokemon-battle-styles/mimikyu-v-62",
     "sales": {
      "raw": {
-      "n": 36,
+      "n": 35,
       "days": 90,
       "last": "2026-10-24",
       "last_price": 4.75,
       "total": 60,
       "dropped": 2,
-      "median": 3.6,
+      "median": 3.69,
       "low": 1.99,
       "high": 8.42,
       "recent": [
@@ -1507,7 +1507,7 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+062+Battle+Styles+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+V+062+Battle+Styles+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 3.6,
+    "raw_ref": 3.69,
     "raw_src": "sales",
     "score_parts": {
      "price": 20,
@@ -1516,7 +1516,7 @@
      "psa10": 3
     },
     "score": 36,
-    "note": "Raw $3.60 (median of 36 sales, 90 days); TCGplayer market $3.40, low $2.25. PSA 9 $20.00 (median of 6 sales, 365 days). PSA 10 $120 (median of 12 sales, 365 days).",
+    "note": "Raw $3.69 (median of 35 sales, 90 days); TCGplayer market $3.40, low $2.25. PSA 9 $20.00 (median of 6 sales, 365 days). PSA 10 $120 (median of 12 sales, 365 days).",
     "section": "mid",
     "rank": 12
    },
@@ -1538,13 +1538,13 @@
     "pc_path": "pokemon-cosmic-eclipse/mimikyu-97",
     "sales": {
      "raw": {
-      "n": 26,
+      "n": 25,
       "days": 90,
       "last": "2026-10-25",
       "last_price": 15.92,
       "total": 60,
       "dropped": 1,
-      "median": 13.66,
+      "median": 13.65,
       "low": 10.5,
       "high": 19.99,
       "recent": [
@@ -1655,7 +1655,7 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+97+Cosmic+Eclipse+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+97+Cosmic+Eclipse+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 13.66,
+    "raw_ref": 13.65,
     "raw_src": "sales",
     "score_parts": {
      "price": 20,
@@ -1664,7 +1664,7 @@
      "psa10": 3
     },
     "score": 36,
-    "note": "Raw $13.66 (median of 26 sales, 90 days); TCGplayer market $15.11, low $11.97. PSA 9 $33.00 (median of 3 sales, 365 days). PSA 10 $325 (median of 3 sales, 365 days).",
+    "note": "Raw $13.65 (median of 25 sales, 90 days); TCGplayer market $15.11, low $11.97. PSA 9 $33.00 (median of 3 sales, 365 days). PSA 10 $325 (median of 3 sales, 365 days).",
     "section": "mid",
     "rank": 13
    },
@@ -1726,7 +1726,7 @@
     "pc_path": "pokemon-darkness-ablaze/mimikyu-reverse-holo-81",
     "sales": {
      "raw": {
-      "n": 21,
+      "n": 20,
       "days": 90,
       "last": "2026-10-21",
       "last_price": 1.25,
@@ -1835,7 +1835,7 @@
      "reverse": 4
     },
     "score": 34,
-    "note": "Raw $1.99 (median of 21 sales, 90 days); TCGplayer market $1.56, low $0.35. PSA 9 thin: last sale $45.00 on 2026-09-27. PSA 10 thin: last sale $780 on 2026-10-18.",
+    "note": "Raw $1.99 (median of 20 sales, 90 days); TCGplayer market $1.56, low $0.35. PSA 9 thin: last sale $45.00 on 2026-09-27. PSA 10 thin: last sale $780 on 2026-10-18.",
     "section": "mid",
     "rank": 15
    },
@@ -1970,7 +1970,7 @@
       "last": "2026-12-12",
       "last_price": 2.19,
       "total": 60,
-      "dropped": 8,
+      "dropped": 7,
       "median": 1.99,
       "low": 0.8,
       "high": 3.49,
@@ -2102,15 +2102,15 @@
     "pc_path": "pokemon-darkness-ablaze/mimikyu-holo-81",
     "sales": {
      "raw": {
-      "n": 20,
+      "n": 18,
       "days": 90,
       "last": "2026-10-27",
       "last_price": 2.15,
       "total": 60,
-      "dropped": 3,
-      "median": 2.13,
+      "dropped": 4,
+      "median": 2.06,
       "low": 0.99,
-      "high": 5.61,
+      "high": 3.69,
       "recent": [
        [
         "2026-10-27",
@@ -2221,7 +2221,7 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Trick+or+Trade+2022+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+081+Trick+or+Trade+2022+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 2.13,
+    "raw_ref": 2.06,
     "raw_src": "sales",
     "score_parts": {
      "price": 20,
@@ -2229,7 +2229,7 @@
      "psa9": 3
     },
     "score": 33,
-    "note": "Trick or Trade 2022 holo (pumpkin stamp); PriceCharting's 81 Holo page. Raw $2.13 (median of 20 sales, 90 days); TCGplayer market $0.61, low $0.05. PSA 9 $37.02 (median of 4 sales, 365 days). PSA 10 thin: last sale $349 on 2026-10-12. Raw sales ($2.13) and TCGplayer ($0.61) disagree; check the listing photos.",
+    "note": "Trick or Trade 2022 holo (pumpkin stamp); PriceCharting's 81 Holo page. Raw $2.06 (median of 18 sales, 90 days); TCGplayer market $0.61, low $0.05. PSA 9 $37.02 (median of 4 sales, 365 days). PSA 10 thin: last sale $349 on 2026-10-12. Raw sales ($2.06) and TCGplayer ($0.61) disagree; check the listing photos.",
     "section": "mid",
     "rank": 18
    },
@@ -2789,7 +2789,7 @@
     "pc_path": "pokemon-promo/mimikyu-ex-4",
     "sales": {
      "raw": {
-      "n": 41,
+      "n": 40,
       "days": 90,
       "last": "2026-11-12",
       "last_price": 1.0,
@@ -2896,7 +2896,7 @@
      "psa10": 3
     },
     "score": 26,
-    "note": "Raw $1.99 (median of 41 sales, 90 days); TCGplayer market $1.74, low $0.70. PSA 9 thin: last sale $23.50 on 2026-10-04. PSA 10 $155 (median of 12 sales, 365 days).",
+    "note": "Raw $1.99 (median of 40 sales, 90 days); TCGplayer market $1.74, low $0.70. PSA 9 thin: last sale $23.50 on 2026-10-04. PSA 10 $155 (median of 12 sales, 365 days).",
     "section": "mid",
     "rank": 25
    },
@@ -2921,7 +2921,7 @@
     "pc_path": "pokemon-journey-together/mimikyu-stamped-69",
     "sales": {
      "raw": {
-      "n": 25,
+      "n": 24,
       "days": 90,
       "last": "2026-10-25",
       "last_price": 4.22,
@@ -3041,7 +3041,7 @@
      "psa10": 3
     },
     "score": 26,
-    "note": "Raw $4.99 (median of 25 sales, 90 days); TCGplayer market $5.74, low $4.27. PSA 9 $36.00 (median of 3 sales, 365 days). PSA 10 $134 (median of 18 sales, 365 days).",
+    "note": "Raw $4.99 (median of 24 sales, 90 days); TCGplayer market $5.74, low $4.27. PSA 9 $36.00 (median of 3 sales, 365 days). PSA 10 $134 (median of 18 sales, 365 days).",
     "section": "mid",
     "rank": 26
    },
@@ -3107,7 +3107,7 @@
       "last": "2026-10-27",
       "last_price": 0.4,
       "total": 60,
-      "dropped": 9,
+      "dropped": 8,
       "median": 1.49,
       "low": 0.66,
       "high": 2.64,
@@ -3411,13 +3411,13 @@
     "pc_path": "pokemon-paldea-evolved/mimikyu-prize-pack-97",
     "sales": {
      "raw": {
-      "n": 13,
+      "n": 12,
       "days": 90,
       "last": "2026-10-25",
       "last_price": 3.68,
       "total": 32,
       "dropped": 0,
-      "median": 3.52,
+      "median": 3.56,
       "low": 3.0,
       "high": 3.99,
       "recent": [
@@ -3480,13 +3480,13 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Prize+Pack+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Prize+Pack+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 3.52,
+    "raw_ref": 3.56,
     "raw_src": "sales",
     "score_parts": {
      "price": 20
     },
     "score": 20,
-    "note": "Raw $3.52 (median of 13 sales, 90 days); TCGplayer market $4.18, low $3.00. PSA 10 thin: last sale $213 on 2026-06-07.",
+    "note": "Raw $3.56 (median of 12 sales, 90 days); TCGplayer market $4.18, low $3.00. PSA 10 thin: last sale $213 on 2026-06-07.",
     "section": "mid",
     "rank": 32
    },
@@ -4051,13 +4051,13 @@
     "pc_path": "pokemon-brilliant-stars/mimikyu-vmax-tg17",
     "sales": {
      "raw": {
-      "n": 60,
+      "n": 59,
       "days": 90,
       "last": "2026-12-05",
       "last_price": 61.0,
       "total": 60,
       "dropped": 0,
-      "median": 64.88,
+      "median": 64.75,
       "low": 40.0,
       "high": 82.9,
       "recent": [
@@ -4173,7 +4173,7 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+VMAX+TG17+Brilliant+Stars+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+VMAX+TG17+Brilliant+Stars+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 64.88,
+    "raw_ref": 64.75,
     "raw_src": "sales",
     "score_parts": {
      "era": 10,
@@ -4181,7 +4181,7 @@
      "psa10": 3
     },
     "score": 16,
-    "note": "Raw $64.88 (median of 60 sales, 90 days); TCGplayer market $70.25, low $65.51. PSA 9 $70.00 (median of 9 sales, 90 days). PSA 10 $193 (median of 30 sales, 90 days).",
+    "note": "Raw $64.75 (median of 59 sales, 90 days); TCGplayer market $70.25, low $65.51. PSA 9 $70.00 (median of 9 sales, 90 days). PSA 10 $193 (median of 30 sales, 90 days).",
     "section": "fullart",
     "rank": 4
    },
@@ -4281,13 +4281,13 @@
       ]
      },
      "psa10": {
-      "n": 25,
+      "n": 24,
       "days": 90,
       "last": "2026-12-05",
       "last_price": 1395.0,
       "total": 30,
       "dropped": 0,
-      "median": 999.0,
+      "median": 999.5,
       "low": 720.0,
       "high": 1395.0,
       "recent": [
@@ -4335,7 +4335,7 @@
      "psa10": 3
     },
     "score": 16,
-    "note": "Raw $69.00 (median of 50 sales, 90 days); TCGplayer market $73.92, low $55.00. PSA 9 $175 (median of 20 sales, 90 days). PSA 10 $999 (median of 25 sales, 90 days).",
+    "note": "Raw $69.00 (median of 50 sales, 90 days); TCGplayer market $73.92, low $55.00. PSA 9 $175 (median of 20 sales, 90 days). PSA 10 $1,000 (median of 24 sales, 90 days).",
     "section": "fullart",
     "rank": 5
    },
@@ -4667,7 +4667,7 @@
     "pc_path": "pokemon-lost-thunder/mimikyu-gx-206",
     "sales": {
      "raw": {
-      "n": 41,
+      "n": 40,
       "days": 90,
       "last": "2026-12-10",
       "last_price": 99.0,
@@ -4798,7 +4798,7 @@
      "psa10": 3
     },
     "score": 6,
-    "note": "Raw $150 (median of 41 sales, 90 days); TCGplayer market $144, low $300. PSA 9 $360 (median of 9 sales, 90 days). PSA 10 $4,050 (median of 11 sales, 90 days).",
+    "note": "Raw $150 (median of 40 sales, 90 days); TCGplayer market $144, low $300. PSA 9 $360 (median of 9 sales, 90 days). PSA 10 $4,050 (median of 11 sales, 90 days).",
     "section": "fullart",
     "rank": 8
    },
@@ -5015,13 +5015,13 @@
       ]
      },
      "psa9": {
-      "n": 22,
+      "n": 21,
       "days": 90,
       "last": "2026-12-11",
       "last_price": 380.11,
       "total": 28,
       "dropped": 0,
-      "median": 491.5,
+      "median": 472.0,
       "low": 349.0,
       "high": 640.0,
       "recent": [
@@ -5053,13 +5053,13 @@
       ]
      },
      "psa10": {
-      "n": 27,
+      "n": 26,
       "days": 90,
       "last": "2026-12-11",
       "last_price": 1450.0,
       "total": 29,
       "dropped": 0,
-      "median": 1780.0,
+      "median": 1740.0,
       "low": 1282.22,
       "high": 2500.0,
       "recent": [
@@ -5108,7 +5108,7 @@
      "psa10": 3
     },
     "score": 6,
-    "note": "Raw $350 (median of 23 sales, 90 days); TCGplayer market $437, low $450. PSA 9 $492 (median of 22 sales, 90 days). PSA 10 $1,780 (median of 27 sales, 90 days).",
+    "note": "Raw $350 (median of 23 sales, 90 days); TCGplayer market $437, low $450. PSA 9 $472 (median of 21 sales, 90 days). PSA 10 $1,740 (median of 26 sales, 90 days).",
     "section": "fullart",
     "rank": 10
    },
@@ -5132,15 +5132,15 @@
     "pc_path": "pokemon-team-up/gengar-&-mimikyu-gx-53",
     "sales": {
      "raw": {
-      "n": 31,
+      "n": 30,
       "days": 90,
       "last": "2026-12-11",
       "last_price": 300.0,
       "total": 40,
       "dropped": 0,
-      "median": 368.63,
+      "median": 366.81,
       "low": 180.0,
-      "high": 498.95,
+      "high": 427.1,
       "recent": [
        [
         "2026-12-11",
@@ -5254,7 +5254,7 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+53+Team+Up+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Gengar+%26+Mimikyu+GX+53+Team+Up+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 368.63,
+    "raw_ref": 366.81,
     "raw_src": "sales",
     "score_parts": {
      "price": -10,
@@ -5263,7 +5263,7 @@
      "psa10": 3
     },
     "score": 6,
-    "note": "Raw $369 (median of 31 sales, 90 days); TCGplayer market $372, low $243. PSA 9 $448 (median of 26 sales, 90 days). PSA 10 $2,100 (median of 25 sales, 90 days).",
+    "note": "Raw $367 (median of 30 sales, 90 days); TCGplayer market $372, low $243. PSA 9 $448 (median of 26 sales, 90 days). PSA 10 $2,100 (median of 25 sales, 90 days).",
     "section": "fullart",
     "rank": 11
    },
@@ -5363,13 +5363,13 @@
       ]
      },
      "psa10": {
-      "n": 24,
+      "n": 23,
       "days": 90,
       "last": "2026-12-11",
       "last_price": 2200.0,
       "total": 29,
       "dropped": 0,
-      "median": 2575.0,
+      "median": 2600.0,
       "low": 1955.0,
       "high": 3888.0,
       "recent": [
@@ -5418,7 +5418,7 @@
      "psa10": 3
     },
     "score": 6,
-    "note": "Raw $396 (median of 24 sales, 90 days); TCGplayer market $582, low $261. PSA 9 $700 (median of 19 sales, 90 days). PSA 10 $2,575 (median of 24 sales, 90 days).",
+    "note": "Raw $396 (median of 24 sales, 90 days); TCGplayer market $582, low $261. PSA 9 $700 (median of 19 sales, 90 days). PSA 10 $2,600 (median of 23 sales, 90 days).",
     "section": "fullart",
     "rank": 12
    },
@@ -5442,13 +5442,13 @@
     "pc_path": "pokemon-team-up/gengar-&-mimikyu-gx-165",
     "sales": {
      "raw": {
-      "n": 18,
+      "n": 17,
       "days": 90,
       "last": "2026-12-28",
       "last_price": 3099.56,
       "total": 41,
       "dropped": 3,
-      "median": 2199.99,
+      "median": 2200.0,
       "low": 900.0,
       "high": 3099.56,
       "recent": [
@@ -5570,7 +5570,7 @@
      "total": 4649,
      "at": "2026-12-26"
     },
-    "raw_ref": 2199.99,
+    "raw_ref": 2200.0,
     "raw_src": "sales",
     "score_parts": {
      "price": -10,
@@ -5579,7 +5579,7 @@
      "psa10": 3
     },
     "score": 6,
-    "note": "The grail of the line: Gengar & Mimikyu alternate full art. Raw $2,200 (median of 18 sales, 90 days); TCGplayer market $2,808, low $2,239. PSA 9 $2,238 (median of 26 sales, 90 days). PSA 10 $5,800 (median of 29 sales, 90 days). PSA pop 2,137 tens, 1,467 nines of 4,649 graded (2026-12-26).",
+    "note": "The grail of the line: Gengar & Mimikyu alternate full art. Raw $2,200 (median of 17 sales, 90 days); TCGplayer market $2,808, low $2,239. PSA 9 $2,238 (median of 26 sales, 90 days). PSA 10 $5,800 (median of 29 sales, 90 days). PSA pop 2,137 tens, 1,467 nines of 4,649 graded (2026-12-26).",
     "section": "fullart",
     "rank": 13
    }
@@ -7116,13 +7116,13 @@
       ]
      },
      "psa10": {
-      "n": 20,
+      "n": 19,
       "days": 90,
       "last": "2026-11-12",
       "last_price": 124.5,
       "total": 29,
       "dropped": 0,
-      "median": 159.25,
+      "median": 159.0,
       "low": 120.5,
       "high": 240.0,
       "recent": [
@@ -7167,7 +7167,7 @@
      "psa10": 3
     },
     "score": 6,
-    "note": "Raw $58.62 (median of 17 sales, 90 days). PSA 9 $70.00 (median of 5 sales, 90 days). PSA 10 $159 (median of 20 sales, 90 days).",
+    "note": "Raw $58.62 (median of 17 sales, 90 days). PSA 9 $70.00 (median of 5 sales, 90 days). PSA 10 $159 (median of 19 sales, 90 days).",
     "section": "japanese",
     "rank": 8
    },
@@ -7189,13 +7189,13 @@
     "lang": "JP",
     "sales": {
      "raw": {
-      "n": 11,
+      "n": 10,
       "days": 90,
       "last": "2026-11-04",
       "last_price": 67.45,
       "total": 30,
       "dropped": 0,
-      "median": 67.45,
+      "median": 68.42,
       "low": 48.0,
       "high": 75.99,
       "recent": [
@@ -7309,14 +7309,14 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+54+Fairy+Rise+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+54+Fairy+Rise+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 67.45,
+    "raw_ref": 68.42,
     "raw_src": "sales",
     "score_parts": {
      "psa9": 3,
      "psa10": 3
     },
     "score": 6,
-    "note": "Raw $67.45 (median of 11 sales, 90 days). PSA 9 $55.00 (median of 7 sales, 365 days). PSA 10 $183 (median of 12 sales, 365 days).",
+    "note": "Raw $68.42 (median of 10 sales, 90 days). PSA 9 $55.00 (median of 7 sales, 365 days). PSA 10 $183 (median of 12 sales, 365 days).",
     "section": "japanese",
     "rank": 9
    },
