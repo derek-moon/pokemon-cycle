@@ -380,11 +380,13 @@ const HOLO_TABS = {
     crystal: (c) => /#(8[89]|9[01])$/.test(c.name) && c.set !== "JP Base Expansion Pack" && c.set !== "JP Town on No Map" },
 };
 HOLO_TABS.watch = { tag: "mine", also: "fullart", noun: "cards",  // the user's own picks (data/site_custom.csv), any era
-  sets: [["all", "All"], ["fullart", "Cheap full art buylist"], ["tn", "10 vs 9"], ["psa10", "PSA 10"], ["psa9", "PSA 9"], ["psa8", "PSA 8"], ["Majestic Dawn", "Majestic Dawn"], ["JP Munch", "Munch"], ["other", "Other picks"]],
+  sets: [["all", "All"], ["fullart", "Cheap full art buylist"], ["psa10", "PSA 10"], ["psa9", "PSA 9"], ["psa8", "PSA 8"], ["Majestic Dawn", "Majestic Dawn"], ["JP Munch", "Munch"], ["other", "Other picks"]],
   keep: (c) => !c.tags.includes("fullart") || c.tags.includes("mine") || +c.now < 100,  // the buylist is raw under $100 (2027-01-01)
-  match: (c, k) => k === "tn" ? !!tnOf(c) : k === "fullart" ? c.tags.includes("fullart") : k.startsWith("psa") ? (c.grade || "psa10") === k : k === "other" ? !c.tags.includes("fullart") && !["Majestic Dawn", "JP Munch"].includes(c.set) : c.set === k };
+  match: (c, k) => k === "fullart" ? c.tags.includes("fullart") : k.startsWith("psa") ? (c.grade || "psa10") === k : k === "other" ? !c.tags.includes("fullart") && !["Majestic Dawn", "JP Munch"].includes(c.set) : c.set === k };
 // PSA 10 vs PSA 9 (signals.json ten_nine, pmt.signals) for a Watch tab card; loads once, then re-renders the tab
-const tnOf = (c) => { const d = sigJson["signals.json"]; if (d === undefined) { loadJson("signals.json").then(() => renderEcard("watch")); return null; }
+let tnLoading = false;
+const tnOf = (c) => { const d = sigJson["signals.json"];
+  if (d === undefined) { if (!tnLoading) { tnLoading = true; loadJson("signals.json").then(() => renderEcard("watch")); } return null; }
   return d && (d._tn ||= Object.fromEntries((d.ten_nine || []).map((r) => [r.id, r])))[c.id.split("@")[0]] || null; };
 const tnMeta = (c) => { const r = tnOf(c); return r ? ` · 10÷9 ×${(+r.mult).toFixed(1)}${r.gap != null ? ` · gap <span class="${cls(r.gap)}">${pct(r.gap)}</span>` : ""}` : ""; };
 const holoNum = (c) => { const m = c.name.match(/#(H?)(\d+)$/); return m ? (m[1] ? 0 : 1000) + +m[2] : 9999; };
