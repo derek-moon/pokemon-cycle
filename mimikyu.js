@@ -93,7 +93,7 @@ const MK_SHOW = { mid: 99, fullart: 99, completist: 4, japanese: 8 };
 async function renderMimikyu() {
   const body = $("#mk-body"); if (!body) return;
   if (!mkState.data) body.innerHTML = `<ul class="list">${skel(6)}</ul>`;
-  const [d, f] = await Promise.all([loadJson("mimikyu.json"), loadJson("mimikyu_finds.json")]);
+  const [d, f, rv] = await Promise.all([loadJson("mimikyu.json"), loadJson("mimikyu_finds.json"), loadJson("mimikyu_review.json")]);
   if (state.view !== "mimikyu") return;
   if (!d) { body.innerHTML = `<ul class="list">${empty("Couldn't load the Mimikyu list", "", "err")}</ul>`; return; }
   mkState.data = d; mkState.finds = f;
@@ -101,9 +101,26 @@ async function renderMimikyu() {
   const nf = Object.values(d.cards).flat().filter((r) => mkFinds(r).length).length;
   $("#mk-count").textContent = `${n} cards${nf ? ` · ${nf} with live finds` : ""} · ${fmtDay(d.today)}`;
   $("#mk-about").innerHTML = `Every English Mimikyu, one row per printing, plus the Japanese ones we have sales for. Prices are medians of real eBay sales from PriceCharting (last 90 days, or 365 when there are under 5), outliers dropped; under 3 sales shows the last sale, dimmed ("last Mar '26"), with no median. Raw falls back to the TCGplayer market price. Rank score: <b>+30–42</b> the cards you named, <b>+20</b> raw under $20 (+8 under $50, −10 over $100), <b>+10</b> Sun &amp; Moon / Sword &amp; Shield era, <b>+4</b> reverse holo, <b>+3</b> promo, <b>+3</b> each when PSA 9 / PSA 10 have a sale median. Tap a card for the note, recent sales and eBay sold searches.${f ? "" : " Live finds appear once the hunt has run."}`;
-  body.innerHTML = d.sections.map((s) => {
+  body.innerHTML = mkReview(rv, d) + d.sections.map((s) => {
     const rows = d.cards[s.id] || [], lim = MK_SHOW[s.id] || 99;
     return `<div class="sh"><h2>${esc(s.title)}</h2><span class="meta">${rows.length}</span></div><p class="sh-blurb">${esc(s.blurb)}</p>
       <ul class="list">${rows.map((r, i) => mkRow(r, i >= lim)).join("")}${rows.length > lim ? moreLi(rows.length) : ""}</ul>`;
   }).join("");
+}
+
+// the analyst's write-up (mimikyu_review.json, docs/research/mimikyu_review_<date>.md): top buys, a grail, avoid, missing cards
+function mkReview(rv, d) {
+  if (!rv) return "";
+  const byKey = Object.fromEntries(Object.values(d.cards).flat().map((r) => [r.key, r]));
+  const img = (k) => byKey[k]?.img ? thumb(byKey[k].img) : "";
+  const buy = (b, i) => row({ key: "rv-" + b.key, img: img(b.key), title: `${i + 1}. ${esc(b.title)}`, tags: tag(b.grade), meta: esc(b.why),
+    val: esc(b.target), sub: "target", det: `<p class="why">${esc(b.why)}</p><p><b>Risk:</b> ${esc(b.risk || b.note || "")}</p>` });
+  const av = (a) => row({ key: "rv-x-" + a.key, img: img(a.key), title: esc(a.title), tags: `<span class="tag">Avoid</span>`, meta: esc(a.why), det: `<p>${esc(a.why)}</p>` });
+  const g = rv.grail;
+  return `<div class="sh"><h2>Analyst's top buys</h2><span class="meta">${fmtDay(rv.date)}</span></div><p class="sh-blurb">${esc(rv.summary)} ${esc(rv.by)}.</p>
+    <ul class="list">${rv.buys.map(buy).join("")}${g ? row({ key: "rv-g", img: img(g.key), title: `Grail: ${esc(g.title)}`, tags: tag(g.grade), meta: esc(g.note), val: esc(g.target), sub: "target", det: `<p>${esc(g.note)}</p>` }) : ""}</ul>
+    <div class="sh"><h2>Avoid</h2><span class="meta">${rv.avoid.length}</span></div><ul class="list">${rv.avoid.map(av).join("")}</ul>
+    <details class="fold sub"><summary><span style="flex:1">Missing from the list (${rv.missing.length}) and data caveats</span>${CHEV}</summary><div class="fold-in">
+      <p>${esc(rv.missing_note)}</p><ul>${rv.missing.map(([n, id]) => `<li><a href="https://www.tcgplayer.com/product/${id}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul>
+      <p><b>Where the data is thin:</b></p><ul>${rv.thin.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></details>`;
 }

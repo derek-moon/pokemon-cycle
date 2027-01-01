@@ -1,0 +1,107 @@
+{
+ "date": "2027-01-01",
+ "by": "Claude analyst (sub-agent), local sales data only",
+ "summary": "The five picks total about $3.3K at target prices, leaving most of the $10-20K budget. Targets are set from dated real sales; recheck live listings before buying.",
+ "buys": [
+  {
+   "key": "smp-sm163",
+   "title": "SM163 Team Up blister promo",
+   "grade": "PSA 10",
+   "target": "≤ $1,450",
+   "why": "Steadiest card on the list: median $1,450 from 24 sales, +3% over 30 and 90 days. Dec sales $1,299–1,550. 18% gem rate.",
+   "risk": "8.5× PSA 10/9 multiple. Cheaper hold: PSA 9 ≤ $180 (26 sales, Dec $165–190)."
+  },
+  {
+   "key": "cel-swsh136",
+   "title": "Celebrations Mimikyu δ SWSH136",
+   "grade": "PSA 10",
+   "target": "≤ $365",
+   "why": "Most liquid slab here (30 PSA 10 sales). Flat (+2%) while the V 148 ran. Dec sales $350–400.",
+   "risk": "Big supply: 2,222 PSA 10s (27% gem rate)."
+  },
+  {
+   "key": "bst-148-fullart",
+   "title": "Mimikyu V 148 full art",
+   "grade": "PSA 10",
+   "target": "≤ $475",
+   "why": "The one breakout: +27% over 30 days, +46% over 90. Dec sales $469–550. 4.8× PSA 10/9.",
+   "risk": "Buying after a run: wait for a copy under $475."
+  },
+  {
+   "key": "cec-245-secret",
+   "title": "Cosmic Eclipse 245 secret",
+   "grade": "PSA 10",
+   "target": "≤ $950",
+   "why": "Median $1,000 from 24 sales, +18% over 90 days; sales $720–1,395 Nov–Dec.",
+   "risk": "Only live copy is a $1,506 Buy It Now: wait. Pop unknown."
+  },
+  {
+   "key": "teu-112-reverse",
+   "title": "Team Up 112 reverse holo",
+   "grade": "Raw NM (2–3 copies)",
+   "target": "≤ $20 each",
+   "why": "Your #2 named card. Median $19 from 19 sales, +6% over 90 days.",
+   "risk": "Almost no graded market, so the exit is raw. Sales data stops Oct 25."
+  }
+ ],
+ "grail": {
+  "key": "teu-165-altart",
+  "title": "Gengar & Mimikyu GX 165 alt art",
+  "grade": "PSA 10",
+  "target": "≤ $5,600",
+  "note": "Lowest 10/9 multiple (2.6×), 29 sales $5,400–6,084, +28% over 30 days. But raw is −11% over 90 days and it would use 30–55% of the budget."
+ },
+ "avoid": [
+  {
+   "key": "lot-206-fullart",
+   "title": "Lost Thunder Mimikyu GX 206",
+   "why": "A spike: PSA 9 +176% in 90 days; PSA 10 sales swing $2,901–4,500."
+  },
+  {
+   "key": "teu-53-gx",
+   "title": "Gengar & Mimikyu GX 53",
+   "why": "Fails the sanity check: the regular holo sells above its own full art (PSA 10 $2,095 vs $1,740)."
+  },
+  {
+   "key": "teu-186-secret",
+   "title": "Gengar & Mimikyu GX 186",
+   "why": "Raw −28% over 30 and 90 days; 1 PSA 10 sale in 30 days."
+  }
+ ],
+ "missing": [
+  [
+   "Tag Bolt 103 Gengar & Mimikyu GX alt art (JP)",
+   "572637"
+  ],
+  [
+   "Tag Bolt 102 Gengar & Mimikyu GX (JP)",
+   "572636"
+  ],
+  [
+   "Tag Bolt 113 gold (JP)",
+   "572647"
+  ],
+  [
+   "Fairy Rise Mimikyu GX 060 gold (JP)",
+   "573911"
+  ],
+  [
+   "VMAX Climax Mimikyu VMAX 234 CSR (JP)",
+   "571486"
+  ],
+  [
+   "Shiny Treasure Mimikyu 341 (JP)",
+   "567741"
+  ],
+  [
+   "MEGA Dream Mimikyu 205 (JP)",
+   "665876"
+  ]
+ ],
+ "missing_note": "Every English printing is on the list. These Japanese cards aren't; none has a PriceCharting card page yet.",
+ "thin": [
+  "About half the card pages stop in late October, and the Japanese ones in mid-November: those have no 30-day trend.",
+  "Many PSA 10 prices rest on 1–4 sales (GRI 58 $3,850, SM99 $4,925, DAA 81 $900): don't price off them.",
+  "Raw to grade: only the McDonald's 2026 005 is new enough, and it has no PSA sales yet."
+ ]
+}
