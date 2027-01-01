@@ -809,7 +809,7 @@ function go(view) { location.hash = view === "cycle" ? "" : view; if (view === "
 function route() {
   let h = decodeURIComponent(location.hash.slice(1));
   if (h === "buylist") { h = "watch"; holoState.watch = { set: "fullart", mode: "sales", shown: 100 }; }  // direct link to the cheap full art buylist
-  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : ["sales", "ecard", "jecard", "watch", "signals", "mimikyu", "umbreon"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
+  const view = h.startsWith("card=") ? "card" : h === "cards" ? "sales" : h.startsWith("v4=") ? "v4" : ["sales", "ecard", "jecard", "watch", "signals", "mimikyu", "umbreon", "v4"].includes(h) ? h : "cycle";  // the Cards tab was folded into Sales
   state.view = view;
   if (view !== "card") state.tab = view;  // a card page keeps the tab it was opened from lit
   document.querySelectorAll(".view").forEach((v) => v.hidden = v.id !== "view-" + view);
@@ -822,6 +822,7 @@ function route() {
   if (view === "signals") renderSignals();
   if (view === "mimikyu" && typeof renderMimikyu === "function") renderMimikyu();  // mimikyu.js
   if (view === "umbreon" && typeof renderUmbreon === "function") renderUmbreon();  // umbreon.js
+  if (view === "v4" && typeof renderV4 === "function") renderV4(h.startsWith("v4=") ? h.slice(3) : "");  // v4.js (#v4 or #v4=<card path>)
   if (view === "card") renderCard(h.slice(5));
   window.scrollTo(0, 0);
 }
