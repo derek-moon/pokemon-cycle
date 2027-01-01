@@ -380,14 +380,19 @@ const HOLO_TABS = {
     crystal: (c) => /#(8[89]|9[01])$/.test(c.name) && c.set !== "JP Base Expansion Pack" && c.set !== "JP Town on No Map" },
 };
 HOLO_TABS.watch = { tag: "mine", also: "fullart", noun: "cards",  // the user's own picks (data/site_custom.csv), any era
-  sets: [["all", "All"], ["fullart", "Cheap full art buylist"], ["psa10", "PSA 10"], ["psa9", "PSA 9"], ["psa8", "PSA 8"], ["Majestic Dawn", "Majestic Dawn"], ["JP Munch", "Munch"], ["other", "Other picks"]],
-  match: (c, k) => k === "fullart" ? c.tags.includes("fullart") : k.startsWith("psa") ? (c.grade || "psa10") === k : k === "other" ? !c.tags.includes("fullart") && !["Majestic Dawn", "JP Munch"].includes(c.set) : c.set === k };
+  sets: [["all", "All"], ["fullart", "Cheap full art buylist"], ["tn", "10 vs 9"], ["psa10", "PSA 10"], ["psa9", "PSA 9"], ["psa8", "PSA 8"], ["Majestic Dawn", "Majestic Dawn"], ["JP Munch", "Munch"], ["other", "Other picks"]],
+  keep: (c) => !c.tags.includes("fullart") || c.tags.includes("mine") || +c.now < 100,  // the buylist is raw under $100 (2027-01-01)
+  match: (c, k) => k === "tn" ? !!tnOf(c) : k === "fullart" ? c.tags.includes("fullart") : k.startsWith("psa") ? (c.grade || "psa10") === k : k === "other" ? !c.tags.includes("fullart") && !["Majestic Dawn", "JP Munch"].includes(c.set) : c.set === k };
+// PSA 10 vs PSA 9 (signals.json ten_nine, pmt.signals) for a Watch tab card; loads once, then re-renders the tab
+const tnOf = (c) => { const d = sigJson["signals.json"]; if (d === undefined) { loadJson("signals.json").then(() => renderEcard("watch")); return null; }
+  return d && (d._tn ||= Object.fromEntries((d.ten_nine || []).map((r) => [r.id, r])))[c.id.split("@")[0]] || null; };
+const tnMeta = (c) => { const r = tnOf(c); return r ? ` · 10÷9 ×${(+r.mult).toFixed(1)}${r.gap != null ? ` · gap <span class="${cls(r.gap)}">${pct(r.gap)}</span>` : ""}` : ""; };
 const holoNum = (c) => { const m = c.name.match(/#(H?)(\d+)$/); return m ? (m[1] ? 0 : 1000) + +m[2] : 9999; };
 const holoState = {};
 function renderEcard(key = "ecard") {
   const cfg = HOLO_TABS[key]; const st = holoState[key] ||= { set: "all", mode: "sales", shown: 100 };
   const $k = (id) => $(`#${key}-${id}`);
-  const holos = D.cards.filter((c) => cfg.tag ? c.tags.includes(cfg.tag) || c.tags.includes(cfg.also) : c.segment === cfg.seg);
+  const holos = D.cards.filter((c) => (cfg.tag ? c.tags.includes(cfg.tag) || c.tags.includes(cfg.also) : c.segment === cfg.seg) && (!cfg.keep || cfg.keep(c)));
   const pick = holos.filter((c) => st.set === "all" || (st.set === "mine" && c.tags.includes("mine")) || (cfg.match ? cfg.match(c, st.set) : st.set === "crystal" ? cfg.crystal(c) : st.set === "first" ? c.name.includes("1st Edition") : c.set === st.set));
   // market at the time of each sale: median of the card's 5 sales before it (unflagged), so each sale reads as above or below the going rate
   const mktBefore = (c, i) => { const v = c.sales.slice(i + 1).filter((r) => !r[3]).slice(0, 5).map((r) => r[1]).sort((a, b) => a - b);
@@ -437,7 +442,7 @@ function renderEcard(key = "ecard") {
     const grid = [...pick].sort((a, b) => order.indexOf(a.set) - order.indexOf(b.set) || holoNum(a) - holoNum(b) || a.name.length - b.name.length);
     $k("grid").innerHTML = `<ul class="list">${limitRows(grid.map((c) => row({ key: c.id, rc: c.sales.length ? "" : "flag", img: thumb(c.img),
       title: esc(c.name.replace(/ \[(?!1st).*?\]/, "").replace("[1st Edition]", "1st Ed.")),
-      meta: `${esc(c.set)}${c.last_sale ? " · last sale " + fmtDay(c.last_sale) : " · no sales yet"}${key === "sealed" && c.ask?.low ? " · eBay from " + usd(c.ask.low) : ""}`,
+      meta: `${esc(c.set)}${c.last_sale ? " · last sale " + fmtDay(c.last_sale) : " · no sales yet"}${key === "sealed" && c.ask?.low ? " · eBay from " + usd(c.ask.low) : ""}${key === "watch" ? tnMeta(c) : ""}`,
       val: c.now ? usd(c.now) : "—", sub: c.chg30 == null ? "" : pct(c.chg30), subCls: cls(c.chg30), det: cardDet(c) })), 40) || empty("No cards in this set")}</ul>`;
   }
 }
@@ -609,6 +614,7 @@ async function loadJson(f) {
 }
 const HELP = {
   price: `Every Pokémon card we have PriceCharting sales for (the site's cards plus the wider cache, refreshed nightly): PSA 10 up 15%+ over 3 months while the raw or PSA 9 moved less than half as much. "Then" is the median of real sales 2–4 months ago (PriceCharting's guide value when there weren't 3), "now" the median of the last 30 days' real sales; at least 3 clean sales per grade. A PSA 10 that more than doubled on under 6 sales is held back for a hand check. Each signal is rated 1–10 with a BUY / WATCH / PASS call and the reasoning behind it by a Claude analyst that reads the same numbers (sales counts, guide vs sales, the PSA 10 / lag-grade multiple against its usual level, liquidity, past cases, gem rate) and may only quote numbers from them. Modern SIRs and IRs rate higher when their numbers hold up. Tap a signal for its prices, sales and past cases. Past cases: about 5,000 times since 2021 when a PSA 10 jumped and a grade lagged, the lagging grade rose a median of +20% over the next 6 months (all cards: +4% to +10%). In 2021–23, a falling market, it lost money; it's a pattern, not a promise.`,
+  tn: `Every modern card (Sword & Shield on) with real sales in both PSA 10 and PSA 9: at least 3 PSA 10 sales in 30 days and 4 PSA 9 sales in 90, PSA 9 $15+. Gap = the PSA 10's move minus the PSA 9's since 2–4 months ago, so a wide gap is a PSA 10 that ran while its PSA 9 sat still. × = PSA 10 price ÷ PSA 9 price now, then, and the median for cards in the same set. A multiple far over its set's usually means few copies gem (the PSA 9 is the realistic grade), not a mispriced 9. Pages refresh nightly, 300 a night.`,
   gaps: `One grade cheap against the others, compared with the other cards in the same set (same print, same age), from real sales in the last 120 days. Raw gap: raw is cheap next to its PSA 9. PSA 8 gap: a PSA 8 costs a fraction of a PSA 9. PSA 9 gap: a PSA 9 costs a fraction of a PSA 10. A big gap on a card few copies grade well (low gem rate) mostly means clean copies are rare, not that raw is mispriced.`,
   movers: `Early signs a PSA 10 is moving, so you can get the PSA 9 before it catches up. Hot auction: a live eBay PSA 10 auction (2+ bids) already 1.2× or more over the card's 90-day sales. Record sale: a PSA 10 sale in the last 4 days 1.25× or more over its earlier 90-day median. Over 3× usually means a different card or a fake bid, so it's under "Check by hand". Checked every 2 hours, 8 AM–10 PM; a big auction ($1,000+) ending tonight sends a push.`,
   record: `Every price signal the day it first fired, and how the lagging grade has done since in real sales. A hit is the lagging grade up 10%+ from the day it fired, checked at 30, 90 and 180 days.`,
@@ -646,7 +652,7 @@ async function renderSignals() {
     b.onclick = () => { sigState.mode = b.dataset.m; sigState.k = "all"; renderSignals(); }; });
   $("#signals-help").textContent = HELP[sigState.mode];
   const list = $("#signals-list"), chipsEl = $("#signals-chips"), top = $("#signals-top");
-  const file = { price: "signals.json", record: "signals.json", movers: "movers.json", gaps: "deep_scan.json" }[sigState.mode];
+  const file = { price: "signals.json", record: "signals.json", tn: "signals.json", movers: "movers.json", gaps: "deep_scan.json" }[sigState.mode];
   if (!(file in sigJson)) { list.innerHTML = skel(6); top.innerHTML = ""; }
   let html = "", chipsList = [], n = 0, when = "", topHtml = "";
   const mode = sigState.mode;
@@ -712,6 +718,25 @@ async function renderSignals() {
 ; }).join("");
       }).join("") || empty("Nothing logged yet", "Signals are logged the day they first fire.");
     }
+  } else if (mode === "tn") {
+    const d = await loadJson("signals.json");
+    if (mode !== sigState.mode) return;
+    if (!d) { list.innerHTML = empty("Couldn't load signals", "", "err"); return; }
+    when = d.today;
+    const all = d.ten_nine || [];
+    const TN = { wide: (r) => r.gap != null && r.gap >= 0.15, rich: (r) => r.set_mult && r.mult >= r.set_mult * 1.3, up: (r) => r.mult_then && r.mult > r.mult_then * 1.15, focus: (r) => r.focus, watch: (r) => r.watch };
+    chipsList = [["all", "All"], ["wide", "Gap 15%+"], ["up", "Multiple up"], ["rich", "Over set ×"], ["focus", "SIR / IR / Alt"], ["watch", "My watch list"]];
+    const rows = all.filter((r) => sigState.k === "all" || TN[sigState.k](r)); n = rows.length;
+    const mx = (v) => v != null ? "×" + (+v).toFixed(1) : "—";
+    html = limitRows(rows.map((r) => row({ key: "tn" + r.id, img: thumb(r.img), title: esc(unent(r.name)),
+      tags: artTag(r) + `<span class="m">${esc(unent(r.set))}</span>`,
+      meta: `PSA 10 ${usd(r.ten.now)} <span class="${cls(r.ten.move)}">${pct(r.ten.move)}</span> · PSA 9 ${usd(r.nine.now)} <span class="${cls(r.nine.move)}">${pct(r.nine.move)}</span>`,
+      val: r.gap != null ? pct(r.gap) : "—", valCls: cls(r.gap), sub: `gap · ${mx(r.mult)}`, det: `<table class="gtbl"><tr><th>Grade</th><th>2–4 mo ago</th><th>Now</th><th>Move</th></tr>
+        ${[["PSA 10", r.ten], ["PSA 9", r.nine]].map(([l, g]) => `<tr><td><b>${l}</b><em>${g.n_now} in 30d · ${g.n90} in 90d</em></td><td>${usd(g.then)}${g.then_src === "guide" ? "<em>guide</em>" : ""}</td><td><b>${usd(g.now)}</b></td><td class="${cls(g.move)}">${pct(g.move)}</td></tr>`).join("")}</table>
+        <div class="kv"><div><small>PSA 10 ÷ PSA 9 now</small><b>${mx(r.mult)}</b></div><div><small>Then</small><b>${mx(r.mult_then)}</b><em>${r.mult_then ? "from sales" : "not enough sales"}</em></div>
+        <div><small>Same set</small><b>${mx(r.set_mult)}</b><em>median multiple</em></div><div><small>Raw</small><b>${usd(r.raw)}</b></div></div>
+        <div class="btns">${btn(ebaySold(unent(r.name) + " " + unent(r.set) + " PSA 9"), "eBay sold (PSA 9)")}${btn(pcUrl(r.id), "PriceCharting")}${cardBtn(r.id)}</div>` })))
+      || empty("No cards here", "Needs 3+ PSA 10 sales in 30 days and 4+ PSA 9 sales in 90.", "ok");
   } else if (mode === "movers") {
     const d = await loadJson("movers.json");
     if (mode !== sigState.mode) return;
