@@ -1,5 +1,5 @@
 {
- "today": "2027-01-01",
+ "today": "2027-01-02",
  "sections": [
   {
    "id": "mid",
@@ -207,7 +207,7 @@
     "pc_path": "pokemon-guardians-rising/mimikyu-58",
     "sales": {
      "raw": {
-      "n": 42,
+      "n": 41,
       "days": 90,
       "last": "2026-12-11",
       "last_price": 20.0,
@@ -330,7 +330,7 @@
      "psa9": 3
     },
     "score": 72,
-    "note": "Mimikyu's first English set. Raw $10.00 (median of 42 sales, 90 days); TCGplayer market $12.71, low $6.95. PSA 9 $67.00 (median of 3 sales, 365 days). PSA 10 thin: last sale $3,850 on 2026-10-01.",
+    "note": "Mimikyu's first English set. Raw $10.00 (median of 41 sales, 90 days); TCGplayer market $12.71, low $6.95. PSA 9 $67.00 (median of 3 sales, 365 days). PSA 10 thin: last sale $3,850 on 2026-10-01.",
     "section": "mid",
     "rank": 3
    },
@@ -1073,7 +1073,7 @@
     "pc_path": "pokemon-promo/mimikyu-sm99",
     "sales": {
      "raw": {
-      "n": 40,
+      "n": 39,
       "days": 90,
       "last": "2026-11-12",
       "last_price": 8.0,
@@ -1198,7 +1198,7 @@
      "psa9": 3
     },
     "score": 58,
-    "note": "From the Mimikyu Sidekick Collection. Raw $30.00 (median of 40 sales, 90 days); TCGplayer market $29.14, low $23.89. PSA 9 $160 (median of 3 sales, 365 days). PSA 10 thin: last sale $4,925 on 2026-09-30.",
+    "note": "From the Mimikyu Sidekick Collection. Raw $30.00 (median of 39 sales, 90 days); TCGplayer market $29.14, low $23.89. PSA 9 $160 (median of 3 sales, 365 days). PSA 10 thin: last sale $4,925 on 2026-09-30.",
     "section": "mid",
     "rank": 10
    },
@@ -1726,7 +1726,7 @@
     "pc_path": "pokemon-darkness-ablaze/mimikyu-reverse-holo-81",
     "sales": {
      "raw": {
-      "n": 20,
+      "n": 19,
       "days": 90,
       "last": "2026-10-21",
       "last_price": 1.25,
@@ -1835,7 +1835,7 @@
      "reverse": 4
     },
     "score": 34,
-    "note": "Raw $1.99 (median of 20 sales, 90 days); TCGplayer market $1.56, low $0.35. PSA 9 thin: last sale $45.00 on 2026-09-27. PSA 10 thin: last sale $780 on 2026-10-18.",
+    "note": "Raw $1.99 (median of 19 sales, 90 days); TCGplayer market $1.56, low $0.35. PSA 9 thin: last sale $45.00 on 2026-09-27. PSA 10 thin: last sale $780 on 2026-10-18.",
     "section": "mid",
     "rank": 15
    },
@@ -2546,7 +2546,7 @@
       "last": "2026-12-11",
       "last_price": 2.49,
       "total": 60,
-      "dropped": 14,
+      "dropped": 13,
       "median": 1.88,
       "low": 0.68,
       "high": 2.79,
@@ -3411,15 +3411,15 @@
     "pc_path": "pokemon-paldea-evolved/mimikyu-prize-pack-97",
     "sales": {
      "raw": {
-      "n": 12,
+      "n": 11,
       "days": 90,
       "last": "2026-10-25",
       "last_price": 3.68,
       "total": 32,
       "dropped": 0,
-      "median": 3.56,
+      "median": 3.52,
       "low": 3.0,
-      "high": 3.99,
+      "high": 3.68,
       "recent": [
        [
         "2026-10-25",
@@ -3480,13 +3480,13 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Prize+Pack+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+097+Prize+Pack+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 3.56,
+    "raw_ref": 3.52,
     "raw_src": "sales",
     "score_parts": {
      "price": 20
     },
     "score": 20,
-    "note": "Raw $3.56 (median of 12 sales, 90 days); TCGplayer market $4.18, low $3.00. PSA 10 thin: last sale $213 on 2026-06-07.",
+    "note": "Raw $3.52 (median of 11 sales, 90 days); TCGplayer market $4.18, low $3.00. PSA 10 thin: last sale $213 on 2026-06-07.",
     "section": "mid",
     "rank": 32
    },
@@ -3741,13 +3741,13 @@
     "pc_path": "pokemon-lost-thunder/mimikyu-gx-149",
     "sales": {
      "raw": {
-      "n": 34,
+      "n": 33,
       "days": 90,
       "last": "2026-10-25",
       "last_price": 43.62,
       "total": 54,
       "dropped": 0,
-      "median": 46.48,
+      "median": 45.98,
       "low": 27.89,
       "high": 70.01,
       "recent": [
@@ -3863,7 +3863,7 @@
      "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+149+Lost+Thunder+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
      "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+149+Lost+Thunder+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
     },
-    "raw_ref": 46.48,
+    "raw_ref": 45.98,
     "raw_src": "sales",
     "score_parts": {
      "price": 8,
@@ -3872,7 +3872,7 @@
      "psa10": 3
     },
     "score": 24,
-    "note": "Raw $46.48 (median of 34 sales, 90 days); TCGplayer market $52.67, low $33.00. PSA 9 $39.99 (median of 13 sales, 365 days). PSA 10 $538 (median of 4 sales, 90 days).",
+    "note": "Raw $45.98 (median of 33 sales, 90 days); TCGplayer market $52.67, low $33.00. PSA 9 $39.99 (median of 13 sales, 365 days). PSA 10 $538 (median of 4 sales, 90 days).",
     "section": "fullart",
     "rank": 2
    },
@@ -3972,13 +3972,13 @@
       ]
      },
      "psa10": {
-      "n": 24,
+      "n": 23,
       "days": 90,
       "last": "2026-12-26",
       "last_price": 549.99,
       "total": 30,
       "dropped": 0,
-      "median": 421.85,
+      "median": 425.0,
       "low": 299.0,
       "high": 550.0,
       "recent": [
@@ -4027,7 +4027,7 @@
      "psa10": 3
     },
     "score": 24,
-    "note": "Raw $50.00 (median of 60 sales, 90 days); TCGplayer market $61.37, low $47.10. PSA 9 $88.00 (median of 6 sales, 90 days). PSA 10 $422 (median of 24 sales, 90 days).",
+    "note": "Raw $50.00 (median of 60 sales, 90 days); TCGplayer market $61.37, low $47.10. PSA 9 $88.00 (median of 6 sales, 90 days). PSA 10 $425 (median of 23 sales, 90 days).",
     "section": "fullart",
     "rank": 3
    },
@@ -4051,7 +4051,7 @@
     "pc_path": "pokemon-brilliant-stars/mimikyu-vmax-tg17",
     "sales": {
      "raw": {
-      "n": 59,
+      "n": 58,
       "days": 90,
       "last": "2026-12-05",
       "last_price": 61.0,
@@ -4181,7 +4181,7 @@
      "psa10": 3
     },
     "score": 16,
-    "note": "Raw $64.75 (median of 59 sales, 90 days); TCGplayer market $70.25, low $65.51. PSA 9 $70.00 (median of 9 sales, 90 days). PSA 10 $193 (median of 30 sales, 90 days).",
+    "note": "Raw $64.75 (median of 58 sales, 90 days); TCGplayer market $70.25, low $65.51. PSA 9 $70.00 (median of 9 sales, 90 days). PSA 10 $193 (median of 30 sales, 90 days).",
     "section": "fullart",
     "rank": 4
    },
@@ -4710,10 +4710,10 @@
       "last": "2026-12-10",
       "last_price": 1000.0,
       "total": 28,
-      "dropped": 1,
-      "median": 360.0,
-      "low": 289.99,
-      "high": 500.0,
+      "dropped": 0,
+      "median": 435.0,
+      "low": 299.0,
+      "high": 1000.0,
       "recent": [
        [
         "2026-12-10",
@@ -4798,7 +4798,7 @@
      "psa10": 3
     },
     "score": 6,
-    "note": "Raw $150 (median of 40 sales, 90 days); TCGplayer market $144, low $300. PSA 9 $360 (median of 9 sales, 90 days). PSA 10 $4,050 (median of 11 sales, 90 days).",
+    "note": "Raw $150 (median of 40 sales, 90 days); TCGplayer market $144, low $300. PSA 9 $435 (median of 9 sales, 90 days). PSA 10 $4,050 (median of 11 sales, 90 days).",
     "section": "fullart",
     "rank": 8
    },
@@ -4977,7 +4977,7 @@
     "pc_path": "pokemon-team-up/gengar-&-mimikyu-gx-164",
     "sales": {
      "raw": {
-      "n": 23,
+      "n": 22,
       "days": 90,
       "last": "2026-12-11",
       "last_price": 260.0,
@@ -4985,7 +4985,7 @@
       "dropped": 1,
       "median": 350.0,
       "low": 199.99,
-      "high": 507.44,
+      "high": 506.0,
       "recent": [
        [
         "2026-12-11",
@@ -5108,7 +5108,7 @@
      "psa10": 3
     },
     "score": 6,
-    "note": "Raw $350 (median of 23 sales, 90 days); TCGplayer market $437, low $450. PSA 9 $472 (median of 21 sales, 90 days). PSA 10 $1,740 (median of 26 sales, 90 days).",
+    "note": "Raw $350 (median of 22 sales, 90 days); TCGplayer market $437, low $450. PSA 9 $472 (median of 21 sales, 90 days). PSA 10 $1,740 (median of 26 sales, 90 days).",
     "section": "fullart",
     "rank": 10
    },
@@ -6451,147 +6451,6 @@
     "rank": 3
    },
    {
-    "key": "jp-fairy-rise-mimikyu-gx-38",
-    "name": "Mimikyu GX",
-    "set": "Japanese Fairy Rise",
-    "group": "Japanese Fairy Rise",
-    "number": "38",
-    "printing": "Japanese",
-    "year": 0,
-    "badges": [
-     "Japanese"
-    ],
-    "img": "https://storage.googleapis.com/images.pricecharting.com/bb27wiekkjpfztsz/240.jpg",
-    "tcg": null,
-    "pc_path": "pokemon-japanese-fairy-rise/mimikyu-gx-38",
-    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-fairy-rise/mimikyu-gx-38",
-    "lang": "JP",
-    "sales": {
-     "raw": {
-      "n": 8,
-      "days": 90,
-      "last": "2026-11-14",
-      "last_price": 23.5,
-      "total": 30,
-      "dropped": 0,
-      "median": 22.32,
-      "low": 14.03,
-      "high": 26.99,
-      "recent": [
-       [
-        "2026-11-14",
-        23.5,
-        "ebay-880106947346"
-       ],
-       [
-        "2026-11-12",
-        25.0,
-        "ebay-366579525158"
-       ],
-       [
-        "2026-11-08",
-        23.99,
-        "ebay-920115558305"
-       ],
-       [
-        "2026-11-04",
-        17.41,
-        "ebay-327414375359"
-       ],
-       [
-        "2026-10-11",
-        26.99,
-        "ebay-117416887249"
-       ]
-      ]
-     },
-     "psa9": {
-      "n": 2,
-      "days": 365,
-      "last": "2026-06-07",
-      "last_price": 74.99,
-      "total": 4,
-      "thin": true,
-      "recent": [
-       [
-        "2026-06-07",
-        74.99,
-        "ebay-358602476638"
-       ],
-       [
-        "2026-01-05",
-        42.0,
-        "ebay-136502391658"
-       ],
-       [
-        "2025-09-06",
-        40.0,
-        "ebay-157258981404"
-       ],
-       [
-        "2024-12-16",
-        16.89,
-        "ebay-326365136203"
-       ]
-      ]
-     },
-     "psa10": {
-      "n": 5,
-      "days": 90,
-      "last": "2026-11-04",
-      "last_price": 181.73,
-      "total": 30,
-      "dropped": 0,
-      "median": 181.73,
-      "low": 140.0,
-      "high": 229.95,
-      "recent": [
-       [
-        "2026-11-04",
-        181.73,
-        "ebay-407300529654"
-       ],
-       [
-        "2026-10-30",
-        229.95,
-        "ebay-307052398758"
-       ],
-       [
-        "2026-10-27",
-        140.0,
-        "ebay-800821973817"
-       ],
-       [
-        "2026-10-06",
-        196.09,
-        "ebay-800475191985"
-       ],
-       [
-        "2026-10-05",
-        149.95,
-        "ebay-298637301271"
-       ]
-      ]
-     }
-    },
-    "query": "Mimikyu GX 38 Fairy Rise Japanese",
-    "ebay": {
-     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+38+Fairy+Rise+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
-     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+38+Fairy+Rise+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
-     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+38+Fairy+Rise+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
-    },
-    "raw_ref": 22.32,
-    "raw_src": "sales",
-    "score_parts": {
-     "price": 8,
-     "psa10": 3
-    },
-    "score": 11,
-    "note": "Raw $22.32 (median of 8 sales, 90 days). PSA 9 thin: last sale $74.99 on 2026-06-07. PSA 10 $182 (median of 5 sales, 90 days).",
-    "section": "japanese",
-    "rank": 4
-   },
-   {
     "key": "jp-single-strike-master-mimikyu-v-73",
     "name": "Mimikyu V",
     "set": "Japanese Single Strike Master",
@@ -6734,6 +6593,147 @@
     },
     "score": 11,
     "note": "Raw $22.98 (median of 30 sales, 365 days). PSA 9 thin: last sale $119 on 2026-10-16. PSA 10 $150 (median of 5 sales, 90 days).",
+    "section": "japanese",
+    "rank": 4
+   },
+   {
+    "key": "jp-fairy-rise-mimikyu-gx-38",
+    "name": "Mimikyu GX",
+    "set": "Japanese Fairy Rise",
+    "group": "Japanese Fairy Rise",
+    "number": "38",
+    "printing": "Japanese",
+    "year": 0,
+    "badges": [
+     "Japanese"
+    ],
+    "img": "https://storage.googleapis.com/images.pricecharting.com/bb27wiekkjpfztsz/240.jpg",
+    "tcg": null,
+    "pc_path": "pokemon-japanese-fairy-rise/mimikyu-gx-38",
+    "pc_url": "https://www.pricecharting.com/game/pokemon-japanese-fairy-rise/mimikyu-gx-38",
+    "lang": "JP",
+    "sales": {
+     "raw": {
+      "n": 6,
+      "days": 90,
+      "last": "2026-11-14",
+      "last_price": 23.5,
+      "total": 30,
+      "dropped": 0,
+      "median": 23.74,
+      "low": 17.41,
+      "high": 26.99,
+      "recent": [
+       [
+        "2026-11-14",
+        23.5,
+        "ebay-880106947346"
+       ],
+       [
+        "2026-11-12",
+        25.0,
+        "ebay-366579525158"
+       ],
+       [
+        "2026-11-08",
+        23.99,
+        "ebay-920115558305"
+       ],
+       [
+        "2026-11-04",
+        17.41,
+        "ebay-327414375359"
+       ],
+       [
+        "2026-10-11",
+        26.99,
+        "ebay-117416887249"
+       ]
+      ]
+     },
+     "psa9": {
+      "n": 2,
+      "days": 365,
+      "last": "2026-06-07",
+      "last_price": 74.99,
+      "total": 4,
+      "thin": true,
+      "recent": [
+       [
+        "2026-06-07",
+        74.99,
+        "ebay-358602476638"
+       ],
+       [
+        "2026-01-05",
+        42.0,
+        "ebay-136502391658"
+       ],
+       [
+        "2025-09-06",
+        40.0,
+        "ebay-157258981404"
+       ],
+       [
+        "2024-12-16",
+        16.89,
+        "ebay-326365136203"
+       ]
+      ]
+     },
+     "psa10": {
+      "n": 5,
+      "days": 90,
+      "last": "2026-11-04",
+      "last_price": 181.73,
+      "total": 30,
+      "dropped": 0,
+      "median": 181.73,
+      "low": 140.0,
+      "high": 229.95,
+      "recent": [
+       [
+        "2026-11-04",
+        181.73,
+        "ebay-407300529654"
+       ],
+       [
+        "2026-10-30",
+        229.95,
+        "ebay-307052398758"
+       ],
+       [
+        "2026-10-27",
+        140.0,
+        "ebay-800821973817"
+       ],
+       [
+        "2026-10-06",
+        196.09,
+        "ebay-800475191985"
+       ],
+       [
+        "2026-10-05",
+        149.95,
+        "ebay-298637301271"
+       ]
+      ]
+     }
+    },
+    "query": "Mimikyu GX 38 Fairy Rise Japanese",
+    "ebay": {
+     "raw": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+38+Fairy+Rise+Japanese+-psa+-cgc+-bgs+-sgc&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa9": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+38+Fairy+Rise+Japanese+PSA+9&LH_Sold=1&LH_Complete=1&_sop=13",
+     "psa10": "https://www.ebay.com/sch/i.html?_nkw=Mimikyu+GX+38+Fairy+Rise+Japanese+PSA+10&LH_Sold=1&LH_Complete=1&_sop=13"
+    },
+    "raw_ref": 23.74,
+    "raw_src": "sales",
+    "score_parts": {
+     "price": 8,
+     "psa10": 3
+    },
+    "score": 11,
+    "note": "Raw $23.74 (median of 6 sales, 90 days). PSA 9 thin: last sale $74.99 on 2026-06-07. PSA 10 $182 (median of 5 sales, 90 days).",
     "section": "japanese",
     "rank": 5
    },
